@@ -28,3 +28,25 @@ REVIS README 指定 Transformers ≥4.53.0。固定提交的 `main_all_visual_on
 - [阶段 4 验收记录](stage4.md)
 - [阶段 5 验收记录](stage5.md)
 - [阶段 6 正式运行记录](stage6.md)
+- [阶段 6 正式结果与覆盖率](stage6-final.md)
+- [阶段 7 结论、案例和效率分析](stage7.md)
+
+## 正式实验归档
+
+正式实验沿用[阶段 5 冻结配置](../configs/stage5-frozen.json)。阶段 6 回执提交为 `8706a0a7c212b8c86ecd6e22244905a715c110a0`，阶段 7 回执提交为 `0d515201bfedd32edef5e3897469b37ba97afb56`。两次提交均已核对远端 `research/visual-evidence`。61 组共 103,162 条方法输出，含按协议复用的生成记录。此数量不代表独立样本数。效率实验另计。
+
+下列文件位于 AutoDL 的 `/root/autodl-tmp/outputs/visualsteering/`。生成和评分命令见 [README 阶段 6](../README.md#阶段-6--正式评测)，独立复算和案例提取见 [README 阶段 7](../README.md#阶段-7--结果核对与案例)。
+
+| 内容 | 文件 |
+| --- | --- |
+| 主表、消融表、HulluEdit 独立对照 | `stage6-formal/formal-main.csv`、`stage6-formal/formal-ablations.csv`、`stage6-formal/formal-native-hulluedit.csv` |
+| 覆盖率、逐组指标、分母及 10,000 次成对重采样区间 | `stage6-formal/formal-scores.json` |
+| MME 子任务、重采样区间 | `stage6-extensions/mme/mme-scores.json`、`stage6-formal/mme-intervals.json` |
+| 独立效率计时、在线分项计时 | `stage6-efficiency/efficiency-table.csv`、`stage7/profile.json` |
+| 纠错、误改、拒绝、漏报和四组同题换图 | `stage7/cases.json` |
+| 生成与评分提交、模型、数据清单及结果哈希 | `stage7/provenance.json` |
+| 干净检出复算结果、核对日志 | `replay/stage6-formal/`、`stage6-formal/logs/stage7-transition.log` |
+
+从阶段 6 回执提交创建独立工作树，通过 40 项单元测试和五组冻结清单校验。对已生成的逐样本结果重新评分，四份正式 CSV 逐字节一致。除评分提交标识外，正式统计 JSON 内容一致。MME 逐条重算，效率实验的原模型和本图组重新执行 GPU 前向并核对 token 和轨迹。未重新生成整套测试集。
+
+本次仅使用一套冻结的方向和校准种子。阶段 5 的图像证据特异性判据未通过，未触发 Qwen 迁移。可选的 AMBER 和额外种子实验未执行。外部对照采用 HulluEdit 与 VCD，BRACS 作者仓库复查情况见[运行记录](stage6.md)。

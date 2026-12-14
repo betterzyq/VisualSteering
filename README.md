@@ -2,6 +2,8 @@
 
 在同一套 LLaVA 推理协议下复现 REVIS，并检验视觉证据约束能否降低物体幻觉、保留正确回答。
 
+[阶段 6 正式结果](docs/stage6-final.md) · [阶段 7 结论与案例](docs/stage7.md) · [来源与运行索引](docs/sources-and-runs.md)
+
 ## 阶段 0 · GPU 环境与单题验证
 
 使用 Linux、Python 3.10 和支持 CUDA 12.1 的 NVIDIA 驱动。依赖清单固定了已验证的 Python 包版本。
