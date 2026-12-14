@@ -141,10 +141,11 @@ python scripts/stage5_formal.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
 沿用 `STAGE2`、`STAGE5` 和 `REVIS_DIR`。评分需要 `inflect==7.5.0` 和 `nltk==3.9.2`，MME 清单准备需要 `pyarrow==23.0.1`。正式运行使用阶段 5 的冻结配置。启动前执行上一节的 dry run。
 
 ```bash
-CORE=/path/to/runs/stage6-core
-EXT=/path/to/runs/stage6-extensions
-EXTERNAL=/path/to/runs/stage6-external
-EFFICIENCY=/path/to/runs/stage6-efficiency
+OUTPUT_ROOT=/path/to/new/visualsteering
+CORE="$OUTPUT_ROOT/stage6-formal"
+EXT="$OUTPUT_ROOT/stage6-extensions"
+EXTERNAL="$OUTPUT_ROOT/stage6-external"
+EFFICIENCY="$OUTPUT_ROOT/stage6-efficiency"
 MME_DIR=/path/to/pinned/MME
 
 python scripts/stage6_shared.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
@@ -176,12 +177,16 @@ REVIS 仓库版使用原仓库的全位置 hook 和阶段 1 验证过的作者�
 VCD_DIR=/path/to/VCD
 HULLUEDIT_DIR=/path/to/HulluEdit
 NATIVE_MODEL_DIR=/path/to/llava-v1.5-7b
-HULLUEDIT_RUN=/path/to/runs/stage6-hulluedit
+HULLUEDIT_RUN="$OUTPUT_ROOT/stage6-hulluedit"
 
-python scripts/stage6_external.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
-  --run-dir "$EXTERNAL" --suite adversarial --upstream-dir "$REVIS_DIR" --method revis-repo
-python scripts/stage6_external.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
-  --run-dir "$EXTERNAL" --suite adversarial --upstream-dir "$VCD_DIR" --method vcd-greedy
+for suite in adversarial random popular chair pairs; do
+  python scripts/stage6_external.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+    --run-dir "$EXTERNAL" --suite "$suite" --upstream-dir "$REVIS_DIR" --method revis-repo
+done
+for suite in adversarial pairs; do
+  python scripts/stage6_external.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+    --run-dir "$EXTERNAL" --suite "$suite" --upstream-dir "$VCD_DIR" --method vcd-greedy
+done
 python scripts/stage6_hulluedit.py --hulluedit-dir "$HULLUEDIT_DIR" --model-dir "$NATIVE_MODEL_DIR" \
   --stage2-dir "$STAGE2" --run-dir "${HULLUEDIT_RUN}-smoke" --native-smoke
 python scripts/stage6_hulluedit.py --hulluedit-dir "$HULLUEDIT_DIR" --model-dir "$NATIVE_MODEL_DIR" \
@@ -199,7 +204,20 @@ python scripts/stage6_score.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
 正式结果齐备后，从包含 `stage6-*` 运行目录的父目录核验覆盖率、冻结清单、模型和逐样本结果哈希。脚本将生成提交、评分版本、结果哈希和复跑入口汇总到 `stage7/provenance.json`，并将问答、严格保护和同题异图案例保存到 `stage7/cases.json`。
 
 ```bash
-OUTPUT_ROOT=/path/to/visualsteering
+python scripts/stage7_profile.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --efficiency-dir "$EFFICIENCY" --output "$OUTPUT_ROOT/stage7/profile.json"
 python scripts/stage7_report.py --output-root "$OUTPUT_ROOT" --stage 6 --receipt docs/stage6-final.md
 python scripts/stage7_report.py --output-root "$OUTPUT_ROOT" --stage 7 --receipt docs/stage7.md
 ```
+
+请使用空的输出根目录复跑整套生成。已有 AutoDL 结果分布在多个提交的运行目录中，可从干净检出单独重新评分。设 `OUTPUT_ROOT=/root/autodl-tmp/outputs/visualsteering` 并复用上文的 `STAGE2`、`STAGE5` 与 `REVIS_DIR`，在独立目录中写出评分表。
+
+```bash
+python scripts/stage6_score.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$OUTPUT_ROOT/replay/stage6-formal" --extra-run-dir "$OUTPUT_ROOT/stage6-formal" \
+  --extra-run-dir "$OUTPUT_ROOT/stage6-shared" --extra-run-dir "$OUTPUT_ROOT/stage6-extensions" \
+  --extra-run-dir "$OUTPUT_ROOT/stage6-length" --extra-run-dir "$OUTPUT_ROOT/stage6-external" \
+  --hulluedit-run-dir "$OUTPUT_ROOT/stage6-hulluedit" --revis-dir "$REVIS_DIR"
+```
+
+阶段 7 分项计时需要独占 GPU，逐条重放阶段 6 的固定样本，核对生成 token 和干预轨迹。嵌套计时额外执行 CUDA 同步，主表吞吐仍采用阶段 6 的独立计时。
