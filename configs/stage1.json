@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "image_count": 20,
+  "prompt_suffix": " Please answer yes or no.",
+  "max_new_tokens": 10,
+  "layer": 27,
+  "alpha": 2.5,
+  "tau": 0.2,
+  "risk_gamma": 1.0,
+  "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b",
+  "model": {
+    "dtype": "float16",
+    "attention": "sdpa",
+    "use_fast_processor": false
+  },
+  "audit": {
+    "trigger_tau": -1.1,
+    "max_new_tokens": 3,
+    "changed_first_token_alphas": [2.5, 10.0, 25.0, 100.0, 250.0]
+  }
+}
