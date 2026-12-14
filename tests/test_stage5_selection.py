@@ -8,6 +8,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from stage4_control import intervene
 from stage5_gate import fit_ridge, score_cutoff
+from stage5_report import lexicon, mentioned, pair_summary
 from stage5_tune import choose_budget
 
 
@@ -53,3 +54,18 @@ class TestStage5Selection(unittest.TestCase):
         self.assertEqual(len(grid), 9)
         self.assertEqual({(r["rho_ratio"], r["epsilon_ratio"]) for r in ranks}, {(0.03, 0.1)})
         self.assertEqual(selected["rank"], 8)
+
+    def test_longest_caption_phrase_and_unique_recall(self):
+        labels = lexicon("person, woman\ndog\nhot dog\n", {1: "person", 2: "dog", 3: "hot dog"})
+        self.assertEqual(mentioned("Two women beside hot dogs and a hot dog.", labels), {1, 3})
+
+    def test_pair_metrics_keep_missing_pairs_and_independent_logit_gap(self):
+        yes = dict(id="a", pair_id="p", label="yes", status="ok", prediction="yes",
+                   refusal=False, yes_no_logit_margin=2.0)
+        no = dict(id="b", pair_id="p", label="no", status="ok", prediction="no",
+                  refusal=False, yes_no_logit_margin=-1.0)
+        ref = {"a": yes, "b": no}
+        scores = pair_summary([yes, no], 2, ref)
+        self.assertEqual(scores["both_correct_rate"], 1)
+        self.assertEqual(scores["missing_from_subset"], 1)
+        self.assertEqual(scores["mean_positive_minus_negative_logit_margin"], 3.0)
