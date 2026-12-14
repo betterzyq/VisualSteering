@@ -42,3 +42,24 @@ python scripts/check_stage0.py \
 ```
 
 [来源和运行索引](docs/sources-and-runs.md)记录参考提交、入口、产物路径约定及验收证据。
+
+## 阶段 1 · REVIS POPE 冒烟
+
+沿用阶段 0 的环境及三个数据路径。将 `REVIS_DIR` 指向锁定提交 `75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc` 的干净只读 checkout。以下命令为同一次实验生成 20 张图的固定清单，先跑作者入口的两组，再运行统一框架的三组和 GPU 时序审计。
+
+```bash
+RUN_DIR=/path/to/runs/stage1-smoke
+REVIS_DIR=/path/to/Revis
+
+python scripts/stage1_data.py --run-dir "$RUN_DIR" \
+  --model-dir "$MODEL_DIR" --pope-dir "$POPE_DIR" --image-dir "$COCO_VAL_DIR"
+
+for method in baseline revis; do
+  python scripts/run_revis_native.py --run-dir "$RUN_DIR" \
+    --revis-dir "$REVIS_DIR" --method "$method"
+done
+
+python scripts/run_stage1.py --run-dir "$RUN_DIR" --revis-dir "$REVIS_DIR"
+```
+
+统一框架逐题保存可恢复的结果。用原代码提交和同一 `RUN_DIR` 重新运行 `run_stage1.py` 可恢复中断，可用 `--method` 指定组别，或用 `--retry-failures` 重试已记录的生成失败。每个方法目录下有 `run.json` 和 `summary.json`。逐题生成结果保存在 `results.jsonl`，时序审计保存在 `audit/summary.json`。

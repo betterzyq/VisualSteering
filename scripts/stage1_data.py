@@ -7,6 +7,8 @@ from pathlib import Path
 import random
 from tempfile import NamedTemporaryFile
 
+from PIL import Image
+
 from check_stage0 import ROOT, git, inventory_pope, sha256, verify_shards
 
 
@@ -135,6 +137,14 @@ def load_inputs(directory):
         if sha256(model / name) != digest:
             raise ValueError(f"The model or processor asset changed: {name}")
     return inputs, read_jsonl(manifest)
+
+
+def read_image(inputs, row):
+    path = Path(inputs["image_dir"]) / row["image"]
+    if sha256(path) != inputs["image_sha256"][row["image"]]:
+        raise ValueError(f"The image changed after preparation: {path}")
+    with Image.open(path) as image:
+        return image.convert("RGB")
 
 
 def main():

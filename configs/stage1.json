@@ -10,8 +10,10 @@
   "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b",
   "model": {
     "dtype": "float16",
-    "attention": "sdpa",
-    "use_fast_processor": false
+    "attention": "eager",
+    "processor": "LlavaProcessor",
+    "image_processor": "CLIPImageProcessor",
+    "tokenizer": "LlamaTokenizerFast"
   },
   "audit": {
     "trigger_tau": -1.1,

@@ -2,7 +2,9 @@
 
 import argparse
 import ast
+from importlib.metadata import version
 from pathlib import Path
+import platform
 import subprocess
 import sys
 from unittest.mock import patch
@@ -167,6 +169,8 @@ def main():
         "layer_convention": "zero-based decoder block",
         "vector_layer_key": config["layer"] + 1 if args.method == "revis" else None,
         "seed": config["seed"],
+        "python": platform.python_version(),
+        "transformers": version("transformers"),
         "torch": torch.__version__,
         "torch_cuda": torch.version.cuda,
         "device_name": torch.cuda.get_device_name(0),
