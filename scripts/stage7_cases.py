@@ -19,6 +19,7 @@ def describe(before, after, method):
 
 def checks(soft, strict, base=None):
     matches, regressions, projections, events = 0, 0, [], []
+    rescued = []
     for row_id, row in soft.items():
         if not row["trace"] or not strict[row_id]["trace"]:
             continue
@@ -30,6 +31,7 @@ def checks(soft, strict, base=None):
             raise ValueError(f"Unexpected prefill alignment for {row_id}.")
         if written["actual_trigger"] and "visual_budget" in blocked.get("rejection_reasons", ()):
             matches += 1
+            rescued.append(row_id)
             projection = written["visual_projection_change"]
             projections.append(projection)
             if base is not None:
@@ -38,7 +40,7 @@ def checks(soft, strict, base=None):
                 events.append({"id": row_id, "image_id": row["image_id"], "soft": written, "strict": blocked,
                                "generated_soft": row["answer"], "generated_strict": strict[row_id]["answer"]})
     all_writes = [step for row in soft.values() for step in row["trace"] if step["actual_trigger"]]
-    return {"count": matches, "regressions": regressions, "max_projection": max(projections, default=None),
+    return {"count": matches, "rescued_ids": rescued, "regressions": regressions, "max_projection": max(projections, default=None),
             "total_actual_writes": len(all_writes),
             "largest_actual_projection": max((step["visual_projection_change"] for step in all_writes), default=None),
             "examples": events}
@@ -74,6 +76,9 @@ def case_report(report):
         soft = by_id(methods["image-protected"], qa=qa)
         writebacks[name] = checks(soft, by_id(methods["image-strict"], qa=qa), baseline)
         mechanism[name] = mechanism_comparison(soft, {method: by_id(methods[method], qa=qa) for method in family})
+    captions = suites["chair"]["image_protected_caption_events"]
+    writebacks["chair"]["regressions"] = sum(
+        row["id"] in writebacks["chair"]["rescued_ids"] and row["change"] == "introduced" for row in captions)
     methods = suites["adversarial"]["methods"]
     baseline = by_id(methods["baseline"])
     examples = defaultdict(list)
@@ -102,6 +107,6 @@ def case_report(report):
     ranked = sorted(pairs.values(), key=lambda pair: (
         not any(row["id"] in rescue_ids for row in pair), pair[0]["pair_id"],
     ))
-    return {"writebacks": writebacks, "mechanism": mechanism, "pairs": [row for pair in ranked[:4] for row in pair],
+    return {"caption_events": captions, "writebacks": writebacks, "mechanism": mechanism, "pairs": [row for pair in ranked[:4] for row in pair],
             "examples": {name: {"count": len(examples[name]), "rows": examples[name][:4]}
                          for name in ("成功纠错", "正确答案被误改", "未写回且漏报正例", "幻觉未触发门控")}}

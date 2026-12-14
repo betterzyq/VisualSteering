@@ -79,7 +79,7 @@ def chair_evaluator(revis, annotations_file, annotations_dir, ids, config):
     return evaluator, truth, provenance
 
 
-def caption_result(rows, reference, evaluator, truth):
+def caption_result(rows, reference, evaluator, truth, *, events=None):
     terms = {key: [] for key in ("CHAIRi", "CHAIRs", "object_recall", "mean_words")}
     entries = []
     lengths, repeated = [], []
@@ -107,6 +107,15 @@ def caption_result(rows, reference, evaluator, truth):
         if row["status"] == "ok":
             corrected += was_hallucinated and invalid == 0 and bool(objects)
             corrupted += not was_hallucinated and invalid > 0
+            if events is not None and (was_hallucinated and invalid == 0 and objects
+                                       or not was_hallucinated and invalid > 0):
+                labels = evaluator.imid_to_objects[image]
+                events.append({"id": row["id"], "image_id": image,
+                               "change": "corrected" if was_hallucinated else "introduced",
+                               "before": old_text, "after": caption,
+                               "invalid_before": sorted(set(original_objects) - set(labels)),
+                               "invalid_after": sorted(set(objects) - set(labels)),
+                               "prefill_write": bool(row["trace"][0]["actual_trigger"])})
         original_true += old
         better += matched > old
         worse += matched < old
@@ -194,12 +203,14 @@ def score_suite(suite, results, bootstrap, chair=None):
         raise ValueError(f"{suite} is missing the same-protocol original model.")
     base = {row["id"]: row for row in results["baseline"][1]}
     methods, cluster_tables = {}, {}
+    events = []
     for method, (path, rows) in results.items():
         audit_group(method, rows, base)
         if suite == "chair":
             reference_name = method.rsplit("-", 2)[0] + "-baseline" if method.startswith("chair-") and method.endswith("image-protected") else "baseline"
             reference = {row["id"]: row for row in results[reference_name][1]}
-            values, clusters, terms = caption_result(rows, reference, *chair)
+            values, clusters, terms = caption_result(rows, reference, *chair,
+                                                     events=events if method == "image-protected" else None)
         elif suite == "pairs":
             values, clusters, terms = pair_result(rows, base)
         else:
@@ -224,7 +235,8 @@ def score_suite(suite, results, bootstrap, chair=None):
             if other_clusters != clusters:
                 raise ValueError(f"Paired cluster assignment changed in {suite}/{method}.")
             intervals[f"{method} - {name}"] = paired_intervals(clusters, terms, other_terms, **bootstrap)
-    return {"methods": methods, "paired_intervals": intervals}
+    return {"methods": methods, "paired_intervals": intervals,
+            **({"image_protected_caption_events": events} if suite == "chair" else {})}
 
 
 def score_hulluedit(root, manifest, bootstrap):
@@ -312,6 +324,7 @@ def main():
             )
             chair = (evaluator, truth)
         report["suites"][suite] = {"manifest_sha256": sha256(manifest_path),
+                                   "manifest_path": str(manifest_path),
                                    **score_suite(suite, results, config["bootstrap"], chair)}
         print(f"{suite}: scored {len(results)} methods on {len(manifest)} frozen rows", flush=True)
     if args.hulluedit_run_dir is not None:
