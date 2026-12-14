@@ -93,3 +93,15 @@ python -m unittest discover -s tests -v
 ```
 
 [阶段 3 验收记录](docs/stage3.md)说明求解器接口、数值容差和实际低精度回写结果。
+
+## 阶段 4 · 图像证据空间冒烟
+
+以阶段 2 的冻结运行目录作为输入。脚本核对清单、模型和方向哈希，先缓存原始 prefill 的视觉基并运行固定前缀审计，再运行六个主方法与仿射固定步长组。
+
+```bash
+python scripts/run_stage4.py \
+  --stage2-dir /path/to/runs/stage2-coco-llava \
+  --run-dir /path/to/runs/stage4-llava-smoke
+```
+
+从原代码提交和同一运行目录恢复时可复用图像基与逐样本结果。用 `--retry-failures` 重试已记录的失败样本。`comparison.json` 汇总七组数据，`fixed-prefix.jsonl` 和 `audit.json` 保存局部机制与真实 GPU hook 验收证据。
