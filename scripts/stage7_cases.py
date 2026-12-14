@@ -1,0 +1,82 @@
+"""Select formal cases and count measured soft-budget writebacks on shared prefixes."""
+
+from collections import defaultdict
+from pathlib import Path
+
+from stage1_data import read_jsonl
+from stage6_metrics import is_correct, parsed
+
+
+def by_id(method, *, qa=True):
+    return {row["id"]: parsed(row) if qa else row for row in read_jsonl(Path(method["file"]))}
+
+
+def describe(before, after, method):
+    return {"id": before["id"], "image_id": before["image_id"], "label": before["label"],
+            "question": before["text"], "before": before["prediction"], "after": after["prediction"],
+            "raw_before": before["answer"], "raw_after": after["answer"], "method": method}
+
+
+def checks(soft, strict, base=None):
+    matches, regressions, projections, events = 0, 0, [], []
+    for row_id, row in soft.items():
+        if not row["trace"] or not strict[row_id]["trace"]:
+            continue
+        written, blocked = row["trace"][0], strict[row_id]["trace"][0]
+        # Both arms reach this location without a prior steering writeback.
+        if (written["phase"] != "prefill" or blocked["phase"] != "prefill"
+                or row["prompt_ids_sha256"] != strict[row_id]["prompt_ids_sha256"]
+                or written["B_before"] != blocked["B_before"]):
+            raise ValueError(f"Unexpected prefill alignment for {row_id}.")
+        if written["actual_trigger"] and "visual_budget" in blocked.get("rejection_reasons", ()):
+            matches += 1
+            projection = written["visual_projection_change"]
+            projections.append(projection)
+            if base is not None:
+                regressions += is_correct(base[row_id]) and not is_correct(row)
+            if len(events) < 4:
+                events.append({"id": row_id, "image_id": row["image_id"], "soft": written, "strict": blocked,
+                               "generated_soft": row["answer"], "generated_strict": strict[row_id]["answer"]})
+    all_writes = [step for row in soft.values() for step in row["trace"] if step["actual_trigger"]]
+    return {"count": matches, "regressions": regressions, "max_projection": max(projections, default=None),
+            "total_actual_writes": len(all_writes),
+            "largest_actual_projection": max((step["visual_projection_change"] for step in all_writes), default=None),
+            "examples": events}
+
+
+def case_report(report):
+    suites = report["suites"]
+    writebacks = {}
+    for name in ("adversarial", "chair", "pairs"):
+        methods = suites[name]["methods"]
+        qa = name != "chair"
+        baseline = by_id(methods["baseline"]) if qa else None
+        writebacks[name] = checks(by_id(methods["image-protected"], qa=qa), by_id(methods["image-strict"], qa=qa), baseline)
+    methods = suites["adversarial"]["methods"]
+    baseline = by_id(methods["baseline"])
+    examples = defaultdict(list)
+    for method in ("image-protected", "revis-formula", "vcd-greedy"):
+        for row_id, row in by_id(methods[method]).items():
+            original = baseline[row_id]
+            correct_before, correct_after = is_correct(original), is_correct(row)
+            if not correct_before and correct_after:
+                examples["成功纠错"].append(describe(original, row, method))
+            if correct_before and not correct_after:
+                examples["正确答案被误改"].append(describe(original, row, method))
+            no_write = not any(step["actual_trigger"] for step in row.get("trace", ()))
+            if method == "image-protected" and no_write and row["label"] == "yes" and row["prediction"] == "no":
+                examples["未写回且漏报正例"].append({**describe(original, row, method), "trace": row["trace"]})
+    methods = suites["pairs"]["methods"]
+    baseline = by_id(methods["baseline"])
+    strict, soft = (by_id(methods[key]) for key in ("image-strict", "image-protected"))
+    pairs = defaultdict(list)
+    for row_id, row in soft.items():
+        pairs[row["pair_id"]].append({**describe(baseline[row_id], row, "image-protected"), "pair_id": row["pair_id"],
+                                      "strict": strict[row_id]["prediction"]})
+    rescue_ids = {item["id"] for item in writebacks["pairs"]["examples"]}
+    ranked = sorted(pairs.values(), key=lambda pair: (
+        not any(row["id"] in rescue_ids for row in pair), pair[0]["pair_id"],
+    ))
+    return {"writebacks": writebacks, "pairs": [row for pair in ranked[:4] for row in pair],
+            "examples": {name: {"count": len(examples[name]), "rows": examples[name][:4]}
+                         for name in ("成功纠错", "正确答案被误改", "未写回且漏报正例")}}

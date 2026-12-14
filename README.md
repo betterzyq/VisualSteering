@@ -193,3 +193,13 @@ python scripts/stage6_score.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
 ```
 
 `formal-main.csv` 和 `formal-ablations.csv` 分别给出主表和消融表，`formal-scores.json` 保存逐组分母、覆盖率、输出哈希和成对差值区间。需要查看单个已完成的子集时，给评分入口传 `--suites`，并省略尚未产出的 `--hulluedit-run-dir`。未知、拒答、失败和空描述的计数都留在报告中。HulluEdit 及其原生对照单独计分。效率结果见 `efficiency-table.csv`。核心组和消融可在原运行目录逐样本恢复，并保留对应的代码和配置版本。
+
+## 阶段 7 · 结果核对与案例
+
+正式结果齐备后，从包含 `stage6-*` 运行目录的父目录核验覆盖率、冻结清单、模型和逐样本结果哈希。脚本将生成提交、评分版本、结果哈希和复跑入口汇总到 `stage7/provenance.json`，并将问答、严格保护和同题异图案例保存到 `stage7/cases.json`。
+
+```bash
+OUTPUT_ROOT=/path/to/visualsteering
+python scripts/stage7_report.py --output-root "$OUTPUT_ROOT" --stage 6 --receipt docs/stage6-final.md
+python scripts/stage7_report.py --output-root "$OUTPUT_ROOT" --stage 7 --receipt docs/stage7.md
+```
