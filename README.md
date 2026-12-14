@@ -83,3 +83,13 @@ python scripts/run_stage2.py --run-dir "$RUN_DIR"
 单独重算方向时使用 `python scripts/run_stage2.py --run-dir "$RUN_DIR" --phase extract`。运行 `--phase calibrate develop` 继续校准与开发集诊断。逐样本张量保存在本地 `cases/`，从原代码提交与同一运行目录恢复时可复用，`--retry-failures` 可重试失败样本。`thresholds.json` 给出选层状态及两个门控的阈值，`directions.pt` 保存对应向量。
 
 如需复跑开发集的线性探针对照，在上述运行结束后执行 `python scripts/stage2_probe.py --run-dir "$RUN_DIR"`。
+
+## 阶段 3 · 闭式求解器
+
+在仓库根目录运行 CPU 单元测试。环境只需 PyTorch 和 Python 标准库。
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+[阶段 3 验收记录](docs/stage3.md)说明求解器接口、数值容差和实际低精度回写结果。
