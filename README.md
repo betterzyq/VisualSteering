@@ -63,3 +63,23 @@ python scripts/run_stage1.py --run-dir "$RUN_DIR" --revis-dir "$REVIS_DIR"
 ```
 
 统一框架逐题保存可恢复的结果。用原代码提交和同一 `RUN_DIR` 重新运行 `run_stage1.py` 可恢复中断，可用 `--method` 指定组别，或用 `--retry-failures` 重试已记录的生成失败。每个方法目录下有 `run.json` 和 `summary.json`。逐题生成结果保存在 `results.jsonl`，时序审计保存在 `audit/summary.json`。
+
+## 阶段 2 · 重算方向及校准
+
+复用阶段 1 的 `MODEL_DIR`、`POPE_DIR`、`REVIS_DIR`。提供官方 COCO 2014 的训练图、验证图和标注压缩包。准备阶段从图像压缩包按需读取成员，冻结图片清单并检查图像 ID 和内容 SHA-256。
+
+```bash
+RUN_DIR=/path/to/runs/stage2-calibration
+COCO_TRAIN_ZIP=/path/to/train2014.zip
+COCO_VAL_ZIP=/path/to/val2014.zip
+COCO_ANNOTATIONS=/path/to/annotations_trainval2014.zip
+
+python scripts/stage2_data.py --run-dir "$RUN_DIR" \
+  --model-dir "$MODEL_DIR" --pope-dir "$POPE_DIR" --revis-dir "$REVIS_DIR" \
+  --annotations "$COCO_ANNOTATIONS" --train-zip "$COCO_TRAIN_ZIP" --val-zip "$COCO_VAL_ZIP"
+python scripts/run_stage2.py --run-dir "$RUN_DIR"
+```
+
+单独重算方向时使用 `python scripts/run_stage2.py --run-dir "$RUN_DIR" --phase extract`。运行 `--phase calibrate develop` 继续校准与开发集诊断。逐样本张量保存在本地 `cases/`，从原代码提交与同一运行目录恢复时可复用，`--retry-failures` 可重试失败样本。`thresholds.json` 给出选层状态及两个门控的阈值，`directions.pt` 保存对应向量。
+
+如需复跑开发集的线性探针对照，在上述运行结束后执行 `python scripts/stage2_probe.py --run-dir "$RUN_DIR"`。
