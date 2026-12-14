@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "qa_images": 30,
+  "caption_images": 20,
+  "qa_max_new_tokens": 5,
+  "caption_max_new_tokens": 32,
+  "question_suffix": " Please answer yes or no.",
+  "rank": 8,
+  "center": true,
+  "total_budget": 2.5,
+  "revis_alpha": 1.1,
+  "affine_fixed_step": 0.5,
+  "fixed_prefix_count": 46,
+  "tensor_diagnostic_count": 2,
+  "audit_max_new_tokens": 3
+}
