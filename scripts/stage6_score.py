@@ -207,12 +207,41 @@ def score_suite(suite, results, bootstrap, chair=None):
     return {"methods": methods, "paired_intervals": intervals}
 
 
+def score_hulluedit(root, manifest, bootstrap):
+    protocol = load_json(root / "protocol.json")
+    if protocol["native_smoke"]:
+        raise ValueError("The HulluEdit native smoke cannot enter the formal comparison.")
+    methods, comparisons = {}, {}
+    for name in ("native-llava-original", "hulluedit-repo"):
+        path = root / name / "results.jsonl"
+        records = read_jsonl(path)
+        if len(records) != len(manifest):
+            raise ValueError(f"Incomplete HulluEdit comparison: {name}.")
+        rows = []
+        for record, row in zip(records, manifest):
+            expected = {"question_id": row["question_id"], "image": row["image"].removeprefix("val2014/"),
+                        "text": row["text"], "label": row["label"]}
+            if record["input"] != expected or record["status"] == "ok" and record["image_sha256"] != row["image_sha256"]:
+                raise ValueError(f"HulluEdit input differs from frozen Adversarial example {row['id']}.")
+            rows.append(parsed({**row, "status": record["status"], "answer": record.get("answer", "")}))
+        if name == "native-llava-original":
+            reference = {row["id"]: row for row in rows}
+        scores, clusters, terms = qa_result(rows, reference)
+        methods[name] = {"metrics": scores, "result_sha256": sha256(path), "path": str(path)}
+        comparisons[name] = (clusters, terms)
+    clusters, candidate = comparisons["hulluedit-repo"]
+    _, baseline = comparisons["native-llava-original"]
+    return {"protocol": protocol, "methods": methods,
+            "paired_intervals": paired_intervals(clusters, candidate, baseline, **bootstrap)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage2-dir", required=True, type=Path)
     parser.add_argument("--stage5-dir", required=True, type=Path)
     parser.add_argument("--run-dir", required=True, type=Path)
     parser.add_argument("--extra-run-dir", action="append", default=[], type=Path)
+    parser.add_argument("--hulluedit-run-dir", type=Path)
     parser.add_argument("--revis-dir", required=True, type=Path)
     parser.add_argument("--suites", nargs="+", choices=SUITES, default=SUITES)
     args = parser.parse_args()
@@ -238,6 +267,8 @@ def main():
         report["suites"][suite] = {"manifest_sha256": sha256(manifest_path),
                                    **score_suite(suite, results, config["bootstrap"], chair)}
         print(f"{suite}: scored {len(results)} methods on {len(manifest)} frozen rows", flush=True)
+    if args.hulluedit_run_dir is not None:
+        report["native_hulluedit"] = score_hulluedit(args.hulluedit_run_dir.resolve(), data["adversarial"][-1], config["bootstrap"])
     save_json(run / "formal-scores.json", report)
     fields = ("suite", "method", "expected", "coverage", "accuracy", "precision", "recall", "f1", "fpr", "yes_ratio",
               "unparseable", "refusals", "correction_rate", "corruption_rate", "CHAIRi", "CHAIRs", "object_recall",

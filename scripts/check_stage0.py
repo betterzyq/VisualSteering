@@ -12,7 +12,6 @@ from time import perf_counter
 
 from PIL import Image
 import torch
-from transformers import AutoProcessor, GenerationConfig, LlavaForConditionalGeneration
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +82,8 @@ def inventory_pope(pope_dir, image_dir, subsets):
 
 @torch.inference_mode()
 def generate(model_dir, processor, image, prompt, smoke, record):
+    from transformers import GenerationConfig, LlavaForConditionalGeneration
+
     torch.manual_seed(smoke["seed"])
     model = LlavaForConditionalGeneration.from_pretrained(
         model_dir,
@@ -148,6 +149,8 @@ def generate(model_dir, processor, image, prompt, smoke, record):
 
 def main():
     args = parse_args()
+    from transformers import AutoProcessor
+
     config = json.loads(args.config.read_text())
     args.run_dir.mkdir(parents=True, exist_ok=False)
     record = {
