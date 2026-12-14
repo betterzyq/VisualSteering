@@ -1,0 +1,28 @@
+{
+  "model": {
+    "id": "llava-hf/llava-1.5-7b-hf",
+    "revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+    "shards": {
+      "model-00001-of-00003.safetensors": "c11dbf016ee7d35ee130c19b67e20eb04873996006f424b7bcbd453b6517ee66",
+      "model-00002-of-00003.safetensors": "46df6c6e5fad297fe7fbca4963dcf180cb1d0528cabc884d1f603311fed01328",
+      "model-00003-of-00003.safetensors": "4f06177c37ca13944e73b57dd6d051767b950dffc12400c700dfa2509c24c697"
+    }
+  },
+  "upstreams": {
+    "REVIS": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+    "GSCSteer": "8cdadbee5c4ca186925cab63b19f80ce8f7d5924",
+    "POPE": "08d957b917e5a378a2f99d35b6293c536a66298b"
+  },
+  "pope_subsets": {
+    "random": "ac25245170b975a5bdf9080b23fd431dfe6be458bc038259c1f4f09a6bef7994",
+    "popular": "72c1a8ad45d0c13514f5f22598261df41d3b533854d29682e924db50ed8aa753",
+    "adversarial": "420b3407db1fa9f1187a805dca41cb7b97fd91504e6c2179706188c107fb8ef8"
+  },
+  "smoke": {
+    "subset": "adversarial",
+    "row_index": 0,
+    "seed": 42,
+    "max_new_tokens": 5,
+    "instruction": "Answer the question with Yes or No."
+  }
+}
