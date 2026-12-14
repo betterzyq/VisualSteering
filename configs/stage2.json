@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "sources": {
+    "coco_annotations_sha256": "031296bbc80c45a1d1f76bf9a90ead27e94e99ec629208449507a4917a3bf009",
+    "revis_captions_sha256": "b134685685a6ad29bfbf4769cac5e24337ef16126b22fb9ac34061be37b5762c",
+    "revis_calibration_sha256": "2b3e8c4ffd554e3b5afd199568b0248dc51ffbb411873c8215b6f950f477fdfe"
+  },
+  "splits": {
+    "extraction_images": 100,
+    "calibration_batches": [100, 300, 500],
+    "development_images": 200,
+    "development_pairs": 40,
+    "development_captions": 20,
+    "chair_test_images": 500,
+    "hard_negative_top_k": 8
+  },
+  "inference": {
+    "question_suffix": " Please answer yes or no.",
+    "max_new_tokens": 5
+  },
+  "extraction": {
+    "prompt": "Describe the image in detail.",
+    "refusal": "I cannot describe the image because no image was provided."
+  },
+  "calibration": {
+    "min_false_positives": 20,
+    "revis_factual_percentile": 90,
+    "affine_factual_percentile": 10,
+    "low_fpr_cap": 0.10,
+    "weak_dev_auroc_limit": 0.55
+  }
+}
