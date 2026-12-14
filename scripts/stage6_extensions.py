@@ -10,7 +10,7 @@ import platform
 import torch
 
 from check_stage0 import git, sha256
-from run_stage2 import execute_case, read_tensor
+from run_stage2 import execute_case, read_tensor, save_tensor
 from stage1_data import jsonl, load_json, read_jsonl, save_json
 from stage4_llava import mismatch_map
 from stage5_data import CONFIG, retain, run_group, stage2_artifacts
@@ -86,6 +86,77 @@ def cache_original_bases(engine, root, inventory, rows):
         raise ValueError("Incomplete cache of original image states.")
 
 
+def seed_chair_lengths(engine, root, inventory, rows, directory, method, parameters, sources, reference_limit):
+    if not method.startswith("chair-"):
+        return
+    limit = parameters["caption_max_new_tokens"]
+    hook = parameters["method"]
+    original_name = "baseline" if hook == "baseline" else "image-protected"
+    paths = [path.resolve() / "chair" / original_name / "results.jsonl" for path in sources]
+    paths = [path for path in paths if path.is_file()]
+    if len(paths) != 1:
+        raise ValueError(f"Expected one complete {original_name} CHAIR source for changing the token cap.")
+    original_file = paths[0]
+    protocol = load_json(original_file.parents[1] / "protocol.json")
+    freeze_hash = sha256(FROZEN)
+    if protocol["freeze_sha256"] != freeze_hash:
+        raise ValueError("Source captions were generated under another freeze.")
+    decoder = engine.model.generation_config
+    if decoder.forced_eos_token_id is not None or decoder.max_time is not None:
+        raise ValueError("The model has a length-dependent stopping rule. Run the length groups independently.")
+    eos_ids = {decoder.eos_token_id} if isinstance(decoder.eos_token_id, int) else set(decoder.eos_token_id or ())
+    previous = read_jsonl(original_file)
+    manifest = {row["id"]: row for row in rows}
+    if len(previous) != len(manifest) or {row["id"] for row in previous} != set(manifest):
+        raise ValueError("The source is missing locked CHAIR rows.")
+    ready = []
+    for old in previous:
+        if old["status"] != "ok" or any(old.get(key) != value for key, value in manifest[old["id"]].items()):
+            raise ValueError(f"Source caption does not match its frozen image: {old['id']}.")
+        tokens = old["generated_token_ids"]
+        if not tokens or len(tokens) > reference_limit or not old.get("prompt_ids_sha256"):
+            raise ValueError(f"Unexpected source caption length or metadata: {old['id']}.")
+        if len(tokens) < limit and tokens[-1] not in eos_ids:
+            continue
+        stop = min(len(tokens), limit)
+        ready.append({**{key: value for key, value in old.items() if key != "generation_seconds"},
+                      "answer": engine.processor.decode(tokens[:stop], skip_special_tokens=True).strip(),
+                      "generated_token_ids": tokens[:stop], "trace": old["trace"][:stop],
+                      "length_reused_from": {"token_limit": reference_limit, "freeze_sha256": freeze_hash}})
+    if not ready:
+        return
+    proof_path = directory / "length-reuse.json"
+    digested = sha256(original_file)
+    proof_size = min(8, len(ready))
+    checked = [ready[i * len(ready) // proof_size]["id"] for i in range(proof_size)]
+    proof = {"source_results_sha256": digested, "audit_sample_ids": checked, "eligible": len(ready),
+             "shorter_limit": min(limit, reference_limit), "longer_limit": max(limit, reference_limit)}
+    if proof_path.is_file():
+        if load_json(proof_path) != proof:
+            raise ValueError("The saved caption reuse proof differs from the current input.")
+    else:
+        selected = set(checked)
+        for projected in ready:
+            if projected["id"] not in selected:
+                continue
+
+            def generate(row, image):
+                output, _ = engine.run_sample(row, image, hook)
+                return output
+
+            actual = execute_case(root, inventory, manifest[projected["id"]], generate)
+            if actual["status"] != "ok" or any(actual[key] != projected[key] for key in (
+                "generated_token_ids", "trace", "answer", "prompt_ids_sha256", "pixel_tensor_sha256", "visual_prefix_sha256",
+            )):
+                raise RuntimeError(f"Caption token-cap reuse failed its independent GPU check: {projected['id']}.")
+        save_json(proof_path, proof)
+    for row in ready:
+        path = directory / "cases" / (row["id"].replace(":", "-") + ".pt")
+        if not path.exists():
+            save_tensor(path, row)
+    print(f"{method}: validated reuse for {len(ready)}/{len(rows)} captions", flush=True)
+
+
 def run_extensions(args, study, suite_data, definitions):
     inputs, thresholds, directions, config, frozen, _, gate = study
     root, path, inventory, rows = suite_data
@@ -130,6 +201,9 @@ def run_extensions(args, study, suite_data, definitions):
             "centered": method_config["center"], "max_new_tokens": method_config[f"{rows[0]['task']}_max_new_tokens"],
             "cached_basis_prefill_sha256": sha256(cache / "basis-prefill.jsonl"),
         }]))
+        if args.reuse_chair_from:
+            seed_chair_lengths(engine, root, inventory, rows, directory, method, parameters,
+                               args.reuse_chair_from, frozen["formal_chair_max_new_tokens"])
         torch.cuda.reset_peak_memory_stats()
         result = run_group(engine, root, rows, inventory, directory, parameters["method"], retry=args.retry_failures)
         counts = dict(Counter(row["status"] for row in result))
@@ -146,6 +220,7 @@ def main():
     parser.add_argument("--core-run-dir", type=Path)
     parser.add_argument("--suite", required=True, choices=("chair", "adversarial", "pairs", "mme"))
     parser.add_argument("--mme-dir", type=Path)
+    parser.add_argument("--reuse-chair-from", type=Path, action="append", default=[])
     parser.add_argument("--methods", nargs="+")
     parser.add_argument("--retry-failures", action="store_true")
     args = parser.parse_args()

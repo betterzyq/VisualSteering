@@ -166,6 +166,8 @@ python scripts/stage6_efficiency.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5
 
 核心生成记录每次实际 FP16 写回。如果多个方法在每个位置产生逐位相同的写回，它们共享该次贪婪生成，并分别保存各自的干预轨迹。任一位置有差异的组会独立生成。问法、图像和建基条件相同的 POPE 跨子集记录可复用，逐条记录来源。`--smoke` 用 8 条样本与独立 GPU 生成对照，请为它指定独立的运行目录。效率入口使用各组独立前向和同步计时，排除共享解码和恢复缓存的时间。
 
+已有 128 token 的 CHAIR 完整结果时，可为 `stage6_extensions.py --suite chair` 传入 `--reuse-chair-from "$CORE"`。64 token 设置可复用已验证的贪婪生成前缀。256 token 设置只复用 128 token 内自然结束的描述，其他图片独立生成。每个长度设置先在 8 条可复用记录上独立复核 token、轨迹和提示摘要，再写入缓存。基线和本图组来自不同目录时可重复传入该参数。
+
 下载 [MME 固定 revision](https://huggingface.co/datasets/lmms-lab-encoder/MME/tree/d6c9023f017b564f7b3ccccf5348166bce8fdbcd) 的四个 parquet 到 `MME_DIR`，文件名与 SHA-256 见 [阶段 6 配置](configs/stage6.json)。MME 保留题目的原始 Yes/No 提示，使用与 POPE 相同的模型、greedy 和 5 token 生成上限。分别报告 14 个子任务的准确率与同图两题均对率，以及感知、认知与总分。
 
 REVIS 仓库版使用原仓库的全位置 hook 和阶段 1 验证过的作者向量与阈值。VCD 使用原仓库的图像扩散噪声、对比公式与候选 token 截断规则，在同一 Hugging Face checkpoint 上执行 greedy。HulluEdit 使用原仓库的模型包装、视觉处理和编辑器。先用它自己的解码设置做 GPU 冒烟，再让编辑组和原 LLaVA 对照使用一致的 5 token greedy 设置。
