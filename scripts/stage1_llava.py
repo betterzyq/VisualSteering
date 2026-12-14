@@ -7,8 +7,8 @@ from time import perf_counter
 
 import torch
 import torch.nn.functional as F
-from transformers import AutoProcessor, LlavaForConditionalGeneration
 
+from llava_runtime import continuation_ids, greedy_config, load_llava, user_prompt
 from run_revis_native import load_layer_symbols, verify_upstream
 
 
@@ -16,27 +16,8 @@ class LlavaSmoke:
     def __init__(self, inputs, revis_dir):
         self.config = inputs["config"]
         self.model_dir = Path(inputs["model_dir"])
-        model_config = self.config["model"]
         self.vector_path = verify_upstream(revis_dir, inputs)
-        self.processor = AutoProcessor.from_pretrained(
-            self.model_dir, local_files_only=True, trust_remote_code=False,
-        )
-        processor_classes = {
-            "processor": type(self.processor).__name__,
-            "image_processor": type(self.processor.image_processor).__name__,
-            "tokenizer": type(self.processor.tokenizer).__name__,
-        }
-        for component, actual in processor_classes.items():
-            if actual != model_config[component]:
-                raise ValueError(f"Expected {model_config[component]} for {component}, got {actual}.")
-        self.model = LlavaForConditionalGeneration.from_pretrained(
-            self.model_dir,
-            torch_dtype=getattr(torch, model_config["dtype"]),
-            local_files_only=True,
-            use_safetensors=True,
-            device_map={"": "cuda:0"},
-            attn_implementation=model_config["attention"],
-        ).eval()
+        self.model, self.processor = load_llava(self.model_dir, self.config["model"])
         symbols = load_layer_symbols(revis_dir)
         layers = symbols["get_llm_layers_module"](self.model)
         index = self.config["layer"]
@@ -67,23 +48,10 @@ class LlavaSmoke:
             "vector_dtype": str(vectors[key]["visual"].dtype),
             "vector_norm": norm,
         }
-        self.decoding = deepcopy(self.model.generation_config)
-        self.decoding.do_sample = False
-        self.decoding.num_beams = 1
-        self.decoding.use_cache = True
-        self.decoding.max_new_tokens = self.config["max_new_tokens"]
+        self.decoding = greedy_config(self.model, self.config["max_new_tokens"])
 
     def prepare(self, image, question):
-        conversation = [{
-            "role": "user",
-            "content": [
-                {"type": "image"},
-                {"type": "text", "text": question + self.config["prompt_suffix"]},
-            ],
-        }]
-        prompt = self.processor.apply_chat_template(
-            conversation, tokenize=False, add_generation_prompt=True
-        )
+        prompt = user_prompt(self.processor, question + self.config["prompt_suffix"], has_image=True)
         batch = self.processor(
             text=prompt, images=image, padding=True, return_tensors="pt"
         ).to(self.model.device)
@@ -185,11 +153,7 @@ class LlavaSmoke:
                 return_dict_in_generate=True, output_logits=audit,
             )
             width = batch.input_ids.shape[-1]
-            if not torch.equal(out.sequences[0, :width], batch.input_ids[0]):
-                raise RuntimeError("Generated sequences did not preserve the input IDs.")
-            ids = out.sequences[0, width:].tolist()
-        if not ids:
-            raise RuntimeError("The model returned zero generated tokens.")
+            ids = continuation_ids(out.sequences, batch.input_ids)
         if audit and len(vision_calls) != 1:
             raise RuntimeError("Expected one vision tower call for each image prompt.")
         return {
