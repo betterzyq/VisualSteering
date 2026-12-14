@@ -8,6 +8,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from stage4_control import intervene
 from stage5_gate import fit_ridge, score_cutoff
+from stage5_freeze import evidence_criteria
 from stage5_report import lexicon, mentioned, pair_summary
 from stage5_tune import choose_budget
 
@@ -69,3 +70,17 @@ class TestStage5Selection(unittest.TestCase):
         self.assertEqual(scores["both_correct_rate"], 1)
         self.assertEqual(scores["missing_from_subset"], 1)
         self.assertEqual(scores["mean_positive_minus_negative_logit_margin"], 3.0)
+
+    def test_equal_negative_control_scores_block_evidence_claim(self):
+        full = {"qa": {"f1": 0.8}, "pairs": {"both_correct_rate": 0.9}, "caption": {"object_recall": 0.5}}
+        entry = {"full": full, "cached_qa_latency": {
+            "median_generation_seconds": 1.0, "median_reference_generation_seconds": 1.0,
+        }}
+        comparison = {"outcomes": dict.fromkeys(
+            ("baseline", "image-protected", "mismatch-protected", "random-protected", "unprotected-min"), entry
+        )}
+        checks = evidence_criteria(comparison, {"selected": {"counts": {"own_distinct": 1}}},
+                                   {"object_recall_tolerance": 0.01, "max_relative_latency": 1.3})
+        self.assertTrue(checks["matched_distinct_own_image_edit"])
+        self.assertFalse(checks["higher_f1_than_both_wrong_basis_controls"])
+        self.assertFalse(all(checks.values()))

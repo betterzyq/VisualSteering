@@ -247,6 +247,8 @@ def main():
             bin_name = ("0-.005", ".005-.01", ".01-.02", ".02-.04", ".04+")[int(np.searchsorted(edges, norm))]
             strata[bin_name].add(row["id"])
     outcomes = {}
+    cache_builders = {entry["source_sample"] for entry in load_json(run / "basis-index.json").values()}
+    latency_ids = {row["id"] for row in manifest if row["split"] == "qa" and row["id"] not in cache_builders}
     for name in ("baseline", *CONDITIONS):
         rows = [clean(row) for row in read_jsonl(run / name / "results.jsonl")]
         if len(rows) != len(manifest) or {r["id"] for r in rows} != set(reference):
@@ -267,6 +269,15 @@ def main():
             "norm_matched_prefill": compare(rows, reference, truth, labels, pair_count, matched),
             "norm_strata": {
                 key: compare(rows, reference, truth, labels, pair_count, ids) for key, ids in sorted(strata.items())
+            },
+            "cached_qa_latency": {
+                "samples": len(latency_ids),
+                "median_generation_seconds": float(np.median([
+                    row["generation_seconds"] for row in rows if row["id"] in latency_ids
+                ])),
+                "median_reference_generation_seconds": float(np.median([
+                    reference[sample]["generation_seconds"] for sample in latency_ids
+                ])),
             },
         }
     report = {
