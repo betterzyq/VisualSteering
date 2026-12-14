@@ -85,9 +85,12 @@ def case_report(report):
                 examples["成功纠错"].append(describe(original, row, method))
             if correct_before and not correct_after:
                 examples["正确答案被误改"].append(describe(original, row, method))
-            no_write = not any(step["actual_trigger"] for step in row.get("trace", ()))
-            if method == "image-protected" and no_write and row["label"] == "yes" and row["prediction"] == "no":
-                examples["未写回且漏报正例"].append({**describe(original, row, method), "trace": row["trace"]})
+            if method == "image-protected":
+                trace = row["trace"]
+                if row["label"] == "yes" and row["prediction"] == "no" and not any(t["actual_trigger"] for t in trace):
+                    examples["未写回且漏报正例"].append({**describe(original, row, method), "trace": trace})
+                if row["label"] == "no" and row["prediction"] == "yes" and not any(t["candidate_trigger"] for t in trace):
+                    examples["幻觉未触发门控"].append({**describe(original, row, method), "trace": trace})
     methods = suites["pairs"]["methods"]
     baseline = by_id(methods["baseline"])
     strict, soft = (by_id(methods[key]) for key in ("image-strict", "image-protected"))
@@ -101,4 +104,4 @@ def case_report(report):
     ))
     return {"writebacks": writebacks, "mechanism": mechanism, "pairs": [row for pair in ranked[:4] for row in pair],
             "examples": {name: {"count": len(examples[name]), "rows": examples[name][:4]}
-                         for name in ("成功纠错", "正确答案被误改", "未写回且漏报正例")}}
+                         for name in ("成功纠错", "正确答案被误改", "未写回且漏报正例", "幻觉未触发门控")}}

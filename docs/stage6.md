@@ -50,6 +50,12 @@ RTX 4080 SUPER 上按配置从 Adversarial 取 32 张图，每组另用 5 张图
 
 本图组 prefill 候选中 0/5 位移不可达、2/5 实际写回拒绝。后续解码候选中 3/9 位移不可达、4/9 实际写回拒绝。细分原因及 P90 计时见 `stage6-efficiency/efficiency.json`。
 
+## POPE 核心组
+
+三个子集的六个核心组均覆盖各自的 3,000 题。原模型、本图保护、无保护、错配图和随机基的 Random、Popular 和 Adversarial F1 分别为 86.55%、84.90% 和 82.53%。REVIS 公式版分别为 86.64%、84.96% 和 82.55%。Adversarial 中本图保护相对 REVIS 公式的 F1 差值为 −0.02 个百分点，95% 区间［−0.17，+0.11］。
+
+Adversarial 的 413 个首位置触发中，四个最小修正组共同写回 158 次，四组实际位移均匹配。严格组因视觉投影预算拒绝了这 158 个同前缀状态。本图软预算下，最大实测投影变化为 0.13079。本图组的 3,000 条问答与无保护、错配图和随机基逐 token 一致，相对原模型的纠错与误改均为 0。
+
 ## HulluEdit 原生包装下的 Adversarial 对照
 
 沿用官方 HulluEdit 的编辑器、输入模板与原版 LLaVA checkpoint。两组共享 5 token greedy 设置，原生对照从最终语言模型隐藏状态直接读出。输入文件与 3,000 道官方题逐项对齐，答案用统一规则重新解析。两组均成功生成 3,000 题，无拒答或解析失败。因原版 LLaVA 包装与主实验的 Hugging Face 包装不同，独立报告配对差值。
@@ -75,4 +81,4 @@ RTX 4080 SUPER 上按配置从 Adversarial 取 32 张图，每组另用 5 张图
 | `stage6-hulluedit` | HulluEdit 编辑组与其原包装对照 |
 | `stage6-length` | 经独立 GPU 验证的 CHAIR 生成长度敏感性 |
 
-[运行与评分命令](../README.md#阶段-6--正式评测) · [阶段 6 固定配置](../configs/stage6.json)。本记录当前覆盖正式图对、CHAIR 主比较、效率测量及 HulluEdit 原生包装的正式 Adversarial 对比，其他结果随正式队列补齐。
+[运行与评分命令](../README.md#阶段-6--正式评测) · [阶段 6 固定配置](../configs/stage6.json)。正式总表、覆盖率和完整成对统计由阶段 6 汇总入口生成。

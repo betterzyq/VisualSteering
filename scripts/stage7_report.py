@@ -165,7 +165,7 @@ def final_stage7(report, mme, efficiency, cases, index):
     lines += ["", f"CHAIR 中，本图组新增幻觉描述 {own['newly_hallucinated_captions']} 条，纠正 {own['corrected_hallucinated_captions']} 条。正式评分对所有接受的本图 FP16 写回逐一核验总位移、视觉投影与边界。",
               "", "## 效率", "",
               f"32 张图的 SVD 中位数为 {1000 * median(efficiency['basis_svd_seconds']):.2f} 毫秒，建基后原模型和本图的首 token 分别为 {1000 * speed['baseline']['ttft_seconds'][0]:.2f} 与 {1000 * speed['image-protected']['ttft_seconds'][0]:.2f} 毫秒，解码中位数分别为 {speed['baseline']['decode_tokens_per_second'][0]:.2f} 与 {speed['image-protected']['decode_tokens_per_second'][0]:.2f} token/s。该测量的在线时间包含投影与模型前向，实验记录了各自的触发次数和候选不可达率。", "",
-              "## 逐样本案例", ""]
+              "## 逐样本案例", "", "以下计数以方法和问题为单位。投影超限的实例及两组实际写回审计见 `stage7/cases.json`。", ""]
     for name, values in cases["examples"].items():
         lines.append(f"- {name} 共 {values['count']} 条。" + " ".join(
             f"`{row['id']}` 的标注为 `{row['label']}`，`{row['method']}` 使原答案 `{row['before']}` 变为 `{row['after']}`。"
