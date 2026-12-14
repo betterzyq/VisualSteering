@@ -23,7 +23,7 @@ PROTOCOL = ROOT / "configs/stage6.json"
 FROZEN = ROOT / "configs/stage5-frozen.json"
 WORD = re.compile(r"\b\w+\b")
 ABLATION_NAMES = {"affine-fixed", "image-strict", "image-r4", "image-r16", "image-uncentered"}
-TABLE_FIELDS = ("suite", "method", "expected", "coverage", "accuracy", "precision", "recall", "f1", "fpr", "yes_ratio",
+TABLE_FIELDS = ("suite", "method", "expected", "generated", "coverage", "failure_rate", "accuracy", "precision", "recall", "f1", "fpr", "yes_ratio",
                 "unparseable", "refusals", "correction_rate", "corruption_rate", "CHAIRi", "CHAIRs", "object_recall",
                 "object_mentions", "mean_words", "repeated_trigram_fraction", "empty", "both_correct_rate", "correct_flip_rate")
 
@@ -257,8 +257,10 @@ def write_tables(run, report):
     for suite, result in report["suites"].items():
         for method, contents in result["methods"].items():
             counts = contents["statuses"]
+            generated, expected = counts.get("ok", 0), sum(counts.values())
             records.append({**contents["metrics"], "suite": suite, "method": method,
-                            "expected": sum(counts.values()), "coverage": counts.get("ok", 0) / sum(counts.values())})
+                            "expected": expected, "generated": generated, "coverage": generated / expected,
+                            "failure_rate": (expected - generated) / expected})
     ablations = [row for row in records if row["method"] in ABLATION_NAMES or row["method"].startswith("chair-")]
     main = [row for row in records if row not in ablations]
     anchors = {"baseline", "image-protected", "unprotected-min"}
@@ -267,7 +269,7 @@ def write_tables(run, report):
     tables = {"formal-table.csv": records, "formal-main.csv": main, "formal-ablations.csv": control_rows + ablations}
     if "native_hulluedit" in report:
         tables["formal-native-hulluedit.csv"] = [
-            {**row["metrics"], "suite": "adversarial", "method": name}
+            {**row["metrics"], "suite": "adversarial", "method": name, "failure_rate": 1 - row["metrics"]["coverage"]}
             for name, row in report["native_hulluedit"]["methods"].items()
         ]
     for file, group in tables.items():

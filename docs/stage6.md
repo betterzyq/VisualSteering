@@ -31,7 +31,7 @@
 
 ## 独立 GPU 效率测量
 
-RTX 4080 SUPER 上按配置从 Adversarial 取 32 张图，每组另用 5 张图预热。每次生成固定 16 token，batch 1、FP16，CUDA 同步首 token 与生成结束。首 token 延迟从模型生成入口起计，各组独立前向，原模型保留只读审计 hook。建基耗时在缓存填充时单独记录，32 张图的秩 16 缓存 SVD 中位数为 80.52 毫秒。下表速度和延迟均为中位数，运行覆盖率各为 32/32。
+RTX 4080 SUPER 上按配置从 Adversarial 取 32 张图，每组另用 5 张图预热。每次生成固定 16 token，batch 1、FP16，CUDA 同步首 token 与生成结束。首 token 延迟从模型生成入口起计，各组独立前向，原模型保留只读审计 hook。建基耗时在缓存填充时单独记录，32 张图的秩 16 缓存 SVD 中位数为 80.52 毫秒，包含 SVD 的首次 prefill 及单 token 生成共 192.04 毫秒。下表速度和延迟均为中位数，运行覆盖率各为 32/32。
 
 | 方法 | 首 token 毫秒 | 解码 token/s | 峰值 CUDA 分配 GiB | prefill 写回 / 候选 | 解码写回 / 候选 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -46,6 +46,17 @@ RTX 4080 SUPER 上按配置从 Adversarial 取 32 张图，每组另用 5 张图
 
 本图组 prefill 候选中 0/5 位移不可达、2/5 实际写回拒绝。后续解码候选中 3/9 位移不可达、4/9 实际写回拒绝。细分原因及 P90 计时见 `stage6-efficiency/efficiency.json`。
 
+## HulluEdit 原生包装下的 Adversarial 对照
+
+沿用官方 HulluEdit 的编辑器、输入模板与原版 LLaVA checkpoint。两组共享 5 token greedy 设置，原生对照从最终语言模型隐藏状态直接读出。输入文件与 3,000 道官方题逐项对齐，答案用统一规则重新解析。两组均成功生成 3,000 题，无拒答或解析失败。因原版 LLaVA 包装与主实验的 Hugging Face 包装不同，独立报告配对差值。
+
+| 方法 | Accuracy | F1 | Recall | FPR | Yes 比例 | 纠错 | 误改 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 原包装 LLaVA | 81.70% | 83.07% | 89.80% | 26.40% | 58.10% | 0/549 | 0/2,451 |
+| HulluEdit 仓库版 | 81.90% | 83.17% | 89.47% | 25.67% | 57.57% | 19/549 | 13/2,451 |
+
+按 500 个图像簇做 10,000 次成对 bootstrap，HulluEdit 相对自己的对照，F1 差值为 +0.10 个百分点，95% 区间［−0.20，+0.41］。Accuracy 差值为 +0.20 个百分点，95% 区间［−0.17，+0.57］。生成来自 `2f44261` 的独立工作树，配置、有效 dtype、原模型权重摘要及原始结果保存在 `stage6-hulluedit/`。
+
 ## 产物索引
 
 以下目录位于 `/root/autodl-tmp/outputs/visualsteering/`。模型、原始结果、缓存和日志留在 AutoDL。
@@ -59,4 +70,4 @@ RTX 4080 SUPER 上按配置从 Adversarial 取 32 张图，每组另用 5 张图
 | `stage6-efficiency` | 同一批样本上独立运行的建基、首 token 与解码效率 |
 | `stage6-hulluedit` | HulluEdit 编辑组与其原包装对照 |
 
-[运行与评分命令](../README.md#阶段-6--正式评测) · [阶段 6 固定配置](../configs/stage6.json)。本记录当前覆盖正式图对、CHAIR 原模型、效率测量与已完成的外部冒烟，其他结果随正式队列补齐。
+[运行与评分命令](../README.md#阶段-6--正式评测) · [阶段 6 固定配置](../configs/stage6.json)。本记录当前覆盖正式图对、CHAIR 原模型、效率测量及 HulluEdit 原生包装的正式 Adversarial 对比，其他结果随正式队列补齐。
