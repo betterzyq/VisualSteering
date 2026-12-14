@@ -65,6 +65,17 @@ def mechanism_comparison(soft, controls):
             "norm_matched": matched, "identical_generated_tokens": token_matches}
 
 
+def caption_endings(methods, eos_token_id):
+    def sequences(name):
+        return {key: value["generated_token_ids"] for key, value in by_id(methods[name], qa=False).items()}
+
+    base, repo = sequences("baseline"), sequences("revis-repo")
+    early = [key for key, ids in repo.items() if ids[-1] == eos_token_id and len(ids) < len(base[key])]
+    prefix = [key for key in early if repo[key][:-1] == base[key][:len(repo[key]) - 1]]
+    return {"eos_token_id": eos_token_id, "ended": sum(ids[-1] == eos_token_id for ids in repo.values()),
+            "earlier_than_baseline": len(early), "same_prefix_earlier_eos": len(prefix), "example_ids": prefix[:5]}
+
+
 def case_report(report):
     suites = report["suites"]
     writebacks, mechanism = {}, {}

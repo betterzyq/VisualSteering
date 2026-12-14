@@ -13,7 +13,7 @@ from stage6_score import FROZEN, PROTOCOL, verified_rows, write_tables
 from stage6_efficiency import write_efficiency_table
 from stage6_mme import mme_score
 from stage6_metrics import trigger_result
-from stage7_cases import case_report
+from stage7_cases import caption_endings, case_report
 from stage7_mme import mme_intervals
 
 
@@ -198,6 +198,8 @@ def final_stage7(report, mme, efficiency, cases, index, profile):
     pair = suites["pairs"]["methods"]["image-protected"]["metrics"]
     base_pair = suites["pairs"]["methods"]["baseline"]["metrics"]
     speed = efficiency["methods"]
+    author = chair["revis-repo"]["metrics"]
+    endings = cases["revis_repo_endings"]
     timings = profile["methods"]["image-protected"]["summary"]
     candidate, normal = timings["candidate"], timings["noncandidate"]
     mme_delta = mme["bootstrap"]["paired_intervals"]["image-protected - baseline"]["total"]
@@ -205,6 +207,9 @@ def final_stage7(report, mme, efficiency, cases, index, profile):
              f"固定 128 token 时，本图、原模型和 REVIS 公式的 CHAIRi 分别为 {pct(own['CHAIRi'])}、{pct(base['CHAIRi'])} 和 {pct(revis['CHAIRi'])}。本图相对 REVIS 公式的差值为 {comparison(report, 'chair', 'revis-formula', 'CHAIRi')}。实例类别召回分别为 {pct(own['object_recall'])}、{pct(base['object_recall'])} 和 {pct(revis['object_recall'])}。",
              f"本图与原模型的同题图对均对数分别为 {pair['both_correct']}/40 和 {base_pair['both_correct']}/40。MME 总分分别为 {mme['methods']['image-protected']['total']:.2f} 和 {mme['methods']['baseline']['total']:.2f}，差值的 95% 区间为［{mme_delta['percentile_95'][0]:+.2f}，{mme_delta['percentile_95'][1]:+.2f}］。",
              f"相对原模型，CHAIRi 差值为 {comparison(report, 'chair', 'baseline', 'CHAIRi')}。Adversarial 的 F1 差值为 {comparison(report, 'adversarial', 'baseline', 'f1')}。在这些测试中，召回、图对和通用能力的汇总值保持稳定，尚无可靠证据表明本图保护降低了幻觉率。",
+             "", "## 仓库版 REVIS 与描述长度", "",
+             f"相同的 128 token 上限下，REVIS 仓库版的 CHAIRi 为 {pct(author['CHAIRi'])}，实例类别召回为 {pct(author['object_recall'])}，平均长度为 {author['mean_words']:.2f} 词，原模型为 {base['mean_words']:.2f} 词。{author['images_with_lower_recall']} 张图的实例类别召回下降，{author['images_with_higher_recall']} 张上升。",
+             f"仓库版有 {endings['ended']} 条生成了结束符，其中 {endings['earlier_than_baseline']} 条更早结束。{endings['same_prefix_earlier_eos']} 条在结束符之前与原模型的前缀逐 token 相同。幻觉率下降伴随明显的描述缩短和召回损失。仓库版使用作者向量、阈值与全位置 hook，和公式版分开报告。",
              "", "## 长度敏感性", "",
              "| 上限 | 方法 | 平均词数 | CHAIRi | 实例类别召回 | 解码候选位置 | 解码写回 |",
              "| ---: | --- | ---: | ---: | ---: | ---: | ---: |"]
@@ -260,6 +265,7 @@ def final_stage7(report, mme, efficiency, cases, index, profile):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-root", type=Path, required=True, help="Directory containing the stage6 run directories")
+    parser.add_argument("--stage2-dir", type=Path, help="Stage 2 inputs for the generation config")
     parser.add_argument("--receipt", type=Path, required=True)
     parser.add_argument("--stage", choices=("6", "7"), required=True)
     args = parser.parse_args()
@@ -278,6 +284,13 @@ def main():
                 raise ValueError(f"Profiling observations changed for {name}.")
         index["profile"] = {"path": str(path), "sha256": sha256(path), "signature": profile["signature"]}
         cases = case_report(report)
+        inputs = load_json((args.stage2_dir or root / "stage2-coco-llava") / "inputs.json")
+        if inputs["model"] != report["model"]:
+            raise ValueError("Caption ending check must use the original checkpoint.")
+        generation = Path(inputs["model_dir"]) / "generation_config.json"
+        cases["revis_repo_endings"] = caption_endings(report["suites"]["chair"]["methods"],
+                                                     load_json(generation)["eos_token_id"])
+        index["generation_config_sha256"] = sha256(generation)
         save_json(root / "stage7/cases.json", cases)
         text = final_stage7(report, mme, efficiency, cases, index, profile)
     save_json(root / "stage7/provenance.json", index)

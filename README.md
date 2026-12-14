@@ -207,7 +207,7 @@ python scripts/stage6_score.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
 python scripts/stage7_profile.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
   --efficiency-dir "$EFFICIENCY" --output "$OUTPUT_ROOT/stage7/profile.json"
 python scripts/stage7_report.py --output-root "$OUTPUT_ROOT" --stage 6 --receipt docs/stage6-final.md
-python scripts/stage7_report.py --output-root "$OUTPUT_ROOT" --stage 7 --receipt docs/stage7.md
+python scripts/stage7_report.py --stage2-dir "$STAGE2" --output-root "$OUTPUT_ROOT" --stage 7 --receipt docs/stage7.md
 ```
 
 请使用空的输出根目录复跑整套生成。已有 AutoDL 结果分布在多个提交的运行目录中，可从干净检出单独重新评分。设 `OUTPUT_ROOT=/root/autodl-tmp/outputs/visualsteering` 并复用上文的 `STAGE2`、`STAGE5` 与 `REVIS_DIR`，在独立目录中写出评分表。
