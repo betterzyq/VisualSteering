@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import csv
 from pathlib import Path
 import random
 from time import perf_counter
@@ -54,6 +55,31 @@ def measured_decode(engine, sample, image, method, tokens):
         raise RuntimeError("Efficiency budget or first-token observer failed.")
     return {**out, "ttft_seconds": observer.elapsed, "model_generation_seconds": observer.total,
             "decode_tokens_per_second": (tokens - 1) / (observer.total - observer.elapsed)}
+
+
+def write_efficiency_table(path, output):
+    fields = ("method", "timed_rows", "failed_rows", "svd_ms_median", "ttft_ms_p50", "ttft_ms_p90", "decode_tok_s_p50",
+              "decode_tok_s_p90", "peak_allocated_gib", "prefill_triggers", "prefill_writebacks", "decode_triggers",
+              "decode_writebacks", "prefill_unreachable_rate", "decode_unreachable_rate")
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fields)
+        writer.writeheader()
+        for method, row in output["methods"].items():
+            prefill, decode = (row["trace"][phase] for phase in ("prefill", "decode"))
+            success = row["statuses"].get("ok", 0)
+            writer.writerow({
+                "method": method, "timed_rows": success, "failed_rows": sum(row["statuses"].values()) - success,
+                "svd_ms_median": 1000 * float(np.median(output["basis_svd_seconds"])),
+                "ttft_ms_p50": 1000 * row["ttft_seconds"][0] if success else None,
+                "ttft_ms_p90": 1000 * row["ttft_seconds"][1] if success else None,
+                "decode_tok_s_p50": row["decode_tokens_per_second"][0] if success else None,
+                "decode_tok_s_p90": row["decode_tokens_per_second"][1] if success else None,
+                "peak_allocated_gib": row["peak_bytes"] / (2**30),
+                "prefill_triggers": prefill["candidate_positions"], "prefill_writebacks": prefill["applied_positions"],
+                "decode_triggers": decode["candidate_positions"], "decode_writebacks": decode["applied_positions"],
+                "prefill_unreachable_rate": prefill["total_unreachable_rate_given_candidate"],
+                "decode_unreachable_rate": decode["total_unreachable_rate_given_candidate"],
+            })
 
 
 def main():
@@ -112,6 +138,7 @@ def main():
             values = [row[field] for row in ok]
             output["methods"][name][field] = np.quantile(values, [0.5, 0.9]).tolist() if values else None
         save_json(out / "efficiency.json", output)
+        write_efficiency_table(out / "efficiency-table.csv", output)
         if statuses != {"ok": len(benchmark)}:
             raise RuntimeError(f"Incomplete efficiency sample coverage: {name}.")
         print(name, output["methods"][name]["ttft_seconds"], output["methods"][name]["decode_tokens_per_second"], flush=True)
