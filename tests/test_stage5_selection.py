@@ -1,0 +1,55 @@
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from stage4_control import intervene
+from stage5_gate import fit_ridge, score_cutoff
+from stage5_tune import choose_budget
+
+
+class TestStage5Selection(unittest.TestCase):
+    def test_strict_tied_cutoff_respects_false_positive_count(self):
+        scores = np.array([0., 1., 2., 3., 3.])
+        self.assertEqual(np.count_nonzero(scores > score_cutoff(scores, 0.2)), 0)
+        self.assertEqual(np.count_nonzero(scores > score_cutoff(scores, 0.4)), 2)
+
+    def test_probe_direction_increases_factual_score(self):
+        states = np.array([[0., 0.], [0., 1.], [0.1, 0.], [0.1, 1.], [2., 0.], [2., 1.]])
+        labels = np.array(["TN", "TN", "TP", "TP", "FP", "FP"])
+        w, theta, penalty = fit_ridge(states, labels, 0.1)
+        self.assertAlmostEqual(np.linalg.norm(w), 1)
+        self.assertGreater(penalty, 0)
+        self.assertTrue(np.all(states[labels == "FP"] @ w - theta < 0))
+
+    def test_soft_evidence_budget_is_applied_before_true_writeback(self):
+        h = torch.zeros(2, dtype=torch.float16)
+        w = torch.tensor([1., 0.], dtype=torch.float64)
+        basis = w.reshape(-1, 1)
+        config = {"revis_alpha": 1.1, "affine_fixed_step": 0.5}
+        args = (h, w, w, 0.25, 0.5, 0.5, basis, basis, "image-strict", config)
+        self.assertEqual(intervene(*args)[1]["status"], "visual_unreachable")
+        edited, record = intervene(*args, epsilon_v=0.25)
+        self.assertEqual(edited.tolist(), [0.25, 0.0])
+        self.assertTrue(record["writeback"]["visual_budget_met"])
+        self.assertEqual(record["current_image_projection_change"], 0.25)
+
+    def test_select_budgets_before_local_rank_comparison(self):
+        class Sweep:
+            def trial(self, r, rho, eps):
+                benefit = int((rho, eps) == (0.03, 0.1))
+                return {
+                    "rank": r, "rho_ratio": rho, "epsilon_ratio": eps,
+                    "counts": {"own_distinct": benefit, "matched": 5, "common": 6},
+                }, []
+
+        grid, ranks, selected = choose_budget(
+            Sweep(), {"initial_rank": 8, "rank_candidates": [4, 8, 16],
+                      "rho_ratios": [0.01, 0.03, 0.06], "epsilon_ratios": [0.0, 0.1, 0.25]},
+        )
+        self.assertEqual(len(grid), 9)
+        self.assertEqual({(r["rho_ratio"], r["epsilon_ratio"]) for r in ranks}, {(0.03, 0.1)})
+        self.assertEqual(selected["rank"], 8)
