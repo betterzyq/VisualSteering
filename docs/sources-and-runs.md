@@ -27,3 +27,4 @@ REVIS README 指定 Transformers ≥4.53.0。固定提交的 `main_all_visual_on
 - [阶段 3 验收记录](stage3.md)
 - [阶段 4 验收记录](stage4.md)
 - [阶段 5 验收记录](stage5.md)
+- [阶段 6 正式运行记录](stage6.md)
