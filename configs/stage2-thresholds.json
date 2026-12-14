@@ -1,0 +1,62 @@
+{
+  "affine": {
+    "direction_key": "unit_visual",
+    "factual_percentile": 10,
+    "score": "w_dot_h - theta",
+    "theta": -3.1340795198009275,
+    "trigger": "score < 0"
+  },
+  "argmax_delta_layer": 15,
+  "calibration_counts": {
+    "FN": 29,
+    "FP": 30,
+    "TN": 270,
+    "TP": 271,
+    "failed": 0,
+    "unknown": 0
+  },
+  "calibration_images": 300,
+  "calibration_manifest_sha256": "ba875ae31acfcfdce230f4db40550cda11767862caa6b3bba1cc86e425b6a973",
+  "calibration_table": "calibration-300.json",
+  "config_sha256": "6d71d49031ea0984a73f8f28dcc8cfc128166f4c4a89d08db26f74b92f5ff8a9",
+  "development_gate_status": {
+    "affine_negative_dot": "weak_or_inverted",
+    "revis": "weak_or_inverted"
+  },
+  "direction_file": "directions.pt",
+  "direction_index": 22,
+  "direction_sha256": "4a90562064b3c02254b703fc0c451b09cd4cfd7606e82b6d61d65e64693637d5",
+  "direction_shape": [
+    32,
+    4096
+  ],
+  "gpu_run_git_sha": "62506c2f638bf415702c591f687339cc98104c63",
+  "image_inventory_sha256": "a845ac071622a14de2c2cbdcb08199bec5a652517e33204aeffdb019f3296a34",
+  "layer_numbering": "zero-based decoder block output",
+  "manifest_git_sha": "4a8922d9a9ebed3e5040dcfd0c5167878df2e1ce",
+  "manifest_sha256": {
+    "calibration.jsonl": "ba875ae31acfcfdce230f4db40550cda11767862caa6b3bba1cc86e425b6a973",
+    "chair-test.jsonl": "38e1c7451843ce0382eba925e28fa7b0e29ed81c26a95b8c9f05d68524281a5b",
+    "coco_pope_adversarial.json": "420b3407db1fa9f1187a805dca41cb7b97fd91504e6c2179706188c107fb8ef8",
+    "coco_pope_popular.json": "72c1a8ad45d0c13514f5f22598261df41d3b533854d29682e924db50ed8aa753",
+    "coco_pope_random.json": "ac25245170b975a5bdf9080b23fd431dfe6be458bc038259c1f4f09a6bef7994",
+    "development-captions.jsonl": "2d0db3c3fef8731f3fc6ea6ff2e7190a7507f9eec4359a7711ef25a57bf1343b",
+    "development-pairs.jsonl": "714c8bca556c3dbd7aa35ad0a3462d538bcb0456109d3415c1c302ffd0841f21",
+    "development.jsonl": "2f10ac3951bfd681651dcfe782cff9fd5fa1d10ac17b6ce38ab9a7e04105a5ee",
+    "extraction.jsonl": "d214305a082a5974025325c2096ca1727b340cd2de1710259c56d71ddad8a7ac",
+    "pope-test.jsonl": "ef2e14a93f281ca400d087bdd044fb977ee8bc06f12fb165264ebb4065465918"
+  },
+  "model_id": "llava-hf/llava-1.5-7b-hf",
+  "model_revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "revis": {
+    "direction_key": "visual",
+    "factual_percentile": 90,
+    "risk": "-cos(h, v_visual)",
+    "tau": 0.03648006475788841,
+    "trigger": "risk > tau"
+  },
+  "run_id": "stage2-coco-llava",
+  "seed": 42,
+  "selected_layer": 22,
+  "status": "selected"
+}
