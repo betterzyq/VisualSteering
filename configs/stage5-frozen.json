@@ -1,0 +1,78 @@
+{
+  "baseline_git_sha": "a16edc3bff4cbd69b8449a42fd68a0941a808c38",
+  "budget_search_sha256": "92c62f603140136528dba3f87b0d21c838b51601f1c84ccf852d091eff986dd0",
+  "decode_git_sha": "8a03361ebc971bb94beceb99b86dc95021bd7329",
+  "development_comparison_sha256": "364950314009b74276df8ac3aa3da1bd1160fd3803601da36028293b0aba2864",
+  "development_config_sha256": "76ee7b25e598c760c572d8dd77a8afe0261944fcc25dc454611b3925ad93bee6",
+  "development_manifest_sha256": "a9fc2bb7ef8dfddc6fcb54e8466758a4720e66dbb49239d2f9bdaf2c9615f9cb",
+  "development_run": "stage5-development",
+  "direction_sha256": "4a90562064b3c02254b703fc0c451b09cd4cfd7606e82b6d61d65e64693637d5",
+  "evidence_criteria": {
+    "cached_qa_latency_within_limit": true,
+    "caption_recall_within_tolerance": true,
+    "higher_f1_than_both_wrong_basis_controls": false,
+    "higher_f1_than_unprotected": false,
+    "matched_distinct_own_image_edit": false,
+    "pair_accuracy_preserved_vs_unprotected": true
+  },
+  "formal_chair_max_new_tokens": 128,
+  "formal_manifests": {
+    "adversarial": {
+      "file": "coco_pope_adversarial.json",
+      "images": 500,
+      "rows": 3000,
+      "sha256": "420b3407db1fa9f1187a805dca41cb7b97fd91504e6c2179706188c107fb8ef8"
+    },
+    "chair": {
+      "file": "chair-test.jsonl",
+      "images": 500,
+      "rows": 500,
+      "sha256": "38e1c7451843ce0382eba925e28fa7b0e29ed81c26a95b8c9f05d68524281a5b"
+    },
+    "pairs": {
+      "file": "manifest.jsonl",
+      "images": 80,
+      "rows": 80,
+      "sha256": "e18831c9cc00be8ddf040e23c6eb4aa1da3c32280acd8e08dc4166bacef21c86"
+    },
+    "popular": {
+      "file": "coco_pope_popular.json",
+      "images": 500,
+      "rows": 3000,
+      "sha256": "72c1a8ad45d0c13514f5f22598261df41d3b533854d29682e924db50ed8aa753"
+    },
+    "random": {
+      "file": "coco_pope_random.json",
+      "images": 500,
+      "rows": 3000,
+      "sha256": "ac25245170b975a5bdf9080b23fd431dfe6be458bc038259c1f4f09a6bef7994"
+    }
+  },
+  "formal_pair_images_sha256": "8164f6342ca3b4490090e48619eb461c51234f30013ead4e157fd1986ba5dc3b",
+  "formal_popegenerative_max_new_tokens": 5,
+  "gate": "stage2-affine",
+  "gate_sha256": "731dac2c7872733437987d2e948aa77a778291dc34102dde607ebdf944b13ff3",
+  "interpretation": "geometry_constraint_control",
+  "layer": 22,
+  "matched_fixed_prefix_count": 27,
+  "max_relative_latency": 1.3,
+  "object_recall_tolerance": 0.01,
+  "primary_comparator": "revis-formula",
+  "primary_metric": "CHAIRi",
+  "profile": {
+    "epsilon_ratio": 0.25,
+    "rank": 8,
+    "rho_ratio": 0.01
+  },
+  "revis_tau": 0.03648006475788841,
+  "secondary_metrics": [
+    "POPE-Adversarial F1",
+    "pair both correct",
+    "object recall",
+    "corruption rate"
+  ],
+  "status": "frozen_for_formal_evaluation",
+  "theta": -3.1340795198009275,
+  "tighter_sensitivity_sha256": "a474f45e14069662df39ba7d529beea060d27c088788c90bd161a2e414a7c6c4",
+  "writeback_budget_policy": "Reject any minimum correction whose true writeback violates the affine boundary or either displacement budget."
+}

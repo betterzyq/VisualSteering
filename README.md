@@ -105,3 +105,33 @@ python scripts/run_stage4.py \
 ```
 
 从原代码提交和同一运行目录恢复时可复用图像基与逐样本结果。用 `--retry-failures` 重试已记录的失败样本。`comparison.json` 汇总七组数据，`fixed-prefix.jsonl` 和 `audit.json` 保存局部机制与真实 GPU hook 验收证据。
+
+## 阶段 5 · 开发验证与冻结
+
+从仓库根目录运行。`STAGE2` 指向已冻结的阶段 2 运行目录，`REVIS_DIR` 沿用阶段 1 的固定版本。复跑整套流程时为 `STAGE5` 选一个新目录。恢复中断运行时使用原代码提交、配置与运行目录。
+
+```bash
+STAGE2=/path/to/runs/stage2-coco-llava
+STAGE5=/path/to/runs/stage5-development
+
+python scripts/stage5_baseline.py --stage2-dir "$STAGE2" --run-dir "$STAGE5"
+python scripts/stage5_tune.py --stage2-dir "$STAGE2" --run-dir "$STAGE5"
+python scripts/stage5_decode.py --stage2-dir "$STAGE2" --run-dir "$STAGE5"
+python scripts/stage5_report.py --run-dir "$STAGE5" --revis-dir "$REVIS_DIR"
+python scripts/stage5_sensitivity.py --stage2-dir "$STAGE2" --run-dir "$STAGE5"
+python scripts/stage5_formal.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" --prepare-pairs
+python scripts/stage5_freeze.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --output "$STAGE5/frozen.json" --budget-csv "$STAGE5/budget.csv"
+python scripts/stage5_formal.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --frozen "$STAGE5/frozen.json" --dry-run
+```
+
+[阶段 5 验收记录](docs/stage5.md)给出已发布实验的路径与结果。使用已发布实验的 `STAGE2` 与 `STAGE5` 时，dry run 可省略 `--frozen`，使用仓库中的[冻结配置](configs/stage5-frozen.json)。正式核心生成入口示例如下，逐样本结果保存在 `$FORMAL_OUT/adversarial/image-protected/results.jsonl`。
+
+```bash
+FORMAL_OUT=/path/to/runs/stage6-formal
+python scripts/stage5_formal.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --suite adversarial --method image-protected --run-dir "$FORMAL_OUT"
+```
+
+正式子集为 `random`、`popular`、`adversarial`、`chair`、`pairs`。方法为 `baseline`、`revis-formula`、`unprotected-min`、`image-protected`、`mismatch-protected`、`random-protected`、`image-strict`、`affine-fixed`。同一代码和冻结配置可在原目录恢复生成，`--retry-failures` 重试失败样本。正式 CHAIR 描述上限为 128 token，问答保持 5 token。

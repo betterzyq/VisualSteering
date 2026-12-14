@@ -1,0 +1,16 @@
+search,rank,rho_ratio,epsilon_ratio,fixed_prefixes,triggered,unprotected_applied,own_applied,mismatch_applied,random_applied,common_reachable,norm_matched,own_distinct
+rank8_grid,8,0.01,0.0,500,68,27,0,0,0,0,0,0
+rank8_grid,8,0.01,0.1,500,68,27,25,25,27,25,25,0
+rank8_grid,8,0.01,0.25,500,68,27,27,27,27,27,27,0
+rank8_grid,8,0.03,0.0,500,68,27,0,0,0,0,0,0
+rank8_grid,8,0.03,0.1,500,68,27,27,27,27,27,27,0
+rank8_grid,8,0.03,0.25,500,68,27,27,27,27,27,27,0
+rank8_grid,8,0.06,0.0,500,68,27,0,0,0,0,0,0
+rank8_grid,8,0.06,0.1,500,68,27,27,27,27,27,27,0
+rank8_grid,8,0.06,0.25,500,68,27,27,27,27,27,27,0
+nested_rank_local,4,0.01,0.25,500,68,27,27,27,27,27,27,0
+nested_rank_local,8,0.01,0.25,500,68,27,27,27,27,27,27,0
+nested_rank_local,16,0.01,0.25,500,68,27,27,27,27,27,27,0
+tighter_cap_local,8,0.01,0.01,500,68,27,0,0,22,0,0,0
+tighter_cap_local,8,0.01,0.025,500,68,27,9,7,26,5,5,0
+tighter_cap_local,8,0.01,0.05,500,68,27,18,19,27,17,17,0
