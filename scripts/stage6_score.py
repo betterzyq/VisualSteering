@@ -77,6 +77,7 @@ def caption_result(rows, reference, evaluator, truth):
     entries = []
     lengths, repeated = [], []
     empty = zero_mentions = better = worse = original_true = 0
+    original_hallucinated = corrected = corrupted = 0
     for row in rows:
         image = row["image_id"]
         caption = row.get("answer", "") if row["status"] == "ok" else ""
@@ -92,7 +93,13 @@ def caption_result(rows, reference, evaluator, truth):
         matched = len(set(objects) & annotated)
         original = reference[row["id"]]
         old_text = original.get("answer", "") if original["status"] == "ok" else ""
-        old = len(set(evaluator.caption_to_words(old_text)[1]) & annotated)
+        original_objects = evaluator.caption_to_words(old_text)[1]
+        old = len(set(original_objects) & annotated)
+        was_hallucinated = any(name not in evaluator.imid_to_objects[image] for name in original_objects)
+        original_hallucinated += was_hallucinated
+        if row["status"] == "ok":
+            corrected += was_hallucinated and invalid == 0 and bool(objects)
+            corrupted += not was_hallucinated and invalid > 0
         original_true += old
         better += matched > old
         worse += matched < old
@@ -114,6 +121,10 @@ def caption_result(rows, reference, evaluator, truth):
         paired_object_recall_change=ratio(totals["object_recall"][0] - original_true, totals["object_recall"][1]),
         images_with_higher_recall=better, images_with_lower_recall=worse,
         mean_object_mentions=ratio(totals["CHAIRi"][1], len(rows)),
+        corrected_hallucinated_captions=corrected, newly_hallucinated_captions=corrupted,
+        original_hallucinated_captions=original_hallucinated,
+        correction_rate=ratio(corrected, original_hallucinated),
+        corruption_rate=ratio(corrupted, len(rows) - original_hallucinated),
         repeated_trigram_fraction=ratio(sum(repeated), sum(lengths)),
         mean_generated_tokens=mean([len(row["generated_token_ids"]) for row in rows if "generated_token_ids" in row]),
     )
@@ -153,7 +164,7 @@ def results_in(roots, suite, manifest):
 
 def audit_group(method, rows, originals):
     keys = ("prompt_ids_sha256", "pixel_tensor_sha256", "visual_prefix_sha256")
-    comparable = ("baseline", "revis-formula", "unprotected-min", "image-protected", "mismatch-protected",
+    comparable = ("baseline", "revis-formula", "revis-repo", "vcd-greedy", "unprotected-min", "image-protected", "mismatch-protected",
                   "random-protected", "image-strict", "affine-fixed", "image-r4", "image-r16", "image-uncentered",
                   "chair-64-baseline", "chair-64-image-protected", "chair-256-baseline", "chair-256-image-protected")
     for row in rows:
@@ -197,6 +208,8 @@ def score_suite(suite, results, bootstrap, chair=None):
             names = ("-".join(method.split("-")[:2]) + "-baseline",)
         else:
             names = ("baseline", "revis-formula")
+            if method == "image-protected" and suite in {"chair", "pairs", "adversarial"}:
+                names += ("unprotected-min", "mismatch-protected", "random-protected", "image-strict", "affine-fixed")
         for name in names:
             if name == method or name not in cluster_tables:
                 continue

@@ -135,3 +135,59 @@ python scripts/stage5_formal.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
 ```
 
 正式子集为 `random`、`popular`、`adversarial`、`chair`、`pairs`。方法为 `baseline`、`revis-formula`、`unprotected-min`、`image-protected`、`mismatch-protected`、`random-protected`、`image-strict`、`affine-fixed`。同一代码和冻结配置可在原目录恢复生成，`--retry-failures` 重试失败样本。正式 CHAIR 描述上限为 128 token，问答保持 5 token。
+
+## 阶段 6 · 正式评测
+
+沿用 `STAGE2`、`STAGE5` 和 `REVIS_DIR`。评分需要 `inflect==7.5.0` 和 `nltk==3.9.2`，MME 清单准备需要 `pyarrow==23.0.1`。正式运行使用阶段 5 的冻结配置。启动前执行上一节的 dry run。
+
+```bash
+CORE=/path/to/runs/stage6-core
+EXT=/path/to/runs/stage6-extensions
+EXTERNAL=/path/to/runs/stage6-external
+EFFICIENCY=/path/to/runs/stage6-efficiency
+MME_DIR=/path/to/pinned/MME
+
+python scripts/stage6_shared.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$CORE" --suites chair pairs adversarial random popular
+
+for suite in chair pairs adversarial; do
+  python scripts/stage6_extensions.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+    --core-run-dir "$CORE" --run-dir "$EXT" --suite "$suite"
+done
+
+python scripts/stage6_mme.py --mme-dir "$MME_DIR"
+python scripts/stage6_extensions.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$EXT" --suite mme --mme-dir "$MME_DIR"
+python scripts/stage6_mme.py --mme-dir "$MME_DIR" --run-dir "$EXT"
+
+python scripts/stage6_efficiency.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$EFFICIENCY"
+```
+
+核心生成记录每次实际 FP16 写回。如果多个方法在每个位置产生逐位相同的写回，它们共享该次贪婪生成，并分别保存各自的干预轨迹。任一位置有差异的组会独立生成。问法、图像和建基条件相同的 POPE 跨子集记录可复用，逐条记录来源。`--smoke` 用 8 条样本与独立 GPU 生成对照，请为它指定独立的运行目录。效率入口使用各组独立前向和同步计时，排除共享解码和恢复缓存的时间。
+
+下载 [MME 固定 revision](https://huggingface.co/datasets/lmms-lab-encoder/MME/tree/d6c9023f017b564f7b3ccccf5348166bce8fdbcd) 的四个 parquet 到 `MME_DIR`，文件名与 SHA-256 见 [阶段 6 配置](configs/stage6.json)。MME 保留题目的原始 Yes/No 提示，使用与 POPE 相同的模型、greedy 和 5 token 生成上限。分别报告 14 个子任务的准确率与同图两题均对率，以及感知、认知与总分。
+
+REVIS 仓库版使用原仓库的全位置 hook 和阶段 1 验证过的作者向量与阈值。VCD 使用原仓库的图像扩散噪声、对比公式与候选 token 截断规则，在同一 Hugging Face checkpoint 上执行 greedy。HulluEdit 使用原仓库的模型包装、视觉处理和编辑器。先用它自己的解码设置做 GPU 冒烟，再让编辑组和原 LLaVA 对照使用一致的 5 token greedy 设置。
+
+```bash
+VCD_DIR=/path/to/VCD
+HULLUEDIT_DIR=/path/to/HulluEdit
+NATIVE_MODEL_DIR=/path/to/llava-v1.5-7b
+HULLUEDIT_RUN=/path/to/runs/stage6-hulluedit
+
+python scripts/stage6_external.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$EXTERNAL" --suite adversarial --upstream-dir "$REVIS_DIR" --method revis-repo
+python scripts/stage6_external.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$EXTERNAL" --suite adversarial --upstream-dir "$VCD_DIR" --method vcd-greedy
+python scripts/stage6_hulluedit.py --hulluedit-dir "$HULLUEDIT_DIR" --model-dir "$NATIVE_MODEL_DIR" \
+  --stage2-dir "$STAGE2" --run-dir "${HULLUEDIT_RUN}-smoke" --native-smoke
+python scripts/stage6_hulluedit.py --hulluedit-dir "$HULLUEDIT_DIR" --model-dir "$NATIVE_MODEL_DIR" \
+  --stage2-dir "$STAGE2" --run-dir "$HULLUEDIT_RUN"
+
+python scripts/stage6_score.py --stage2-dir "$STAGE2" --stage5-dir "$STAGE5" \
+  --run-dir "$CORE" --extra-run-dir "$EXT" --extra-run-dir "$EXTERNAL" \
+  --hulluedit-run-dir "$HULLUEDIT_RUN" --revis-dir "$REVIS_DIR"
+```
+
+`formal-table.csv` 汇总 POPE、CHAIR 和图对指标，`formal-scores.json` 保存逐组分母、覆盖率、输出哈希和成对差值区间。需要查看单个已完成的子集时，给评分入口传 `--suites`，并省略尚未产出的 `--hulluedit-run-dir`。未知、拒答、失败和空描述的计数都留在报告中。HulluEdit 及其原生对照单独计分。核心组和消融可在原运行目录逐样本恢复，并保留对应的代码和配置版本。
