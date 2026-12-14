@@ -4,6 +4,7 @@ import argparse
 import ast
 from collections import Counter
 import csv
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 import re
@@ -69,6 +70,8 @@ def chair_evaluator(revis, annotations_file, annotations_dir, ids, config):
         _, categories, _, present, _ = coco_index(archive, "val2014")
     evaluator = env["CHAIR"](ids, str(annotations_dir), str(vocabulary))
     evaluator.get_annotations()
+    # The pinned scorer only reads the parsed word lists, including for repeated captions across methods.
+    evaluator.caption_to_words = lru_cache(maxsize=8192)(evaluator.caption_to_words)
     names = {code: evaluator.inverse_synonym_dict[name] for code, name in categories.items()}
     truth = {key: {names[code] for code in present.get(key, set())} for key in ids}
     provenance = {**config, "annotations_archive_sha256": sha256(annotations_file),
