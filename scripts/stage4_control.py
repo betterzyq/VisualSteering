@@ -18,12 +18,12 @@ def project_length(basis, delta):
     return (basis.mT @ delta.double()).norm().item()
 
 
-def intervene(h, w, v, theta, tau, rho, current, selected, method, config, enabled=True):
+def intervene(h, w, v, theta, tau, rho, current, selected, method, config, enabled=True, *, epsilon_v=None):
     before = torch.dot(w.double(), h.double()).item() - theta
     risk = -F.cosine_similarity(h.float(), v.float(), dim=0).item()
     is_revis = method == "revis-formula"
     budget = None if is_revis or method == "baseline" else rho
-    cap = 0.0 if method in STRICT else math.inf
+    cap = (0.0 if epsilon_v is None else epsilon_v) if method in STRICT else math.inf
     triggered = risk > tau if is_revis else before < 0
     eligible = enabled and method != "baseline" and triggered
     record = {

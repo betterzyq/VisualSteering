@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "question_suffix": " Please answer yes or no.",
+  "qa_max_new_tokens": 5,
+  "caption_max_new_tokens": 32,
+  "formal_caption_max_new_tokens": 128,
+  "center": true,
+  "rank": 16,
+  "initial_rank": 8,
+  "rank_candidates": [4, 8, 16],
+  "revis_alpha": 1.1,
+  "affine_fixed_step": 0.5,
+  "rho_ratios": [0.01, 0.03, 0.06],
+  "epsilon_ratios": [0.0, 0.1, 0.25],
+  "norm_match_relative": 0.10,
+  "gate": {
+    "tn_fpr": 0.10,
+    "ridge_scale": 0.10,
+    "min_dev_fp_tn_auc": 0.60,
+    "min_dev_fp_trigger_rate": 0.20,
+    "max_dev_tp_trigger_rate": 0.15
+  },
+  "object_recall_tolerance": 0.01,
+  "max_relative_latency": 1.30,
+  "pair_audit_count": 10,
+  "formal_pair_seed": 2042,
+  "formal_pair_pool": 200,
+  "formal_pair_count": 40
+}
