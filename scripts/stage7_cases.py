@@ -44,14 +44,36 @@ def checks(soft, strict, base=None):
             "examples": events}
 
 
+def mechanism_comparison(soft, controls):
+    token_matches = {method: sum(row["generated_token_ids"] == rows[row_id]["generated_token_ids"]
+                                 for row_id, row in soft.items()) for method, rows in controls.items()}
+    candidates = reachable = matched = 0
+    for row_id, row in soft.items():
+        steps = [row["trace"][0], *(rows[row_id]["trace"][0] for rows in controls.values())]
+        if not steps[0]["candidate_trigger"]:
+            continue
+        candidates += 1
+        if any(step["B_before"] != steps[0]["B_before"] for step in steps[1:]):
+            raise ValueError(f"Mechanism comparison uses different prefill states for {row_id}.")
+        if all(step["actual_trigger"] for step in steps):
+            reachable += 1
+            norms = [step["actual_norm"] for step in steps]
+            matched += max(norms) - min(norms) <= 0.1 * max(norms)
+    return {"rows": len(soft), "prefill_candidates": candidates, "reachable_all": reachable,
+            "norm_matched": matched, "identical_generated_tokens": token_matches}
+
+
 def case_report(report):
     suites = report["suites"]
-    writebacks = {}
+    writebacks, mechanism = {}, {}
+    family = ("unprotected-min", "mismatch-protected", "random-protected")
     for name in ("adversarial", "chair", "pairs"):
         methods = suites[name]["methods"]
         qa = name != "chair"
         baseline = by_id(methods["baseline"]) if qa else None
-        writebacks[name] = checks(by_id(methods["image-protected"], qa=qa), by_id(methods["image-strict"], qa=qa), baseline)
+        soft = by_id(methods["image-protected"], qa=qa)
+        writebacks[name] = checks(soft, by_id(methods["image-strict"], qa=qa), baseline)
+        mechanism[name] = mechanism_comparison(soft, {method: by_id(methods[method], qa=qa) for method in family})
     methods = suites["adversarial"]["methods"]
     baseline = by_id(methods["baseline"])
     examples = defaultdict(list)
@@ -77,6 +99,6 @@ def case_report(report):
     ranked = sorted(pairs.values(), key=lambda pair: (
         not any(row["id"] in rescue_ids for row in pair), pair[0]["pair_id"],
     ))
-    return {"writebacks": writebacks, "pairs": [row for pair in ranked[:4] for row in pair],
+    return {"writebacks": writebacks, "mechanism": mechanism, "pairs": [row for pair in ranked[:4] for row in pair],
             "examples": {name: {"count": len(examples[name]), "rows": examples[name][:4]}
                          for name in ("成功纠错", "正确答案被误改", "未写回且漏报正例")}}

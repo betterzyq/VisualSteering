@@ -151,6 +151,9 @@ def final_stage7(report, mme, efficiency, cases, index):
     for suite, metric in (("chair", "CHAIRi"), ("adversarial", "f1"), ("pairs", "both_correct_rate")):
         for method in ("unprotected-min", "mismatch-protected", "random-protected"):
             lines.append(f"- {suite} 的 {metric}，本图相对 `{method}` 为 {comparison(report, suite, method, metric)}。")
+    for suite, row in cases["mechanism"].items():
+        identical = "、".join(str(row["identical_generated_tokens"][m]) for m in ("unprotected-min", "mismatch-protected", "random-protected"))
+        lines.append(f"- {suite} 共 {row['prefill_candidates']} 次首位置触发，四组共同写回 {row['reachable_all']} 次，其中位移范数差在最大范数 10% 以内的有 {row['norm_matched']} 次。相对于无保护、错配图、随机基，本图的整条输出 token 相同数依次为 {identical}，各比较均有 {row['rows']} 条。")
     lines += ["", "相同输入的首位置用于检查软预算是否解除了严格限制。之后的位置使用各自的生成轨迹，轨迹计数按各方法的实际写回位置统计。", "",
               "| 子集 | 软预算写回且严格组因视觉预算拒绝 | 对应原本正确后误改 | 同前缀最大投影变化 | 全轨迹写回次数 | 全轨迹最大投影变化 |",
               "| --- | ---: | ---: | ---: | ---: | ---: |"]
