@@ -53,3 +53,11 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(first_difference([6, 7], [6, 2], 2), "eos")
         self.assertEqual(first_difference([6, 7, 2], [6, 9, 2], 2), "content")
         self.assertEqual(first_difference([6, 2], [6, 2], 2), "identical")
+
+
+class SuiteTests(unittest.TestCase):
+    def test_frozen_arm_names(self):
+        from stage9_run import suite_arms, CONFIG, load_json
+        cfg = load_json(CONFIG)
+        self.assertEqual(suite_arms(cfg, "pairs"), cfg["pair_arms"])
+        self.assertEqual(suite_arms(cfg, "caption"), cfg["caption_arms"])

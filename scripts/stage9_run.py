@@ -183,6 +183,10 @@ def smoke_checks(exp, row, image):
     return dict(id=row["id"], lengths={k: len(v) for k, v in results.items()}, matched=True)
 
 
+def suite_arms(cfg, suite):
+    return cfg[{"pairs": "pair_arms", "caption": "caption_arms"}[suite]]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("source", "revis", "data", "output"):
@@ -210,7 +214,8 @@ def main():
                     data=info, environment=exp.meta, config=cfg, smoke=args.smoke, biases=biases)
     if not args.smoke and protocol["dirty"]:
         raise ValueError("Use a clean checkout")
-    retain(folder / "protocol.json", json.dumps(protocol, sort_keys=True, indent=2)+"\n")
+    protocol_dir = folder / "pairs" if args.suite == "pairs" else folder
+    retain(protocol_dir / "protocol.json", json.dumps(protocol, sort_keys=True, indent=2)+"\n")
     if args.smoke:
         if args.suite != "caption":
             raise ValueError("Smoke uses caption prompts")
@@ -223,11 +228,11 @@ def main():
             print(item["id"], item["lengths"], flush=True)
         save_json(folder / "passed.json", results)
         return
-    names = args.arms or cfg[args.suite + "_arms"]
+    names = args.arms or suite_arms(cfg, args.suite)
     for name in names:
         forced = name.startswith("fixed-")
         arm = name.removeprefix("fixed-")
-        if arm not in cfg[args.suite + "_arms"] and arm not in biases:
+        if arm not in suite_arms(cfg, args.suite) and arm not in biases:
             raise ValueError(arm)
         directory = folder / args.suite / name
         records = []
