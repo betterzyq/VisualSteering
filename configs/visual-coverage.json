@@ -1,0 +1,23 @@
+{
+  "base": "dd5f6aa9eaca4eef66e283076dbe9caa6a8bf595",
+  "seed": 12017,
+  "folds": 5,
+  "layer": -2,
+  "patches": 576,
+  "width": 1024,
+  "pooling": "exclude_cls_mean_fp32",
+  "smoke": 16,
+  "n": {"fit": 1000, "calibration": 250, "validation": 250},
+  "ridge": 0.5,
+  "min_positives": 3,
+  "logistic_l2": 10.0,
+  "screen_cut": 0.8,
+  "calibration_grid": [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.975, 0.99, null],
+  "bootstrap": 10000,
+  "files": {
+    "config.json": "0bde54495c54bcc346064a0d314b010d1c4d3ca7f7e583b6f711949a35352c0f",
+    "preprocessor_config.json": "a8d5e64ee5c07ff6d70142856d178ac39d0563da3612e32110fa824f5337b7a1",
+    "model.safetensors.index.json": "73af906b5ac12aea6eddf104d482d2a50bca30b20d61ee9f6c5269d3427a6991",
+    "model-00001-of-00003.safetensors": "c11dbf016ee7d35ee130c19b67e20eb04873996006f424b7bcbd453b6517ee66"
+  }
+}
