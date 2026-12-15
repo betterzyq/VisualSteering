@@ -37,3 +37,19 @@ class PolicyTests(unittest.TestCase):
         out = scores(torch.ones(6), 2, {"yes": 0, "no": 1}, 3)
         self.assertEqual(out["non_eos"][0], 0)
         self.assertEqual(len(set(out["non_eos"])), 2)
+
+
+class CalibrationTests(unittest.TestCase):
+    def test_single_bias_tie_and_prefix(self):
+        from stage9_score import stop_ids
+        row = {"steps": [{"clean": {"eos": z, "non_eos": [3, 7], "non_eos_logits": [5., 4.]}}
+                         for z in (1., 3., 6.)]}
+        self.assertEqual(stop_ids(row, 0, 2), [3, 3, 2])
+        self.assertEqual(stop_ids(row, 2, 2), [3, 2])
+        self.assertEqual(stop_ids(row, 2, 4), [3, 3, 4])
+
+    def test_first_disagreement(self):
+        from stage9_score import first_difference
+        self.assertEqual(first_difference([6, 7], [6, 2], 2), "eos")
+        self.assertEqual(first_difference([6, 7, 2], [6, 9, 2], 2), "content")
+        self.assertEqual(first_difference([6, 2], [6, 2], 2), "identical")
