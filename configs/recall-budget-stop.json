@@ -1,0 +1,17 @@
+{
+  "base": "2d5146107ed9cc16c487649d01e549de3ba3c06e",
+  "min_words": 15,
+  "window": 16,
+  "top_k": 10,
+  "ridge": 1,
+  "budget_denominator": 100,
+  "seed": 12015,
+  "bootstrap": 10000,
+  "grids": {
+    "sentences": [1, 2, 3, 4, 5, 6, null],
+    "words": [30, 45, 60, 75, 90, null],
+    "A": [0, 0.25, 0.5, 1, 2, 4, 8, null],
+    "B": [0, 0.25, 0.5, 1, 2, 4, 8, null]
+  },
+  "stage9_bias": [2.5, 2.875]
+}
