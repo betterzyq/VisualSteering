@@ -1,0 +1,9 @@
+{
+  "seed": 9071, "captions": 100, "pairs": 100, "pair_pool": 500, "smoke": 8,
+  "caption_limit": 128, "qa_limit": 5, "top_k": 10, "relative_step": 0.01,
+  "author": {"block": 27, "vector_key": 28, "tau": 0.2, "alpha": 2.5, "gamma": 1.0},
+  "bias_grid": {"start": 0, "end": 30, "step": 0.125},
+  "caption_arms": ["baseline", "off", "repo", "stop", "content", "formula", "last", "relative", "recomputed", "random"],
+  "pair_arms": ["baseline", "repo", "stop", "content", "formula", "off", "last", "relative", "recomputed", "random"],
+  "bootstrap": {"seed": 9072, "replicates": 10000}
+}
