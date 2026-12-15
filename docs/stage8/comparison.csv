@@ -1,0 +1,13 @@
+suite,control,n,sequences_diff,prefill_token_diff,decode_suffix_diff,prefill_margin_n,margin_diff
+adversarial,baseline,3000,0,0,0,3000,54
+adversarial,unprotected-min,3000,0,0,0,3000,0
+adversarial,mismatch-protected,3000,0,0,0,3000,0
+adversarial,random-protected,3000,0,0,0,3000,0
+chair,baseline,500,21,0,21,0,
+chair,unprotected-min,500,0,0,0,0,
+chair,mismatch-protected,500,0,0,0,0,
+chair,random-protected,500,0,0,0,0,
+pairs,baseline,80,0,0,0,80,3
+pairs,unprotected-min,80,0,0,0,80,0
+pairs,mismatch-protected,80,0,0,0,80,0
+pairs,random-protected,80,0,0,0,80,0

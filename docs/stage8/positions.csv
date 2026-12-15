@@ -1,0 +1,13 @@
+suite,method,phase,positions,trigger,free_feasible,binding,continuous,written,rejected,rejection_intersections,soft_accepted_strict_visual
+adversarial,image-protected,prefill,3000,413,408,0,408,158,250,{'boundary': 250},{}
+adversarial,image-protected,decode,5481,71,71,0,71,22,49,{'boundary': 49},{}
+adversarial,image-strict,prefill,3000,413,408,408,407,0,407,"{'boundary+visual_budget': 271, 'visual_budget': 136}","{'boundary+visual_budget': 94, 'visual_budget': 64}"
+adversarial,image-strict,decode,5481,71,71,71,71,0,71,"{'boundary+visual_budget': 48, 'visual_budget': 23}",{}
+chair,image-protected,prefill,500,228,214,0,214,109,105,{'boundary': 105},{}
+chair,image-protected,decode,53084,10303,5002,0,5002,2294,2708,"{'boundary': 2703, 'total_budget': 5}",{}
+chair,image-strict,prefill,500,228,214,214,214,0,214,"{'boundary+visual_budget': 119, 'visual_budget': 95}","{'boundary+visual_budget': 55, 'visual_budget': 54}"
+chair,image-strict,decode,53201,10360,5033,5033,4987,0,4987,"{'boundary+total_budget+visual_budget': 1, 'boundary+visual_budget': 2662, 'total_budget+visual_budget': 2, 'visual_budget': 2322}",{}
+pairs,image-protected,prefill,80,14,13,0,13,4,9,{'boundary': 9},{}
+pairs,image-protected,decode,164,3,3,0,3,1,2,{'boundary': 2},{}
+pairs,image-strict,prefill,80,14,13,13,13,0,13,"{'boundary+visual_budget': 7, 'visual_budget': 6}","{'boundary+visual_budget': 3, 'visual_budget': 1}"
+pairs,image-strict,decode,164,3,3,3,3,0,3,"{'boundary+visual_budget': 2, 'visual_budget': 1}",{}
