@@ -1,0 +1,51 @@
+{
+  "seed": 10087,
+  "block_images": {
+    "fit": 200,
+    "calibration": 50,
+    "validation": 50
+  },
+  "blocks": 10,
+  "target_unsupported": 100,
+  "max_fpr": 0.05,
+  "min_recall": 0.2,
+  "caption_limit": 128,
+  "qa_limit": 5,
+  "top_k": 10,
+  "blur_ratio": 0.035,
+  "feature_layer": 22,
+  "l2": 1,
+  "bootstrap": 10000,
+  "bins": 10,
+  "held_out": [
+    "cat",
+    "dog",
+    "clock",
+    "sheep",
+    "keyboard"
+  ],
+  "excluded_words": [
+    "orange",
+    "mouse",
+    "tie",
+    "bow",
+    "ball",
+    "ram",
+    "remote",
+    "sub",
+    "seat",
+    "container",
+    "pitcher",
+    "player",
+    "bear",
+    "male",
+    "female",
+    "adult",
+    "passenger",
+    "monitor",
+    "vessel",
+    "jet",
+    "watch"
+  ],
+  "neutral_prefix": "There is a"
+}
