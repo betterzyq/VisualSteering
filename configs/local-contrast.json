@@ -1,0 +1,10 @@
+{
+  "base":"f7c80e208244bd51222a6b0b4c20012f8a5349f2",
+  "old_split":"df65f91af4b9cb9c30e063107e9fec5dcf88c70f3eb01faac364e4293986a40a",
+  "old_mean":"f6a0ac18313f998a419dd0f7a8a880f4402f9b16ebc4cf9cbf2d7296dd5959c0",
+  "seed":1216,"block":22,"taps":[13,17,21],"side":14,"gap":2.0,
+  "radii":[0.08,0.16],"kl":0.02,"mass":0.01,"risk":0.01,
+  "folds":5,"bootstrap":10000,"ridge":[0.3,3.0,30.0],
+  "threshold":[0,0.15,0.3,0.5,0.7],"pilot":32,"min_fixed":3,
+  "max_prefill":3000,"max_tail":6200,"max_seconds":2100
+}
