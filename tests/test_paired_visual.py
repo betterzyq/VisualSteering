@@ -68,3 +68,35 @@ class Geometry(unittest.TestCase):
         self.assertEqual(idx, sample(d, margins)[0])
         self.assertTrue(all(d.group(g)[idx[k::4]].all()
                             for k, g in enumerate(['FP', 'FN', 'TP', 'TN'])))
+
+
+class Suffix(unittest.TestCase):
+    def test_suffix_isolation(self):
+        from types import SimpleNamespace
+        from paired.run import suffix
+
+        class Block:
+            def __call__(self, x, **kw):
+                self.last = x.clone()
+                assert kw['past_key_value'] is None and not kw['use_cache']
+                return (2*x,)
+
+        blocks = [Block() for i in range(32)]
+        language = SimpleNamespace(layers=blocks, norm=torch.nn.Identity())
+        model = SimpleNamespace(model=SimpleNamespace(language_model=language),
+                                lm_head=torch.nn.Identity())
+        data = {'states': torch.ones(1, 3, 4), 'kwargs': {}}
+        z = suffix(model, data, torch.arange(4))
+        np.testing.assert_array_equal(z, np.arange(4)*512)
+        self.assertTrue(torch.all(blocks[23].last[:, :-1] == 1))
+        self.assertTrue(torch.all(data['states'] == 1))
+        np.testing.assert_array_equal(suffix(model, data, torch.ones(4)), np.full(4, 512))
+
+    def test_readout(self):
+        from paired.run import readout, YES, NO
+        z = np.zeros(32064)
+        z[YES] = z[NO] = 1.
+        self.assertTrue(readout(z)['tie'])
+        self.assertEqual(readout(z)['token'], min(YES, NO))
+        z[2] = 3.
+        self.assertEqual(readout(z)['token'], 2)
