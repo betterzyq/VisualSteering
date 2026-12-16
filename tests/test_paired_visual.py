@@ -100,3 +100,12 @@ class Suffix(unittest.TestCase):
         self.assertEqual(readout(z)['token'], min(YES, NO))
         z[2] = 3.
         self.assertEqual(readout(z)['token'], 2)
+
+
+class Oracle(unittest.TestCase):
+    def test_union_deduplicates_different_actions(self):
+        from paired.report import opportunity
+        right = np.array([False, False, True, True])
+        truth = np.array([1, -1, 1, -1])
+        answers = np.array([[1, 1], [1, 0], [1, 1], [0, 1]])
+        self.assertEqual(opportunity(right, truth, answers), {'fixable': 1, 'at_risk': 1})
