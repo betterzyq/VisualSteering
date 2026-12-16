@@ -63,3 +63,9 @@ class LocalView(unittest.TestCase):
         self.assertAlmostEqual(estimate(1,-1,-2),.0425)
         self.assertAlmostEqual(estimate(-1,-.5,.5),.125)
         self.assertAlmostEqual(estimate(.2,-.01,-.4),.08)
+
+    def test_fresh_eligibility(self):
+        from localview.extension import decisions,YES
+        t = dict(base=dict(token=YES),regions=dict(local=dict(agree=False,c=.05)),
+                 actions=dict(local_8=1,local_adaptive=2))
+        self.assertEqual(decisions(t),dict(main=1,no_erase=2))
