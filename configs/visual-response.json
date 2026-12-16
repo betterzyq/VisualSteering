@@ -1,0 +1,14 @@
+{
+  "base": "c010ef12ed9a500bc5adeb2a84668127a405ddf7",
+  "old_config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+  "selection": "958640b594a16854cf5ae5a6eb9f7890e1ef0f4bb2363b7dee2f363122324ccd",
+  "old_aggregate": "aa30d083215a3143ddf6092110b935e19a1bc3d1b0be53d07c24a266c6ec64a4",
+  "seed": 1216, "layer": 22, "damping": 0.00001,
+  "priority": ["head4", "patch4", "head8", "patch8"],
+  "min_fixed": 3, "min_each_error": 1,
+  "folds": 5, "ridge": 2.0, "harm_cost": 2,
+  "thresholds": [0,0.05,0.10,0.20,0.35],
+  "max_kl": 0.02, "max_mass": 0.01, "risk": 0.01,
+  "limits": {"prefill": 568, "backward": 32, "text": 72, "tail": 2250},
+  "wall_seconds": 1800
+}
