@@ -1,0 +1,27 @@
+{
+  "base": "32810fcb9a6a4c1698aacf3141c404a5744b45ce",
+  "stage2": "62506c2f638bf415702c591f687339cc98104c63",
+  "stage5": "a16edc3bff4cbd69b8449a42fd68a0941a808c38",
+  "revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "manifest_sha256": {
+    "calibration": "ba875ae31acfcfdce230f4db40550cda11767862caa6b3bba1cc86e425b6a973",
+    "development": "2f10ac3951bfd681651dcfe782cff9fd5fa1d10ac17b6ce38ab9a7e04105a5ee",
+    "development-pairs": "714c8bca556c3dbd7aa35ad0a3462d538bcb0456109d3415c1c302ffd0841f21"
+  },
+  "counts_TP_TN_FP_FN": {
+    "calibration": [271,270,30,29],
+    "development": [181,177,23,19],
+    "development-pairs": [39,36,4,1]
+  },
+  "seed": 1216, "folds": 5, "layers": [15,22,31],
+  "answer_ids": {"yes":3869,"no":1939},
+  "cross_cap_per_cell": 32, "cross_mass": 0.5,
+  "kernels": ["product","late","additive","natural","quadratic"],
+  "protection_rank": 4, "edit_rank": 16, "rank_rtol": 1e-10,
+  "correct_quantile": 0.05, "rho": 0.02,
+  "fp16_relative_norm_tol": 0.00005,
+  "fp16_relative_projection_tol": 0.0005,
+  "fp16_target_padding": 0.0001,
+  "margin_max_abs_error": 0.0625,
+  "min_writable_errors": 8
+}
