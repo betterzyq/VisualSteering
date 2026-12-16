@@ -64,3 +64,35 @@ class Screening(unittest.TestCase):
         with patch('response.measure.suffix',return_value=z):
             edit(None,({'states':h},z,None),t,lambda _:None,'test',torch.tensor([0.,1.]),4,1)
         self.assertTrue(json.loads(json.dumps(t))['actions']['test']['safe'])
+
+
+class Calibration(unittest.TestCase):
+    def test_image_holdout(self):
+        import numpy as np
+        from response.policy import partition,nested
+        ids = np.repeat(np.arange(50),2)
+        text = np.tile(['a','b'],50)
+        fold = partition(ids)
+        np.testing.assert_array_equal(fold[::2],fold[1::2])
+        X = np.random.default_rng(7).normal(size=(100,4))
+        base = np.ones(100,int)
+        y = np.where(X[:,0]>0,1,-1)
+        def run():
+            return nested(X,y,base,-base,fold,ids,text)
+        before = run()
+        y[fold==0]*=-1
+        after = run()
+        self.assertEqual(before[2][0],after[2][0])
+        for i in (0,1,3,4):
+            np.testing.assert_array_equal(before[i][fold==0],after[i][fold==0])
+        self.assertTrue(before[3].all())
+
+    def test_disabled_and_tiebreak(self):
+        from response.policy import select,fit
+        import numpy as np
+        scores = np.array([.4,.1])
+        reward = np.array([1,-2])
+        self.assertEqual(select(scores,reward,np.ones(2,bool)),.35)
+        self.assertIsNone(select(scores[::-1],reward,np.ones(2,bool)))
+        x = np.ones((4,2))
+        np.testing.assert_allclose(fit(x,np.ones(4))(x),1.)
