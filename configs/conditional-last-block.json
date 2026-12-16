@@ -1,0 +1,12 @@
+{
+  "base": "fd29d19fa0f6dd6392351d4dcddad431d7802e41",
+  "parent_config_sha256": "3cb6e3ee38e199fc743d7294b224f8ec73490cb8614f6b0cac5255cde696bcc0",
+  "seed": 1216, "folds": 5, "layers": [15,22,31],
+  "tau": 0.1971401750131454, "margin_threshold": 0.40625,
+  "gate_atol": 1e-11, "expected_gate": [50,23,27],
+  "projection_rank": 4, "edit_rank": 16,
+  "proposal": 0.0195, "rho": 0.02, "norm_tol": 0.00005, "projection_tol": 0.0005,
+  "vocab_chunk": 1024, "cpu_threads": 4,
+  "bootstrap": 10000, "ci": [0.025,0.975],
+  "next_min_net": 6, "next_max_recall_loss": 0.01
+}
