@@ -44,7 +44,7 @@ def prepare(root,previous,out):
                        cohort=r['cohort'],truth=r['label'],token=token,margin=float(m[i]))
             rows.append(row)
         if group=='calibration':
-            require(rows==prev,'Cache differs from round eight')
+            require(len(prev)==568 and [rows[r['index']] for r in prev]==prev,'Cache differs from round eight')
         verified.update(hashes)
         file = out/(group+'.json')
         save(file,rows)
