@@ -34,3 +34,20 @@ class Space(unittest.TestCase):
         for z in [d,random_projection(self.x,g,4,27)]:
             self.assertLess(abs(float(z@self.x)),1e-5)
             self.assertAlmostEqual(z.norm().item(),1.,places=5)
+
+
+class Screening(unittest.TestCase):
+    def test_safety_and_priority(self):
+        from response.measure import choose, passes, YES, NO, CFG
+        rows = [dict(cohort=c) for c in ('FP','FP','FN')]
+        trials = []
+        for row in rows:
+            token = YES if row['cohort']=='FP' else NO
+            trials.append(dict(base=dict(token=token,tie=False),actions={
+                k:dict(token=YES+NO-token,tie=False,kl=.02,abs_mass_change=.01,status='ok')
+                for k in CFG['priority']}))
+        self.assertEqual(choose(rows,trials),'head4')
+        trials[1]['actions']['head4']['kl']=.021
+        self.assertEqual(choose(rows,trials),'patch4')
+        trials[2]['base']['tie']=True
+        self.assertIsNone(choose(rows,trials))
