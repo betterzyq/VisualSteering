@@ -1,0 +1,1643 @@
+{
+  "A": {
+    "focus+": {
+      "abs_mass_change": {
+        "max": 9.771360561462022e-05,
+        "median": 1.7288971482230396e-05,
+        "min": 5.180539378104194e-07
+      },
+      "chord": {
+        "max": 0.08009210271213058,
+        "median": 0.07999726645354603,
+        "min": 0.07990413978258717
+      },
+      "cosine": {
+        "max": 0.045125506818294525,
+        "median": 0.03125413507223129,
+        "min": 0.0003551929257810116
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0016714939922040603,
+        "median": 0.00042787416305250744,
+        "min": 0.00018545799442373643
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 9.125613817251299e-05,
+      "max_mass": 9.771360561462022e-05,
+      "moves": {
+        "FN": 1
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 17,
+      "opposite_median": 0.0234375,
+      "opposite_no": 0.0625,
+      "opposite_yes": -0.046875,
+      "raw_changes": 1,
+      "raw_fixed": 1,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.019901350441155995,
+        "median": 0.010503634004700436,
+        "min": 0.005669582010886734
+      }
+    },
+    "focus-": {
+      "abs_mass_change": {
+        "max": 6.428174566331345e-05,
+        "median": 1.1782704668741222e-05,
+        "min": 3.3497201912648447e-07
+      },
+      "chord": {
+        "max": 0.0800810120356263,
+        "median": 0.0799971960993898,
+        "min": 0.07990866856909014
+      },
+      "cosine": {
+        "max": 0.045125506818294525,
+        "median": 0.03125413507223129,
+        "min": 0.0003551929257810116
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0011205311938441297,
+        "median": 0.0003616964164098081,
+        "min": 0.00010987845649524001
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 6.967769369836674e-05,
+      "max_mass": 6.428174566331345e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 16,
+      "opposite_median": -0.0078125,
+      "opposite_no": -0.0625,
+      "opposite_yes": 0.046875,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.02056378639389947,
+        "median": 0.008652702601180146,
+        "min": 0.0035729698191889966
+      }
+    },
+    "gradient": {
+      "abs_mass_change": {
+        "max": 0.00028984173410407526,
+        "median": 4.88999679439199e-05,
+        "min": 2.7989103975584293e-06
+      },
+      "chord": {
+        "max": 0.04000933549447486,
+        "median": 0.040001008317107026,
+        "min": 0.03999715357892064
+      },
+      "cosine": {
+        "max": 1.0000001192092896,
+        "median": 1.0,
+        "min": 0.9999998807907104
+      },
+      "eligible": 31,
+      "kl": {
+        "max": 0.009697511143886403,
+        "median": 0.002902535776842509,
+        "min": 0.0009543225166851487
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 9.741185518885587e-05,
+      "max_mass": 0.00028984173410407526,
+      "moves": {
+        "FN": 5,
+        "FP": 6,
+        "TN": 3,
+        "TP": 2
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.8359375,
+      "opposite_no": 0.8203125,
+      "opposite_yes": 0.84375,
+      "raw_changes": 17,
+      "raw_fixed": 12,
+      "raw_hurt": 5,
+      "rounding": 0,
+      "ties": 1,
+      "tv": {
+        "max": 0.04952331329380669,
+        "median": 0.025994753847379697,
+        "min": 0.010108214546381977
+      }
+    },
+    "head4": {
+      "abs_mass_change": {
+        "max": 6.326542147604163e-05,
+        "median": 1.0125409032414143e-05,
+        "min": 6.256866900375706e-07
+      },
+      "chord": {
+        "max": 0.04005097285427149,
+        "median": 0.03999744817482078,
+        "min": 0.03993206430414573
+      },
+      "cosine": {
+        "max": 0.1395796537399292,
+        "median": 0.12055223807692528,
+        "min": 0.0771593227982521
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.00045220509055760185,
+        "median": 0.0002519813485930382,
+        "min": 9.537111919517781e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 7.614425689850268e-05,
+      "max_mass": 6.326542147604163e-05,
+      "moves": {
+        "FN": 1,
+        "TP": 1
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.109375,
+      "opposite_no": 0.109375,
+      "opposite_yes": 0.109375,
+      "raw_changes": 2,
+      "raw_fixed": 1,
+      "raw_hurt": 1,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.01178645845823033,
+        "median": 0.007966598476752004,
+        "min": 0.003996780315488162
+      }
+    },
+    "head8": {
+      "abs_mass_change": {
+        "max": 0.00015403935009689388,
+        "median": 2.0981423967202323e-05,
+        "min": 1.448743015716435e-06
+      },
+      "chord": {
+        "max": 0.0800655252259791,
+        "median": 0.07999870691730657,
+        "min": 0.07993371644197156
+      },
+      "cosine": {
+        "max": 0.1395796537399292,
+        "median": 0.12055223807692528,
+        "min": 0.0771593227982521
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.001938351361280398,
+        "median": 0.0009033086642913861,
+        "min": 0.0003507140890753368
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.978246099466958e-05,
+      "max_mass": 0.00015403935009689388,
+      "moves": {
+        "FN": 1,
+        "TP": 1
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.203125,
+      "opposite_no": 0.203125,
+      "opposite_yes": 0.2109375,
+      "raw_changes": 2,
+      "raw_fixed": 1,
+      "raw_hurt": 1,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.025531110681094753,
+        "median": 0.015598966384452576,
+        "min": 0.007722229453910451
+      }
+    },
+    "matched": {
+      "abs_mass_change": {
+        "max": 0.00013418986725774592,
+        "median": 3.18445020435174e-05,
+        "min": 4.735834067798837e-07
+      },
+      "chord": {
+        "max": 0.08001436473158224,
+        "median": 0.07999966675991477,
+        "min": 0.07999187909889664
+      },
+      "cosine": {
+        "max": 0.36476024985313416,
+        "median": 0.3486369252204895,
+        "min": 0.2951503098011017
+      },
+      "eligible": 24,
+      "kl": {
+        "max": 0.004607429133075053,
+        "median": 0.002267321066069035,
+        "min": 0.0008830297308718102
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.758421496235513e-05,
+      "max_mass": 0.00013418986725774592,
+      "moves": {
+        "FN": 2,
+        "FP": 3,
+        "TP": 2
+      },
+      "n": 24,
+      "nonbinary": 0,
+      "opposite_count": 24,
+      "opposite_median": 0.59375,
+      "opposite_no": 0.5703125,
+      "opposite_yes": 0.59375,
+      "raw_changes": 7,
+      "raw_fixed": 5,
+      "raw_hurt": 2,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.0393599630425713,
+        "median": 0.02399014751327895,
+        "min": 0.013067278592071005
+      }
+    },
+    "old4_focus+": {
+      "abs_mass_change": {
+        "max": 5.216016563063235e-05,
+        "median": 6.528621130287506e-06,
+        "min": 9.52617539817487e-08
+      },
+      "chord": {
+        "max": 0.04009487418429883,
+        "median": 0.04000680192757017,
+        "min": 0.03991558136070913
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.00038767056929356065,
+        "median": 0.00010938248433955551,
+        "min": 6.211958609986219e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 0.00010300352436398708,
+      "max_mass": 5.216016563063235e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 17,
+      "opposite_median": 0.015625,
+      "opposite_no": 0.03125,
+      "opposite_yes": -0.0234375,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.0117389367441735,
+        "median": 0.005145315546574521,
+        "min": 0.002809498998172961
+      }
+    },
+    "old4_focus-": {
+      "abs_mass_change": {
+        "max": 4.975869138159261e-05,
+        "median": 6.060404126022719e-06,
+        "min": 2.1830685965757422e-07
+      },
+      "chord": {
+        "max": 0.040093231445330134,
+        "median": 0.04001251423337872,
+        "min": 0.03990203935031033
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.00025587783033431634,
+        "median": 0.00010340576518398341,
+        "min": 2.4376414741785767e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.85643125954072e-05,
+      "max_mass": 4.975869138159261e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 16,
+      "opposite_median": 0.0,
+      "opposite_no": -0.03125,
+      "opposite_yes": 0.03125,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.00965218392118036,
+        "median": 0.004542910512074495,
+        "min": 0.00144118044174579
+      }
+    },
+    "old4_semantic+": {
+      "abs_mass_change": {
+        "max": 1.9099173990023738e-05,
+        "median": 5.705309490703221e-06,
+        "min": 3.617674522339096e-07
+      },
+      "chord": {
+        "max": 0.040032656637728974,
+        "median": 0.03999547035102831,
+        "min": 0.039958096833505034
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0004085408812305423,
+        "median": 9.57302878969307e-05,
+        "min": 4.198252313095639e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 7.613545054785398e-05,
+      "max_mass": 1.9099173990023738e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 13,
+      "opposite_median": 0.0,
+      "opposite_no": 0.0,
+      "opposite_yes": 0.0,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.012106942270134743,
+        "median": 0.00466920969281052,
+        "min": 0.0017864749890589508
+      }
+    },
+    "old4_semantic-": {
+      "abs_mass_change": {
+        "max": 3.322361683053498e-05,
+        "median": 4.163750908065187e-06,
+        "min": 4.972284720958621e-07
+      },
+      "chord": {
+        "max": 0.04004491624850646,
+        "median": 0.040000379375677145,
+        "min": 0.039963618827451565
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0003146594533293389,
+        "median": 9.32492269598998e-05,
+        "min": 4.060290155387466e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 7.356073685604869e-05,
+      "max_mass": 3.322361683053498e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 8,
+      "opposite_median": 0.0,
+      "opposite_no": 0.0,
+      "opposite_yes": 0.0,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.009977226905084558,
+        "median": 0.0043520399741068016,
+        "min": 0.0017802816971754219
+      }
+    },
+    "patch4": {
+      "abs_mass_change": {
+        "max": 0.0001639051110413662,
+        "median": 1.8157181025688616e-05,
+        "min": 2.8162762295053827e-06
+      },
+      "chord": {
+        "max": 0.040030065360126384,
+        "median": 0.04000090511430033,
+        "min": 0.03998036861581036
+      },
+      "cosine": {
+        "max": 0.36476024985313416,
+        "median": 0.34771275520324707,
+        "min": 0.2951503098011017
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0014731429101395009,
+        "median": 0.0005432082102555147,
+        "min": 0.000219653181673998
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 7.977004234072105e-05,
+      "max_mass": 0.0001639051110413662,
+      "moves": {
+        "FN": 1,
+        "FP": 1,
+        "TP": 1
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.296875,
+      "opposite_no": 0.2890625,
+      "opposite_yes": 0.296875,
+      "raw_changes": 3,
+      "raw_fixed": 2,
+      "raw_hurt": 1,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.020896771077272225,
+        "median": 0.011234074468510729,
+        "min": 0.005009486434059386
+      }
+    },
+    "patch8": {
+      "abs_mass_change": {
+        "max": 0.0003222448695093039,
+        "median": 3.2616757356598335e-05,
+        "min": 4.735834067798837e-07
+      },
+      "chord": {
+        "max": 0.08001634334613968,
+        "median": 0.08000071768452155,
+        "min": 0.07999187909889664
+      },
+      "cosine": {
+        "max": 0.36476024985313416,
+        "median": 0.34771275520324707,
+        "min": 0.2951503098011017
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0062077156080403775,
+        "median": 0.002162658162602916,
+        "min": 0.0008830297308718102
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.758421496235513e-05,
+      "max_mass": 0.0003222448695093039,
+      "moves": {
+        "FN": 2,
+        "FP": 3,
+        "TP": 2
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.59375,
+      "opposite_no": 0.578125,
+      "opposite_yes": 0.59375,
+      "raw_changes": 7,
+      "raw_fixed": 5,
+      "raw_hurt": 2,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.04216303310336738,
+        "median": 0.02208118910060184,
+        "min": 0.01084674666183419
+      }
+    },
+    "random576": {
+      "abs_mass_change": {
+        "max": 9.12233993923615e-05,
+        "median": 2.143714218627441e-05,
+        "min": 4.971967715893845e-06
+      },
+      "chord": {
+        "max": 0.040006442915549584,
+        "median": 0.03999979594854033,
+        "min": 0.03999427332452208
+      },
+      "cosine": {
+        "max": 0.39454805850982666,
+        "median": 0.3625696301460266,
+        "min": 0.2985495924949646
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0019123313921379083,
+        "median": 0.0005726679609031431,
+        "min": 9.371150430035923e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.096832625437145e-05,
+      "max_mass": 9.12233993923615e-05,
+      "moves": {
+        "FN": 1,
+        "FP": 1,
+        "TP": 1
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.3125,
+      "opposite_no": 0.3046875,
+      "opposite_yes": 0.3125,
+      "raw_changes": 3,
+      "raw_fixed": 2,
+      "raw_hurt": 1,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.02518300857777979,
+        "median": 0.011590259289737075,
+        "min": 0.0036949453741938576
+      }
+    },
+    "random64": {
+      "abs_mass_change": {
+        "max": 9.999365139945872e-05,
+        "median": 7.254205089130949e-06,
+        "min": 9.07015977167692e-07
+      },
+      "chord": {
+        "max": 0.04000715789648789,
+        "median": 0.04000035782890145,
+        "min": 0.039995052104507524
+      },
+      "cosine": {
+        "max": 0.14201843738555908,
+        "median": 0.1232890635728836,
+        "min": 0.10102976858615875
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0007085388395404908,
+        "median": 0.00019074143515346754,
+        "min": 4.059993305236746e-05
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.047842387681747e-05,
+      "max_mass": 9.999365139945872e-05,
+      "moves": {
+        "FN": 1,
+        "TP": 1
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.109375,
+      "opposite_no": 0.109375,
+      "opposite_yes": 0.109375,
+      "raw_changes": 2,
+      "raw_fixed": 1,
+      "raw_hurt": 1,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.01646544379206658,
+        "median": 0.006634061108302313,
+        "min": 0.002171660436330055
+      }
+    },
+    "semantic+": {
+      "abs_mass_change": {
+        "max": 3.636110563721366e-05,
+        "median": 8.843987043911011e-06,
+        "min": 4.3103251231231033e-07
+      },
+      "chord": {
+        "max": 0.08005669129354102,
+        "median": 0.08000182847357412,
+        "min": 0.07995895127475348
+      },
+      "cosine": {
+        "max": 0.04736829549074173,
+        "median": -0.0022616254864260554,
+        "min": -0.042740751057863235
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.00171757080244311,
+        "median": 0.0003795822555185993,
+        "min": 0.00012338741401970267
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 0.00010870930948714275,
+      "max_mass": 3.636110563721366e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 12,
+      "opposite_median": 0.0,
+      "opposite_no": 0.0,
+      "opposite_yes": -0.0078125,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.0236728246399253,
+        "median": 0.009830623515109584,
+        "min": 0.003674218472646947
+      }
+    },
+    "semantic-": {
+      "abs_mass_change": {
+        "max": 6.044955820887579e-05,
+        "median": 8.96234241533388e-06,
+        "min": 9.18916861328647e-07
+      },
+      "chord": {
+        "max": 0.08005403303208841,
+        "median": 0.07999878397676059,
+        "min": 0.07994991201424333
+      },
+      "cosine": {
+        "max": 0.04736829549074173,
+        "median": -0.0022616254864260554,
+        "min": -0.042740751057863235
+      },
+      "eligible": 32,
+      "kl": {
+        "max": 0.0015066734132092923,
+        "median": 0.00036931035396281796,
+        "min": 0.00013220404259033867
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 9.089815100149501e-05,
+      "max_mass": 6.044955820887579e-05,
+      "moves": {},
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 14,
+      "opposite_median": 0.0,
+      "opposite_no": 0.0,
+      "opposite_yes": -0.0078125,
+      "raw_changes": 0,
+      "raw_fixed": 0,
+      "raw_hurt": 0,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.02102961930871407,
+        "median": 0.008335650718072699,
+        "min": 0.004271850392773098
+      }
+    },
+    "shared": {
+      "abs_mass_change": {
+        "max": 0.00024059178210885897,
+        "median": 3.1906480045860196e-05,
+        "min": 1.0097054360575538e-06
+      },
+      "chord": {
+        "max": 0.040010277357716305,
+        "median": 0.039998829187372006,
+        "min": 0.0399917724048779
+      },
+      "cosine": {
+        "max": 0.9935398101806641,
+        "median": 0.9784726202487946,
+        "min": 0.8020411729812622
+      },
+      "eligible": 30,
+      "kl": {
+        "max": 0.011392274418566868,
+        "median": 0.002904576351359045,
+        "min": 0.0011574733446977129
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 9.25747664087817e-05,
+      "max_mass": 0.00024059178210885897,
+      "moves": {
+        "FN": 5,
+        "FP": 6,
+        "TN": 2,
+        "TP": 2
+      },
+      "n": 32,
+      "nonbinary": 0,
+      "opposite_count": 32,
+      "opposite_median": 0.828125,
+      "opposite_no": 0.8125,
+      "opposite_yes": 0.828125,
+      "raw_changes": 16,
+      "raw_fixed": 12,
+      "raw_hurt": 4,
+      "rounding": 0,
+      "ties": 2,
+      "tv": {
+        "max": 0.05701180074848528,
+        "median": 0.025120515967523675,
+        "min": 0.010296751464424833
+      }
+    },
+    "swap": {
+      "abs_mass_change": {
+        "max": 9.274425375471198e-05,
+        "median": 2.942333330327248e-05,
+        "min": 5.456611658026728e-06
+      },
+      "chord": {
+        "max": 0.08002597740719358,
+        "median": 0.08000062419489846,
+        "min": 0.07998419614410407
+      },
+      "cosine": {
+        "max": 0.3720119595527649,
+        "median": 0.34997986257076263,
+        "min": 0.28848451375961304
+      },
+      "eligible": 24,
+      "kl": {
+        "max": 0.006729584300935017,
+        "median": 0.0022328379335850544,
+        "min": 0.000892081689022395
+      },
+      "kl_blocks": 0,
+      "mass_blocks": 0,
+      "max_drift": 8.044644319071814e-05,
+      "max_mass": 9.274425375471198e-05,
+      "moves": {
+        "FN": 2,
+        "FP": 3,
+        "TP": 2
+      },
+      "n": 24,
+      "nonbinary": 0,
+      "opposite_count": 24,
+      "opposite_median": 0.609375,
+      "opposite_no": 0.578125,
+      "opposite_yes": 0.609375,
+      "raw_changes": 7,
+      "raw_fixed": 5,
+      "raw_hurt": 2,
+      "rounding": 0,
+      "ties": 0,
+      "tv": {
+        "max": 0.04796064433788783,
+        "median": 0.024087895814652184,
+        "min": 0.01108314820820943
+      }
+    },
+    "swap_diff": 0
+  },
+  "B": {
+    "actions": {
+      "random": {
+        "abs_mass_change": {
+          "max": 0.00019715772358791777,
+          "median": 2.702788061907599e-05,
+          "min": 2.1291322653844828e-07
+        },
+        "chord": {
+          "max": 0.0800110628780262,
+          "median": 0.08000004950474823,
+          "min": 0.07999066396919222
+        },
+        "eligible": 531,
+        "kl": {
+          "max": 0.01873808110915722,
+          "median": 0.0027407892410372765,
+          "min": 0.0004288158363577315
+        },
+        "kl_blocks": 0,
+        "mass_blocks": 0,
+        "max_drift": 9.603507427335956e-05,
+        "max_mass": 0.00019715772358791777,
+        "moves": {
+          "FN": 4,
+          "FP": 12,
+          "TN": 18,
+          "TP": 11
+        },
+        "n": 536,
+        "nonbinary": 0,
+        "opposite_count": 536,
+        "opposite_median": 0.6875,
+        "opposite_no": 0.640625,
+        "opposite_yes": 0.78125,
+        "raw_changes": 49,
+        "raw_fixed": 17,
+        "raw_hurt": 32,
+        "rounding": 0,
+        "ties": 2,
+        "tv": {
+          "max": 0.07778383051523403,
+          "median": 0.025840264779798273,
+          "min": 0.005151372179736091
+        }
+      },
+      "shared": {
+        "abs_mass_change": {
+          "max": 0.0005357628546913448,
+          "median": 7.058559107143172e-05,
+          "min": 7.899774471134915e-08
+        },
+        "chord": {
+          "max": 0.08001350030330197,
+          "median": 0.08000029044504796,
+          "min": 0.07998718684555195
+        },
+        "eligible": 370,
+        "kl": {
+          "max": 0.0730456179810616,
+          "median": 0.01460606980175673,
+          "min": 0.0032178801857005745
+        },
+        "kl_blocks": 161,
+        "mass_blocks": 0,
+        "max_drift": 9.797349467355332e-05,
+        "max_mass": 0.0005357628546913448,
+        "moves": {
+          "FN": 10,
+          "FP": 15,
+          "TN": 62,
+          "TP": 42
+        },
+        "n": 536,
+        "nonbinary": 0,
+        "opposite_count": 536,
+        "opposite_median": 1.8125,
+        "opposite_no": 1.703125,
+        "opposite_yes": 2.015625,
+        "raw_changes": 148,
+        "raw_fixed": 29,
+        "raw_hurt": 119,
+        "rounding": 0,
+        "ties": 2,
+        "tv": {
+          "max": 0.14044595399920126,
+          "median": 0.059472080616255335,
+          "min": 0.019594298542807656
+        }
+      },
+      "visual": {
+        "abs_mass_change": {
+          "max": 0.0002635869561172649,
+          "median": 3.0113325697667093e-05,
+          "min": 5.357495289113159e-07
+        },
+        "chord": {
+          "max": 0.08003353331235485,
+          "median": 0.08000055777414558,
+          "min": 0.07996878454832866
+        },
+        "eligible": 531,
+        "kl": {
+          "max": 0.017917529132412062,
+          "median": 0.00287941486931767,
+          "min": 0.0006919672538114962
+        },
+        "kl_blocks": 0,
+        "mass_blocks": 0,
+        "max_drift": 9.697512943129816e-05,
+        "max_mass": 0.0002635869561172649,
+        "moves": {
+          "FN": 4,
+          "FP": 11,
+          "TN": 18,
+          "TP": 11
+        },
+        "n": 536,
+        "nonbinary": 0,
+        "opposite_count": 536,
+        "opposite_median": 0.65625,
+        "opposite_no": 0.609375,
+        "opposite_yes": 0.765625,
+        "raw_changes": 49,
+        "raw_fixed": 17,
+        "raw_hurt": 32,
+        "rounding": 0,
+        "ties": 2,
+        "tv": {
+          "max": 0.07262361914181514,
+          "median": 0.026571268282882744,
+          "min": 0.007172064185366613
+        }
+      }
+    },
+    "comparison": {
+      "main_minus_direct": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "n": 536,
+        "net": 0
+      },
+      "main_minus_linear": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "n": 536,
+        "net": 0
+      },
+      "main_minus_margin": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "n": 536,
+        "net": 0
+      },
+      "main_minus_random": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "n": 536,
+        "net": 0
+      },
+      "main_minus_shared": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "n": 536,
+        "net": 0
+      },
+      "main_minus_swap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "n": 360,
+        "net": 0
+      },
+      "visual_all_minus_random_all": {
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "different": 1,
+        "n": 536,
+        "net": -1
+      },
+      "visual_all_minus_shared_all": {
+        "ci95": [
+          48.0,
+          83.0
+        ],
+        "different": 87,
+        "n": 536,
+        "net": 65
+      }
+    },
+    "fold_images": [
+      54,
+      54,
+      54,
+      53,
+      53
+    ],
+    "methods": {
+      "baseline": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": null,
+        "ties": 3,
+        "triggered": 0,
+        "written": 0,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "direct": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 0,
+        "written": 0,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "linear": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 0,
+        "written": 0,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "main": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          0,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 34,
+        "written": 34,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "margin": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 0,
+        "written": 0,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "matched": {
+        "accuracy": 0.9361111111111111,
+        "changed": 0,
+        "correct": 337,
+        "f1": 0.9309309309309309,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 360,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          0,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 22,
+        "written": 22,
+        "yes_precision": 0.9337349397590361,
+        "yes_rate": 0.46111111111111114,
+        "yes_recall": 0.9281437125748503
+      },
+      "random": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          0,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 34,
+        "written": 34,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "random_all": {
+        "accuracy": 0.9048507462686567,
+        "changed": 45,
+        "correct": 485,
+        "f1": 0.9050279329608939,
+        "fixed": 16,
+        "fold_net": [
+          0,
+          -7,
+          -2,
+          -3,
+          -1
+        ],
+        "hurt": 29,
+        "interval": {
+          "ci95": [
+            -26.0,
+            1.0
+          ],
+          "net": -13
+        },
+        "moves": {
+          "FN": 4,
+          "FP": 12,
+          "TN": 18,
+          "TP": 11
+        },
+        "n": 536,
+        "net": -13,
+        "nonbinary": 0,
+        "risk": 0.05823293172690763,
+        "thresholds": null,
+        "ties": 3,
+        "triggered": 533,
+        "written": 531,
+        "yes_precision": 0.9033457249070632,
+        "yes_rate": 0.5018656716417911,
+        "yes_recall": 0.9067164179104478
+      },
+      "shared": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 0,
+        "written": 0,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      },
+      "shared_all": {
+        "accuracy": 0.7817164179104478,
+        "changed": 129,
+        "correct": 419,
+        "f1": 0.7884267631103075,
+        "fixed": 25,
+        "fold_net": [
+          -20,
+          -20,
+          -13,
+          -13,
+          -13
+        ],
+        "hurt": 104,
+        "interval": {
+          "ci95": [
+            -100.0,
+            -58.0
+          ],
+          "net": -79
+        },
+        "moves": {
+          "FN": 10,
+          "FP": 15,
+          "TN": 62,
+          "TP": 42
+        },
+        "n": 536,
+        "net": -79,
+        "nonbinary": 0,
+        "risk": 0.20883534136546184,
+        "thresholds": null,
+        "ties": 3,
+        "triggered": 533,
+        "written": 370,
+        "yes_precision": 0.7649122807017544,
+        "yes_rate": 0.5317164179104478,
+        "yes_recall": 0.8134328358208955
+      },
+      "swap": {
+        "accuracy": 0.9361111111111111,
+        "changed": 0,
+        "correct": 337,
+        "f1": 0.9309309309309309,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 360,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": [
+          null,
+          0,
+          null,
+          null,
+          null
+        ],
+        "ties": 3,
+        "triggered": 24,
+        "written": 24,
+        "yes_precision": 0.9337349397590361,
+        "yes_rate": 0.46111111111111114,
+        "yes_recall": 0.9281437125748503
+      },
+      "visual_all": {
+        "accuracy": 0.9029850746268657,
+        "changed": 44,
+        "correct": 484,
+        "f1": 0.9033457249070632,
+        "fixed": 15,
+        "fold_net": [
+          0,
+          -7,
+          -3,
+          -3,
+          -1
+        ],
+        "hurt": 29,
+        "interval": {
+          "ci95": [
+            -28.0,
+            0.0
+          ],
+          "net": -14
+        },
+        "moves": {
+          "FN": 4,
+          "FP": 11,
+          "TN": 18,
+          "TP": 11
+        },
+        "n": 536,
+        "net": -14,
+        "nonbinary": 0,
+        "risk": 0.05823293172690763,
+        "thresholds": null,
+        "ties": 3,
+        "triggered": 533,
+        "written": 531,
+        "yes_precision": 0.9,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9067164179104478
+      },
+      "zero": {
+        "accuracy": 0.9291044776119403,
+        "changed": 0,
+        "correct": 498,
+        "f1": 0.929368029739777,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 536,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "thresholds": null,
+        "ties": 3,
+        "triggered": 186,
+        "written": 186,
+        "yes_precision": 0.9259259259259259,
+        "yes_rate": 0.503731343283582,
+        "yes_recall": 0.9328358208955224
+      }
+    },
+    "stop": true
+  },
+  "analysis": {
+    "commit": "3d877d3254f65ba89073317d732ac5cd112e5c10",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config8": "a9ee2c36ba7457da7f0f588159200059edb67d5a2aac1f211f321222e8846f9c",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol8": "fea10adbe8d565e5ac982d67000b105a1ffbb694"
+  },
+  "audit": {
+    "A": 32,
+    "A_images": 32,
+    "B": 536,
+    "B_counts": {
+      "FN": 18,
+      "FP": 20,
+      "TN": 248,
+      "TP": 250
+    },
+    "B_images": 268,
+    "image_overlap": 0,
+    "prior": "0f988a3b3924e675361a64b7ab8bd28a3fd32041c868f7de068755112971ef44",
+    "prior_bias": 31,
+    "selection": "958640b594a16854cf5ae5a6eb9f7890e1ef0f4bb2363b7dee2f363122324ccd",
+    "signature": {
+      "commit": "20587abe78573708ed5b217a7bf7e7270c06f6fa",
+      "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+      "config8": "a9ee2c36ba7457da7f0f588159200059edb67d5a2aac1f211f321222e8846f9c",
+      "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+      "protocol8": "fea10adbe8d565e5ac982d67000b105a1ffbb694"
+    },
+    "split": "df65f91af4b9cb9c30e063107e9fec5dcf88c70f3eb01faac364e4293986a40a",
+    "verified_shards": 3
+  },
+  "receipts": {
+    "A": {
+      "chosen": "patch8",
+      "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+      "mean": "f6a0ac18313f998a419dd0f7a8a880f4402f9b16ebc4cf9cbf2d7296dd5959c0",
+      "peak_bytes": 16104440832,
+      "seconds": 22.181943776085973,
+      "signature": {
+        "commit": "407e03d60c8f238dbe9b238cd67392c392ab0320",
+        "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+        "config8": "a9ee2c36ba7457da7f0f588159200059edb67d5a2aac1f211f321222e8846f9c",
+        "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+        "protocol8": "fea10adbe8d565e5ac982d67000b105a1ffbb694"
+      },
+      "torch": "2.1.2+cu121",
+      "transformers": "4.53.3",
+      "trials": "171b16ec8a8532ba901d93ef0390b37be47f4d76366b36278c28fce3f0698edf",
+      "used": {
+        "backward": 32,
+        "prefill": 32,
+        "tail": 440
+      }
+    },
+    "B": {
+      "chosen": "patch8",
+      "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+      "mean": "f6a0ac18313f998a419dd0f7a8a880f4402f9b16ebc4cf9cbf2d7296dd5959c0",
+      "peak_bytes": 14661233152,
+      "seconds": 123.30869906209409,
+      "signature": {
+        "commit": "407e03d60c8f238dbe9b238cd67392c392ab0320",
+        "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+        "config8": "a9ee2c36ba7457da7f0f588159200059edb67d5a2aac1f211f321222e8846f9c",
+        "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+        "protocol8": "fea10adbe8d565e5ac982d67000b105a1ffbb694"
+      },
+      "torch": "2.1.2+cu121",
+      "transformers": "4.53.3",
+      "trials": "06952bc64ac64528596d06fbc6759cfa8cd8510e0bab82b9f8c4dcdb6c6ba1c5",
+      "used": {
+        "backward": 32,
+        "prefill": 568,
+        "tail": 2049,
+        "text": 72
+      }
+    }
+  },
+  "recovery": {
+    "failed": {
+      "error": "Object of type bool_ is not JSON serializable",
+      "seconds": 22.479427875950933,
+      "used": {
+        "backward": 32,
+        "prefill": 32,
+        "tail": 440
+      }
+    },
+    "identical_mean": true
+  },
+  "total": {
+    "calls": {
+      "backward": 64,
+      "prefill": 600,
+      "tail": 2489,
+      "text": 72
+    },
+    "seconds": 167.970070714131
+  }
+}
