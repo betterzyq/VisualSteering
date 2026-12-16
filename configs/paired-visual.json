@@ -1,0 +1,12 @@
+{
+  "base": "3c4f71527b283eb6437c0c1f4772f294b700815e",
+  "revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+  "manifest": "ba875ae31acfcfdce230f4db40550cda11767862caa6b3bba1cc86e425b6a973",
+  "scores": "c1bbdaef1abe0f4bb78fc9c6cc98b905825939389c06f00ebe92ca4684f7afe2",
+  "seed": 1216, "per_group": 8, "layer": 22, "chord": 0.04,
+  "min_mass": 1e-6, "epsilon": 1e-8, "clip": 3.0, "rank_rtol": 1e-5,
+  "norm_tol": 0.0005, "chord_atol": 0.0005, "angle_atol": 0.0005,
+  "limit": {"base":32, "endpoint":128, "check":32},
+  "seconds": 3600, "bootstrap": 10000,
+  "model": {"dtype":"float16","attention":"eager","processor":"LlavaProcessor","image_processor":"CLIPImageProcessor","tokenizer":"LlamaTokenizerFast"}
+}
