@@ -32,3 +32,26 @@ class LocalView(unittest.TestCase):
         for d in directions.values():
             self.assertAlmostEqual(float(d@h),0.)
         self.assertLess(abs(float(g@directions['residual'])),1e-6)
+
+    def test_conditional_holdout(self):
+        import numpy as np
+        from types import SimpleNamespace
+        from localview.policy import LOCAL,choose,apply,kernel_fit
+        n = 60
+        x = np.random.default_rng(1216).normal(size=(n,9))
+        base = np.where(x[:,0]>0,1,-1)
+        x[:,0] = base
+        candidates = {'local_'+k:x for k in LOCAL}
+        pool = SimpleNamespace(X=candidates,base=base,y=base.copy(),fold=np.arange(n)%5,
+                               change={k:base==1 for k in candidates})
+        pool.y[base==1] = -1
+        train = pool.fold!=0
+        plan = choose(pool,train,'main')
+        first = apply(pool,train,pool,plan)[~train]
+        pool.y[~train] *= -1
+        self.assertEqual(plan,choose(pool,train,'main'))
+        np.testing.assert_array_equal(first,apply(pool,train,pool,plan)[~train])
+        self.assertTrue(first.any())
+        for rule in ['quadratic','linear']:
+            predict = kernel_fit(x,np.ones(n),rule,3)
+            np.testing.assert_allclose(predict(x),1.)
