@@ -1,0 +1,878 @@
+{
+  "arms": {
+    "base": {
+      "accuracy": 0.5,
+      "changed": 0,
+      "correct": 16,
+      "eos": 0,
+      "f1": 0.5,
+      "fixed": 0,
+      "hurt": 0,
+      "n": 32,
+      "net": 0,
+      "net_ci95": [
+        0.0,
+        0.0
+      ],
+      "nonbinary": 0,
+      "ties": 0,
+      "triggered": 0,
+      "written": 0,
+      "yes_precision": 0.5,
+      "yes_rate": 0.5,
+      "yes_recall": 0.5
+    },
+    "focus+": {
+      "abs_mass_change": {
+        "max": 5.216016563063235e-05,
+        "mean": 8.983004580636245e-06,
+        "median": 6.528621130287506e-06,
+        "min": 9.52617539817487e-08
+      },
+      "accuracy": 0.5,
+      "angle": {
+        "max": 0.04009630116923189,
+        "mean": 0.04001072303916784,
+        "median": 0.040009470146014275,
+        "min": 0.03992015500990127
+      },
+      "changed": 0,
+      "chord": {
+        "max": 0.04009487418429883,
+        "mean": 0.04000818232149133,
+        "median": 0.04000680192757017,
+        "min": 0.03991558136070913
+      },
+      "correct": 16,
+      "drift": {
+        "max": 0.00010300352436398708,
+        "mean": 4.390536596632355e-05,
+        "median": 4.5260172609640215e-05,
+        "min": 4.062919170433332e-06
+      },
+      "eos": 0,
+      "errors": {
+        "negative": 6,
+        "positive": 9,
+        "summary": {
+          "max": 0.046875,
+          "mean": 0.0078125,
+          "median": 0.0234375,
+          "min": -0.046875
+        },
+        "zero": 1
+      },
+      "f1": 0.5,
+      "fixed": 0,
+      "groups": {
+        "FN": {
+          "negative": 0,
+          "positive": 8,
+          "summary": {
+            "max": 0.046875,
+            "mean": 0.03125,
+            "median": 0.03125,
+            "min": 0.015625
+          },
+          "zero": 0
+        },
+        "FP": {
+          "negative": 1,
+          "positive": 6,
+          "summary": {
+            "max": 0.046875,
+            "mean": 0.015625,
+            "median": 0.015625,
+            "min": -0.03125
+          },
+          "zero": 1
+        },
+        "TN": {
+          "negative": 0,
+          "positive": 8,
+          "summary": {
+            "max": 0.046875,
+            "mean": 0.033203125,
+            "median": 0.03125,
+            "min": 0.015625
+          },
+          "zero": 0
+        },
+        "TP": {
+          "negative": 0,
+          "positive": 8,
+          "summary": {
+            "max": 0.046875,
+            "mean": 0.02734375,
+            "median": 0.03125,
+            "min": 0.015625
+          },
+          "zero": 0
+        }
+      },
+      "hurt": 0,
+      "kl": {
+        "max": 0.00038767056929356065,
+        "mean": 0.00013348478424573938,
+        "median": 0.00010938248433955551,
+        "min": 6.211958609986219e-05
+      },
+      "n": 32,
+      "net": 0,
+      "net_ci95": [
+        0.0,
+        0.0
+      ],
+      "nonbinary": 0,
+      "statuses": {
+        "ok": 32
+      },
+      "ties": 0,
+      "triggered": 32,
+      "true_delta": {
+        "negative": 14,
+        "positive": 17,
+        "summary": {
+          "max": 0.046875,
+          "mean": 0.00244140625,
+          "median": 0.015625,
+          "min": -0.046875
+        },
+        "zero": 1
+      },
+      "tv": {
+        "max": 0.0117389367441735,
+        "mean": 0.0057427410543692825,
+        "median": 0.005145315546574521,
+        "min": 0.002809498998172961
+      },
+      "written": 32,
+      "yes_delta": {
+        "negative": 1,
+        "positive": 30,
+        "summary": {
+          "max": 0.046875,
+          "mean": 0.02685546875,
+          "median": 0.03125,
+          "min": -0.03125
+        },
+        "zero": 1
+      },
+      "yes_precision": 0.5,
+      "yes_rate": 0.5,
+      "yes_recall": 0.5
+    },
+    "focus-": {
+      "abs_mass_change": {
+        "max": 4.975869138159261e-05,
+        "mean": 8.817558636383777e-06,
+        "median": 6.060404126022719e-06,
+        "min": 2.1830685965757422e-07
+      },
+      "accuracy": 0.5,
+      "angle": {
+        "max": 0.04009701791419938,
+        "mean": 0.040008443277294296,
+        "median": 0.040015411721772205,
+        "min": 0.039903302567320276
+      },
+      "changed": 0,
+      "chord": {
+        "max": 0.040093231445330134,
+        "mean": 0.04000573272197715,
+        "median": 0.04001251423337872,
+        "min": 0.03990203935031033
+      },
+      "correct": 16,
+      "drift": {
+        "max": 8.85643125954072e-05,
+        "mean": 3.847106904589226e-05,
+        "median": 4.06935666935615e-05,
+        "min": 2.350089650215992e-06
+      },
+      "eos": 0,
+      "errors": {
+        "negative": 8,
+        "positive": 8,
+        "summary": {
+          "max": 0.046875,
+          "mean": -0.0009765625,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 0
+      },
+      "f1": 0.5,
+      "fixed": 0,
+      "groups": {
+        "FN": {
+          "negative": 8,
+          "positive": 0,
+          "summary": {
+            "max": -0.015625,
+            "mean": -0.03125,
+            "median": -0.03125,
+            "min": -0.046875
+          },
+          "zero": 0
+        },
+        "FP": {
+          "negative": 8,
+          "positive": 0,
+          "summary": {
+            "max": -0.015625,
+            "mean": -0.029296875,
+            "median": -0.03125,
+            "min": -0.046875
+          },
+          "zero": 0
+        },
+        "TN": {
+          "negative": 8,
+          "positive": 0,
+          "summary": {
+            "max": -0.015625,
+            "mean": -0.02734375,
+            "median": -0.03125,
+            "min": -0.046875
+          },
+          "zero": 0
+        },
+        "TP": {
+          "negative": 8,
+          "positive": 0,
+          "summary": {
+            "max": -0.015625,
+            "mean": -0.025390625,
+            "median": -0.03125,
+            "min": -0.03125
+          },
+          "zero": 0
+        }
+      },
+      "hurt": 0,
+      "kl": {
+        "max": 0.00025587783033431634,
+        "mean": 0.00011885888223160708,
+        "median": 0.00010340576518398341,
+        "min": 2.4376414741785767e-05
+      },
+      "n": 32,
+      "net": 0,
+      "net_ci95": [
+        0.0,
+        0.0
+      ],
+      "nonbinary": 0,
+      "statuses": {
+        "ok": 32
+      },
+      "ties": 0,
+      "triggered": 32,
+      "true_delta": {
+        "negative": 16,
+        "positive": 16,
+        "summary": {
+          "max": 0.046875,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 0
+      },
+      "tv": {
+        "max": 0.00965218392118036,
+        "mean": 0.005199048810833771,
+        "median": 0.004542910512074495,
+        "min": 0.00144118044174579
+      },
+      "written": 32,
+      "yes_delta": {
+        "negative": 32,
+        "positive": 0,
+        "summary": {
+          "max": -0.015625,
+          "mean": -0.0283203125,
+          "median": -0.03125,
+          "min": -0.046875
+        },
+        "zero": 0
+      },
+      "yes_precision": 0.5,
+      "yes_rate": 0.5,
+      "yes_recall": 0.5
+    },
+    "semantic+": {
+      "abs_mass_change": {
+        "max": 1.9099173990023738e-05,
+        "mean": 6.76604497601317e-06,
+        "median": 5.705309490703221e-06,
+        "min": 3.617674522339096e-07
+      },
+      "accuracy": 0.5,
+      "angle": {
+        "max": 0.04003623279140974,
+        "mean": 0.039997329344484495,
+        "median": 0.03999766241433343,
+        "min": 0.0399596887244223
+      },
+      "changed": 0,
+      "chord": {
+        "max": 0.040032656637728974,
+        "mean": 0.03999490043723658,
+        "median": 0.03999547035102831,
+        "min": 0.039958096833505034
+      },
+      "correct": 16,
+      "drift": {
+        "max": 7.613545054785398e-05,
+        "mean": 4.063467223285391e-05,
+        "median": 4.384690648273626e-05,
+        "min": 3.291351849954438e-06
+      },
+      "eos": 0,
+      "errors": {
+        "negative": 5,
+        "positive": 7,
+        "summary": {
+          "max": 0.0625,
+          "mean": 0.005859375,
+          "median": 0.0,
+          "min": -0.03125
+        },
+        "zero": 4
+      },
+      "f1": 0.5,
+      "fixed": 0,
+      "groups": {
+        "FN": {
+          "negative": 2,
+          "positive": 4,
+          "summary": {
+            "max": 0.03125,
+            "mean": 0.005859375,
+            "median": 0.0078125,
+            "min": -0.015625
+          },
+          "zero": 2
+        },
+        "FP": {
+          "negative": 3,
+          "positive": 3,
+          "summary": {
+            "max": 0.03125,
+            "mean": -0.005859375,
+            "median": 0.0,
+            "min": -0.0625
+          },
+          "zero": 2
+        },
+        "TN": {
+          "negative": 2,
+          "positive": 3,
+          "summary": {
+            "max": 0.03125,
+            "mean": 0.00390625,
+            "median": 0.0,
+            "min": -0.015625
+          },
+          "zero": 3
+        },
+        "TP": {
+          "negative": 3,
+          "positive": 4,
+          "summary": {
+            "max": 0.03125,
+            "mean": 0.001953125,
+            "median": 0.0078125,
+            "min": -0.03125
+          },
+          "zero": 1
+        }
+      },
+      "hurt": 0,
+      "kl": {
+        "max": 0.0004085408812305423,
+        "mean": 0.00011723713847588361,
+        "median": 9.57302878969307e-05,
+        "min": 4.198252313095639e-05
+      },
+      "n": 32,
+      "net": 0,
+      "net_ci95": [
+        0.0,
+        0.0
+      ],
+      "nonbinary": 0,
+      "statuses": {
+        "ok": 32
+      },
+      "ties": 0,
+      "triggered": 32,
+      "true_delta": {
+        "negative": 11,
+        "positive": 13,
+        "summary": {
+          "max": 0.0625,
+          "mean": 0.00244140625,
+          "median": 0.0,
+          "min": -0.03125
+        },
+        "zero": 8
+      },
+      "tv": {
+        "max": 0.012106942270134743,
+        "mean": 0.004878107252229738,
+        "median": 0.00466920969281052,
+        "min": 0.0017864749890589508
+      },
+      "written": 32,
+      "yes_delta": {
+        "negative": 10,
+        "positive": 14,
+        "summary": {
+          "max": 0.03125,
+          "mean": 0.00146484375,
+          "median": 0.0,
+          "min": -0.0625
+        },
+        "zero": 8
+      },
+      "yes_precision": 0.5,
+      "yes_rate": 0.5,
+      "yes_recall": 0.5
+    },
+    "semantic-": {
+      "abs_mass_change": {
+        "max": 3.322361683053498e-05,
+        "mean": 7.1511326383071105e-06,
+        "median": 4.163750908065187e-06,
+        "min": 4.972284720958621e-07
+      },
+      "accuracy": 0.5,
+      "angle": {
+        "max": 0.040046165023510355,
+        "mean": 0.04000254677701606,
+        "median": 0.04000306327774002,
+        "min": 0.039967070048524386
+      },
+      "changed": 0,
+      "chord": {
+        "max": 0.04004491624850646,
+        "mean": 0.039999630325436755,
+        "median": 0.040000379375677145,
+        "min": 0.039963618827451565
+      },
+      "correct": 16,
+      "drift": {
+        "max": 7.356073685604869e-05,
+        "mean": 3.4955313916406466e-05,
+        "median": 3.428815020328768e-05,
+        "min": 3.1602225003535267e-07
+      },
+      "eos": 0,
+      "errors": {
+        "negative": 7,
+        "positive": 3,
+        "summary": {
+          "max": 0.015625,
+          "mean": -0.0068359375,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 6
+      },
+      "f1": 0.5,
+      "fixed": 0,
+      "groups": {
+        "FN": {
+          "negative": 4,
+          "positive": 0,
+          "summary": {
+            "max": 0.0,
+            "mean": -0.01171875,
+            "median": -0.0078125,
+            "min": -0.046875
+          },
+          "zero": 4
+        },
+        "FP": {
+          "negative": 3,
+          "positive": 3,
+          "summary": {
+            "max": 0.03125,
+            "mean": 0.001953125,
+            "median": 0.0,
+            "min": -0.015625
+          },
+          "zero": 2
+        },
+        "TN": {
+          "negative": 2,
+          "positive": 3,
+          "summary": {
+            "max": 0.03125,
+            "mean": 0.00390625,
+            "median": 0.0,
+            "min": -0.03125
+          },
+          "zero": 3
+        },
+        "TP": {
+          "negative": 2,
+          "positive": 4,
+          "summary": {
+            "max": 0.03125,
+            "mean": 0.0078125,
+            "median": 0.0078125,
+            "min": -0.015625
+          },
+          "zero": 2
+        }
+      },
+      "hurt": 0,
+      "kl": {
+        "max": 0.0003146594533293389,
+        "mean": 0.00011715408130593818,
+        "median": 9.32492269598998e-05,
+        "min": 4.060290155387466e-05
+      },
+      "n": 32,
+      "net": 0,
+      "net_ci95": [
+        0.0,
+        0.0
+      ],
+      "nonbinary": 0,
+      "statuses": {
+        "ok": 32
+      },
+      "ties": 0,
+      "triggered": 32,
+      "true_delta": {
+        "negative": 12,
+        "positive": 9,
+        "summary": {
+          "max": 0.03125,
+          "mean": -0.00244140625,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 11
+      },
+      "tv": {
+        "max": 0.009977226905084558,
+        "mean": 0.004840340697264462,
+        "median": 0.0043520399741068016,
+        "min": 0.0017802816971754219
+      },
+      "written": 32,
+      "yes_delta": {
+        "negative": 11,
+        "positive": 10,
+        "summary": {
+          "max": 0.03125,
+          "mean": 0.00048828125,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 11
+      },
+      "yes_precision": 0.5,
+      "yes_rate": 0.5,
+      "yes_recall": 0.5
+    }
+  },
+  "audit": {
+    "counts": {
+      "FN": 29,
+      "FP": 30,
+      "TN": 270,
+      "TP": 271
+    },
+    "cpu_full_head_agreement": 32,
+    "images": 300,
+    "manifest": "ba875ae31acfcfdce230f4db40550cda11767862caa6b3bba1cc86e425b6a973",
+    "median_margin_gap": 0.203125,
+    "phrasings": 72,
+    "prompt_token_counts": {
+      "1": 7,
+      "2": 14,
+      "3": 11
+    },
+    "questions": 600,
+    "revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+    "same_question_pairs": 12,
+    "scores": "c1bbdaef1abe0f4bb78fc9c6cc98b905825939389c06f00ebe92ca4684f7afe2",
+    "selected": {
+      "FN": 8,
+      "FP": 8,
+      "TN": 8,
+      "TP": 8
+    },
+    "selection": "958640b594a16854cf5ae5a6eb9f7890e1ef0f4bb2363b7dee2f363122324ccd",
+    "signature": {
+      "commit": "4e27f0bf0b64dda4337baca8c78dd1546d25c706",
+      "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+      "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b"
+    },
+    "ties": 3,
+    "unique_hashes": 32,
+    "verified_shards": 3
+  },
+  "axes": {
+    "focus": {
+      "at_risk": 0,
+      "fixable": 0,
+      "g_nonzero": 0,
+      "margin_even": {
+        "negative": 10,
+        "positive": 11,
+        "summary": {
+          "max": 0.015625,
+          "mean": -0.000732421875,
+          "median": 0.0,
+          "min": -0.0234375
+        },
+        "zero": 11
+      },
+      "margin_odd": {
+        "negative": 1,
+        "positive": 31,
+        "summary": {
+          "max": 0.0390625,
+          "mean": 0.027587890625,
+          "median": 0.03125,
+          "min": -0.0078125
+        },
+        "zero": 0
+      },
+      "odd_on_no": {
+        "negative": 1,
+        "positive": 15,
+        "summary": {
+          "max": 0.0390625,
+          "mean": 0.0263671875,
+          "median": 0.02734375,
+          "min": -0.0078125
+        },
+        "zero": 0
+      },
+      "odd_on_yes": {
+        "negative": 0,
+        "positive": 16,
+        "summary": {
+          "max": 0.0390625,
+          "mean": 0.02880859375,
+          "median": 0.03125,
+          "min": 0.015625
+        },
+        "zero": 0
+      },
+      "q_nonzero": 0
+    },
+    "semantic": {
+      "at_risk": 0,
+      "fixable": 0,
+      "g_nonzero": 0,
+      "margin_even": {
+        "negative": 8,
+        "positive": 12,
+        "summary": {
+          "max": 0.015625,
+          "mean": 0.0009765625,
+          "median": 0.0,
+          "min": -0.015625
+        },
+        "zero": 12
+      },
+      "margin_odd": {
+        "negative": 11,
+        "positive": 14,
+        "summary": {
+          "max": 0.03125,
+          "mean": 0.00048828125,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 7
+      },
+      "odd_on_no": {
+        "negative": 6,
+        "positive": 7,
+        "summary": {
+          "max": 0.0234375,
+          "mean": -0.001953125,
+          "median": 0.0,
+          "min": -0.046875
+        },
+        "zero": 3
+      },
+      "odd_on_yes": {
+        "negative": 5,
+        "positive": 7,
+        "summary": {
+          "max": 0.03125,
+          "mean": 0.0029296875,
+          "median": 0.0,
+          "min": -0.03125
+        },
+        "zero": 4
+      },
+      "q_nonzero": 0
+    }
+  },
+  "checks": {
+    "half_focus": {
+      "changed": 0,
+      "fixed": 0,
+      "hurt": 0,
+      "n": 4,
+      "nonbinary": 0,
+      "ties": 0,
+      "written": 4,
+      "yes_delta": {
+        "negative": 0,
+        "positive": 2,
+        "summary": {
+          "max": 0.03125,
+          "mean": 0.01171875,
+          "median": 0.0078125,
+          "min": 0.0
+        },
+        "zero": 2
+      }
+    },
+    "half_semantic": {
+      "changed": 0,
+      "fixed": 0,
+      "hurt": 0,
+      "n": 4,
+      "nonbinary": 0,
+      "ties": 0,
+      "written": 4,
+      "yes_delta": {
+        "negative": 0,
+        "positive": 0,
+        "summary": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "zero": 4
+      }
+    },
+    "mixed+": {
+      "changed": 0,
+      "fixed": 0,
+      "hurt": 0,
+      "n": 4,
+      "nonbinary": 0,
+      "ties": 0,
+      "written": 4,
+      "yes_delta": {
+        "negative": 1,
+        "positive": 3,
+        "summary": {
+          "max": 0.03125,
+          "mean": 0.01171875,
+          "median": 0.015625,
+          "min": -0.015625
+        },
+        "zero": 0
+      }
+    },
+    "mixed-": {
+      "changed": 0,
+      "fixed": 0,
+      "hurt": 0,
+      "n": 4,
+      "nonbinary": 0,
+      "ties": 0,
+      "written": 4,
+      "yes_delta": {
+        "negative": 2,
+        "positive": 1,
+        "summary": {
+          "max": 0.015625,
+          "mean": -0.0078125,
+          "median": -0.0078125,
+          "min": -0.03125
+        },
+        "zero": 1
+      }
+    },
+    "zero": {
+      "exact": 16
+    }
+  },
+  "endpoints": {
+    "at_risk": 0,
+    "best_true_margin_gain": {
+      "negative": 0,
+      "positive": 16,
+      "summary": {
+        "max": 0.0625,
+        "mean": 0.033203125,
+        "median": 0.03125,
+        "min": 0.015625
+      },
+      "zero": 0
+    },
+    "correct_count": 16,
+    "error_count": 16,
+    "fixable": 0,
+    "fraction_closed": {
+      "max": 0.6666666666666666,
+      "mean": 0.08148409195638188,
+      "median": 0.03963893249607535,
+      "min": 0.01282051282051282
+    },
+    "initial_deficit": {
+      "max": 3.84375,
+      "mean": 1.0576171875,
+      "median": 0.734375,
+      "min": 0.046875
+    },
+    "max_angle_error": 9.93645794607062e-05,
+    "remaining_deficit": {
+      "max": 3.78125,
+      "mean": 1.0244140625,
+      "median": 0.703125,
+      "min": 0.015625
+    },
+    "yes_margin": {
+      "negative": 54,
+      "positive": 54,
+      "summary": {
+        "max": 0.046875,
+        "mean": 0.0001220703125,
+        "median": 0.0,
+        "min": -0.0625
+      },
+      "zero": 20
+    }
+  },
+  "max_base_margin_error": 0.0,
+  "ranks": {
+    "2": 32
+  },
+  "run": {
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "peak_bytes": 14582272512,
+    "seconds": 13.051156705245376,
+    "signature": {
+      "commit": "43acd2ff1cb34f2b28da6c79b900959281cd4275",
+      "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+      "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b"
+    },
+    "torch": "2.1.2+cu121",
+    "transformers": "4.53.3",
+    "used": {
+      "base": 32,
+      "check": 32,
+      "endpoint": 128
+    }
+  }
+}
