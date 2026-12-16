@@ -51,3 +51,16 @@ class Screening(unittest.TestCase):
         self.assertEqual(choose(rows,trials),'patch4')
         trials[2]['base']['tie']=True
         self.assertIsNone(choose(rows,trials))
+
+    def test_record_serialization(self):
+        import json
+        import numpy as np
+        from unittest.mock import patch
+        from response.measure import edit,YES
+        z = np.zeros(32064)
+        z[YES] = 1.
+        h = torch.tensor([[[1.,0.]]],dtype=torch.float16)
+        t = dict(base=dict(token=YES,tie=False),actions={})
+        with patch('response.measure.suffix',return_value=z):
+            edit(None,({'states':h},z,None),t,lambda _:None,'test',torch.tensor([0.,1.]),4,1)
+        self.assertTrue(json.loads(json.dumps(t))['actions']['test']['safe'])

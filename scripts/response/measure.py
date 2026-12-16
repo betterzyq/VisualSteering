@@ -110,7 +110,7 @@ def edit(model,case,trial,reserve,name,d,pct,sign,grad=None):
     a = dict(**meta,**readout(changed),**disturbance(z,changed))
     if grad is not None:
         a['cosine'] = float(d@grad)
-    a['safe'] = passes(trial['base'],a)
+    a['safe'] = bool(passes(trial['base'],a))
     trial['actions'][name] = a
 
 
