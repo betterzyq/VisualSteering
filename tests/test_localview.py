@@ -55,3 +55,11 @@ class LocalView(unittest.TestCase):
         for rule in ['quadratic','linear']:
             predict = kernel_fit(x,np.ones(n),rule,3)
             np.testing.assert_allclose(predict(x),1.)
+
+    def test_interpolation(self):
+        from localview.refine import estimate
+        self.assertIsNone(estimate(.1,0,.1))
+        self.assertIsNone(estimate(0,-.1,-.2))
+        self.assertAlmostEqual(estimate(1,-1,-2),.0425)
+        self.assertAlmostEqual(estimate(-1,-.5,.5),.125)
+        self.assertAlmostEqual(estimate(.2,-.01,-.4),.08)
