@@ -96,3 +96,9 @@ class Calibration(unittest.TestCase):
         self.assertIsNone(select(scores[::-1],reward,np.ones(2,bool)))
         x = np.ones((4,2))
         np.testing.assert_allclose(fit(x,np.ones(4))(x),1.)
+
+    def test_paired_order(self):
+        from response.diagnose import concordance
+        import numpy as np
+        fix = np.array([True,False,False])
+        self.assertAlmostEqual(concordance(np.array([1.,0.,1.]),fix,~fix),.75)
