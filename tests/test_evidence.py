@@ -40,3 +40,37 @@ class Evidence(unittest.TestCase):
         self.assertAlmostEqual(moves['arc']@a/(.5+EPS)**.5,.0625)
         self.assertLess(moves['arc'][1],.5)
         self.assertEqual(propose(h,y,np.array([-.1,.01]),1),{})
+
+    def test_tangent_shield(self):
+        import numpy as np
+        from evidence.shield import steps
+        x = np.eye(4)[0]
+        a = np.array([-.2,1.,1.,0.])
+        p = np.eye(4)[1:2]
+        moves = steps(x,a,p)
+        self.assertAlmostEqual(moves['shield'][1],0.)
+        self.assertGreater(moves['axis'][1],0.)
+        self.assertGreater(np.linalg.norm(moves['add']),1.)
+        for k in ('shield','axis'):
+            self.assertAlmostEqual(np.linalg.norm(moves[k]),1.)
+            self.assertAlmostEqual(moves[k]@a/(.25+1.e-5)**.5,.125)
+
+    def test_support(self):
+        import numpy as np
+        from evidence.shield import supports,select,mask
+        b = np.array([1,-1,1,1])
+        a = supports(b,-b,np.array([-2,1,1,-1]))['shield']
+        np.testing.assert_equal(a,[1,1,-1,1])
+        train = np.ones(4,bool)
+        self.assertIsNone(select(a,b,train,train,train))
+        np.testing.assert_equal(mask(a,b,train,(.5,0)),[True,True,False,True])
+
+    def test_grid_pool(self):
+        import torch
+        from evidence.encode import pool
+        x = torch.arange(577).view(1,577,1).expand(1,577,1024).half()
+        z = pool(x)
+        self.assertEqual(z.shape,(1,65,1024))
+        self.assertEqual(z[0,0,0],0)
+        self.assertEqual(z[0,1,0],26)
+        self.assertEqual(z[0,64,0],551)
