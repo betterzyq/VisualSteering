@@ -52,6 +52,10 @@ def make(root,prior,out,reserve=False):
     if reserve:
         obj = load(out/'study.json')
         require(obj['items'][:N+M]==items and obj['check']==check and obj['reserved']==ids[N+M:],'Partition')
+        if reserve=='rank':
+            pool = sorted(set(positive)-banned-set(ids))
+            rng = random.Random(1222)
+            return qa('rank',rng.sample(pool,R))
         return qa('fresh',ids[N+M:])
     seen = set()
     for group in GROUPS:

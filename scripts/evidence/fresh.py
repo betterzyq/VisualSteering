@@ -28,29 +28,40 @@ def protocol(out):
 
 
 @torch.inference_mode()
-def collect(root,archive,out):
+def collect(root,archive,out,rank=False):
     sig = stamp()
     protocol(out)
-    folder = out/'fresh'
+    folder = out/('second' if rank else 'fresh')
+    if rank:
+        plan = load(out/'rank.json')
+        require(plan['passed'] and plan['fit']==digest(out/'fit.json'),'Order statistic')
+        sig['rank'] = digest(out/'rank.json')
     folder.mkdir()
-    rows = make(root,None,out,True)
+    rows = make(root,None,out,'rank' if rank else True)
     require(len(rows)==R*2,'Queries')
     study = load(out/'study.json')
     seen = set(load(out/'hashes.json'))|set(study['exclude'])
-    images = []
+    if rank:
+        seen.update(row['sha'] for row in load(out/'fresh/queries.json'))
+    images = [None]*R
     src,path = paths(root)
     with ZipFile(archive) as z:
+        from concurrent.futures import ThreadPoolExecutor
+        def read(i):
+            return z.read(rows[2*i]['image'])
+        with ThreadPoolExecutor(max_workers=8) as pool_threads:
+            files = list(pool_threads.map(read,range(R)))
         for i in range(R):
             name = rows[2*i]['image']
             require(name==rows[2*i+1]['image'] and name.startswith('train2014/'),'Image')
-            raw = z.read(name)
+            raw = files[i]
             key = sha256(raw).hexdigest()
             require(key not in seen,'Hash overlap')
             seen.add(key)
             for q in rows[2*i:2*i+2]:
                 q.update(sha=key,truth=q['label'])
             with Image.open(BytesIO(raw)) as im:
-                images.append(im.convert('RGB'))
+                images[i] = im.convert('RGB')
     save(folder/'queries.json',rows)
     sig.update(lock=digest(out/'shield-lock.json'),input_sha=digest(folder/'queries.json'))
     save(folder/'started.json',sig)
@@ -84,23 +95,45 @@ def collect(root,archive,out):
     z = np.lib.format.open_memmap(folder/'z.npy','w+',dtype='float16',shape=(2*R,32064))
     states = []
     def hook(module,args,result):
-        states.append(result[0][0,-1].clone())
+        states.append(result[0][:,-1].clone())
     with model.model.language_model.layers[31].register_forward_hook(hook):
-        for i,q in enumerate(rows):
+        if rank:
+            from collections import defaultdict
+            prompts = ['USER: <image>\n'+q['text']+' Please answer yes or no. ASSISTANT:' for q in rows]
+            by_length = defaultdict(list)
+            for i,prompt in enumerate(prompts):
+                by_length[len(proc.tokenizer.encode(prompt))].append(i)
+            done = 0
+            for indices in by_length.values():
+                for start_idx in range(0,len(indices),2):
+                    take = indices[start_idx:start_idx+2]
+                    require(time.monotonic()-start+vision_time<475 and done+len(take)<=1600,'Second budget')
+                    data = proc(text=[prompts[i] for i in take],images=[padded[i//2] for i in take],
+                                padding=True,return_tensors='pt').to(model.device)
+                    require(data.attention_mask.all().item(),'Unexpected padding')
+                    logits = model(**data,use_cache=True,logits_to_keep=1).logits[:,-1].half().cpu().numpy()
+                    require(len(states)==1 and np.isfinite(logits).all(),'States')
+                    h[take] = states.pop().cpu().numpy()
+                    z[take] = logits
+                    done += len(take)
+                    if done%200<len(take):
+                        print(done,round(time.monotonic()-start,2),flush=True)
+            require(done==1600,'Coverage')
+        for i,q in enumerate([] if rank else rows):
             require(time.monotonic()-start<990 and (i+1)*2<=4800,'Prefill budget')
             prompt = 'USER: <image>\n'+q['text']+' Please answer yes or no. ASSISTANT:'
             data = proc(text=[prompt,prompt],images=[padded[i//2],images[i//2]],
                         padding=True,return_tensors='pt').to(model.device)
             logits = model(**data,use_cache=True,logits_to_keep=1).logits[:,-1].half().cpu().numpy()
             require(len(states)==1 and np.isfinite(logits).all(),'States')
-            h[i] = states.pop().cpu().numpy()
+            h[i] = states.pop()[0].cpu().numpy()
             z[i] = logits[0]
             q.update(**readout(logits[1].astype(np.float32)))
             if i==0 or (i+1)%100==0:
                 print(i+1,round(time.monotonic()-start,2),flush=True)
     del h,z
     save(folder/'rows.json',rows)
-    stats = dict(signature=sig,prefills=len(rows)*2,images=R,seconds=time.monotonic()-start,
+    stats = dict(signature=sig,prefills=len(rows)*(1 if rank else 2),images=R,seconds=time.monotonic()-start,
                  vision=vision_time,peak=torch.cuda.max_memory_allocated(),
                  files={k:digest(folder/k) for k in ['h.npy','z.npy','ev.npy','rows.json']})
     save(folder/'finished.json',stats)
@@ -128,4 +161,4 @@ def evaluate(root,out):
 
 
 if __name__=='__main__':
-    {'collect':collect,'evaluate':evaluate}[sys.argv[1]](*map(Path,sys.argv[2:]))
+    {'collect':collect,'evaluate':evaluate,'second':lambda *args:collect(*args,rank=True)}[sys.argv[1]](*map(Path,sys.argv[2:]))
