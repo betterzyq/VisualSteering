@@ -109,3 +109,15 @@ class Evidence(unittest.TestCase):
         slope,bias = scale(np.array([-1.,1.,-2.,2.]),np.array([0,1,0,1]))
         self.assertGreater(slope,0)
         self.assertAlmostEqual(bias,0)
+
+    def test_rank(self):
+        from evidence.rank import threshold
+        import numpy as np
+        inv = np.repeat(np.arange(300),2)
+        values = np.arange(600)
+        correct = np.ones(600,bool)
+        train = np.ones(600,bool)
+        self.assertEqual(threshold(values,inv,correct,train),595)
+        correct[-2:] = False
+        self.assertEqual(threshold(values,inv,correct,train),593)
+        self.assertIsNone(threshold(values,inv,correct,inv<90))
