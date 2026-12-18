@@ -36,3 +36,30 @@ class TokenRisk(unittest.TestCase):
             _,meta = write(h,d,.44)
             self.assertEqual(meta['status'],'ok')
             self.assertGreater(write(h,d,.44,True)[1]['drift'],.05)
+
+    def test_conditional_kernel(self):
+        from types import SimpleNamespace
+        from tokenrisk.policy import partition,select,apply
+        import numpy as np
+        ids = np.repeat(np.arange(100),2)
+        base = np.tile([-1,1],100)
+        x = np.column_stack((base,np.ones(200)))
+        pool = SimpleNamespace(base=base,feat={'top':x},all=np.ones(200,bool),
+                 fold=partition(ids),reward=base.copy(),changes={'top22':base==1,'top44':base==-1})
+        np.testing.assert_array_equal(pool.fold[::2],pool.fold[1::2])
+        train = pool.fold!=1
+        p = select(pool,train,'risk')
+        self.assertEqual(p['step'],'22')
+        before = apply(pool,train,pool,p)
+        pool.reward[~train]*=-1
+        self.assertEqual(p,select(pool,train,'risk'))
+        np.testing.assert_array_equal(before,apply(pool,train,pool,p))
+        pool.reward[:]=-1
+        self.assertIsNone(select(pool,train,'risk'))
+
+    def test_guard(self):
+        from tokenrisk.measure import eligible
+        a = dict(status='ok',token=YES,tie=False,kl=.02,abs_mass_change=.01)
+        self.assertTrue(eligible(a))
+        for key,v in [('tie',True),('token',3),('kl',.03),('abs_mass_change',.011),('status','rounding')]:
+            self.assertFalse(eligible(dict(a,**{key:v})))
