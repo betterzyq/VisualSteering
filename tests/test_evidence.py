@@ -28,3 +28,15 @@ class Evidence(unittest.TestCase):
         self.assertEqual(padded.size,(5,5))
         self.assertEqual(padded.getpixel((0,0)),(127,127,127))
         self.assertEqual(padded.getpixel((0,1)),(255,255,255))
+
+    def test_first_crossing(self):
+        import numpy as np
+        from evidence.barrier import propose,EPS
+        h = np.array([1.,0.])
+        y = np.array([0.,1.])
+        a = np.array([-.2,1.])
+        moves = propose(h,y,a,1)
+        self.assertAlmostEqual(np.linalg.norm(moves['arc']),1.)
+        self.assertAlmostEqual(moves['arc']@a/(.5+EPS)**.5,.0625)
+        self.assertLess(moves['arc'][1],.5)
+        self.assertEqual(propose(h,y,np.array([-.1,.01]),1),{})
