@@ -63,3 +63,24 @@ class TokenRisk(unittest.TestCase):
         self.assertTrue(eligible(a))
         for key,v in [('tie',True),('token',3),('kl',.03),('abs_mass_change',.011),('status','rounding')]:
             self.assertFalse(eligible(dict(a,**{key:v})))
+
+    def test_dense_training_and_swap(self):
+        import numpy as np
+        from types import SimpleNamespace
+        from tokenrisk.dense import design,choose,apply
+        signs = np.tile([-1.,1.],50)
+        X = np.ones((100,9))
+        X[:,0] = signs
+        rnd = X.copy()
+        rnd[:,2] -= .5
+        pool = SimpleNamespace(feat=dict(top=X,random=rnd),base=signs,all=np.ones(100,bool),
+            active=np.ones(100,bool),fold=np.arange(100)%5,reward=signs.copy(),
+            changes=dict(top22=signs>0,top44=signs<0))
+        self.assertTrue(np.allclose(design(pool,'difference')[:,2:],-design(pool,'difference',True)[:,2:]))
+        tr = pool.fold!=1
+        p = choose(pool,tr,'difference')
+        self.assertIsNotNone(p)
+        out = apply(pool,tr,pool,p)
+        pool.reward[~tr]*=-1
+        self.assertEqual(p,choose(pool,tr,'difference'))
+        np.testing.assert_array_equal(out,apply(pool,tr,pool,p))
