@@ -1,0 +1,9 @@
+{
+  "base":"96616cfcd82490a778af9f6f7212a3858b88c042",
+  "seed":1219,
+  "prior":"7fac2f440de947e80feec14e8c84e777e80393b56b4c8df9a3d4802dc75b3286",
+  "prior_receipts":["7d7a93c498539f7a98510c2ae387590e7093426605a295f71734d59f22243ceb","7fdeac1027f6b8723e115da74fdb2f2ae872b6711c92ece60239d3b9f41e1cb5"],
+  "gap":1.5,"k":16,"n":144,"chord":0.44,"offsets":[0,6,12],
+  "risk":0.01,"kl":0.02,"mass":0.01,"min_net":3,
+  "caps":{"prefills":8500,"tiles":5200,"tail":2200,"seconds":2100}
+}
