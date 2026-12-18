@@ -1,0 +1,38 @@
+{
+  "groups": {
+    "calibration": {
+      "active": 214,
+      "cohorts": {
+        "FN": 29,
+        "FP": 30,
+        "TN": 270,
+        "TP": 271
+      },
+      "digest": "e6f5f2c057555270a63bc1f93d4f42cdcda3673965d056fdf7a7ae9d18241d82",
+      "images": 300,
+      "n": 600,
+      "ties": 3
+    },
+    "development": {
+      "active": 138,
+      "cohorts": {
+        "FN": 19,
+        "FP": 23,
+        "TN": 177,
+        "TP": 181
+      },
+      "digest": "2903de93a5a44c97ccc39b3e5759a56370cf0d7697b28b5ca7c0ea99b6232e05",
+      "images": 200,
+      "n": 400,
+      "ties": 0
+    }
+  },
+  "signature": {
+    "commit": "4631210dbef304066aa60c11f170b3af01b21180",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config9": "ffd42e2e4ec3b9b1dd1eb6dee8b1d0f2057ee158a0615c8970c3c19f395adbaa",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol9": "842e506d599e35bd793b9d87537715608f3aaf26"
+  },
+  "unique_images": 500
+}
