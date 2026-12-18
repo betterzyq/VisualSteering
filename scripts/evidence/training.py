@@ -12,7 +12,7 @@ N,M,R = 24576,2048,800
 SEED = 1220
 
 
-def make(root,prior,out):
+def make(root,prior,out,reserve=False):
     sig = stamp()
     src,_ = paths(root)
     ann = root/'DATA/coco2014-annotations/annotations_trainval2014.zip'
@@ -49,6 +49,10 @@ def make(root,prior,out):
     for i in ids[:N+M]:
         items.append(dict(image='train2014/'+names[i],labels=sorted(present[i])))
     check = qa('scale',ids[N:N+M])
+    if reserve:
+        obj = load(out/'study.json')
+        require(obj['items'][:N+M]==items and obj['check']==check and obj['reserved']==ids[N+M:],'Partition')
+        return qa('fresh',ids[N+M:])
     seen = set()
     for group in GROUPS:
         for row in load(prior/(group+'.json')):
