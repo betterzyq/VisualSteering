@@ -1,0 +1,995 @@
+{
+  "calibration": {
+    "metrics": {
+      "add": {
+        "accuracy": 0.9066666666666666,
+        "changed": 5,
+        "correct": 544,
+        "f1": 0.9060402684563759,
+        "fixed": 4,
+        "fold_net": [
+          1,
+          -1,
+          2,
+          0,
+          1
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -1.0,
+            8.0
+          ],
+          "net": 3
+        },
+        "moves": {
+          "FP": 4,
+          "TP": 1
+        },
+        "n": 600,
+        "net": 3,
+        "nonbinary": 0,
+        "risk": 0.0018484288354898336,
+        "ties": 3,
+        "yes_precision": 0.9121621621621622,
+        "yes_rate": 0.49333333333333335,
+        "yes_recall": 0.9
+      },
+      "direct": {
+        "accuracy": 0.9033333333333333,
+        "changed": 21,
+        "correct": 542,
+        "f1": 0.9,
+        "fixed": 11,
+        "fold_net": [
+          1,
+          -3,
+          0,
+          2,
+          1
+        ],
+        "hurt": 10,
+        "interval": {
+          "ci95": [
+            -8.0,
+            10.0
+          ],
+          "net": 1
+        },
+        "moves": {
+          "FP": 11,
+          "TP": 10
+        },
+        "n": 600,
+        "net": 1,
+        "nonbinary": 0,
+        "risk": 0.018484288354898338,
+        "ties": 3,
+        "yes_precision": 0.9321428571428572,
+        "yes_rate": 0.4666666666666667,
+        "yes_recall": 0.87
+      },
+      "full": {
+        "accuracy": 0.905,
+        "changed": 4,
+        "correct": 543,
+        "f1": 0.9045226130653267,
+        "fixed": 3,
+        "fold_net": [
+          1,
+          -1,
+          1,
+          0,
+          1
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -2.0,
+            6.0
+          ],
+          "net": 2
+        },
+        "moves": {
+          "FP": 3,
+          "TP": 1
+        },
+        "n": 600,
+        "net": 2,
+        "nonbinary": 0,
+        "risk": 0.0018484288354898336,
+        "ties": 3,
+        "yes_precision": 0.9090909090909091,
+        "yes_rate": 0.495,
+        "yes_recall": 0.9
+      },
+      "random": {
+        "accuracy": 0.905,
+        "changed": 2,
+        "correct": 543,
+        "f1": 0.9048414023372288,
+        "fixed": 2,
+        "fold_net": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            5.0
+          ],
+          "net": 2
+        },
+        "moves": {
+          "FP": 2
+        },
+        "n": 600,
+        "net": 2,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 3,
+        "yes_precision": 0.9063545150501672,
+        "yes_rate": 0.49833333333333335,
+        "yes_recall": 0.9033333333333333
+      },
+      "random44": {
+        "accuracy": 0.905,
+        "changed": 2,
+        "correct": 543,
+        "f1": 0.9048414023372288,
+        "fixed": 2,
+        "fold_net": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            5.0
+          ],
+          "net": 2
+        },
+        "moves": {
+          "FP": 2
+        },
+        "n": 600,
+        "net": 2,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 3,
+        "yes_precision": 0.9063545150501672,
+        "yes_rate": 0.49833333333333335,
+        "yes_recall": 0.9033333333333333
+      },
+      "shuffle": {
+        "accuracy": 0.905,
+        "changed": 4,
+        "correct": 543,
+        "f1": 0.9045226130653267,
+        "fixed": 3,
+        "fold_net": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -2.0,
+            6.0
+          ],
+          "net": 2
+        },
+        "moves": {
+          "FP": 3,
+          "TP": 1
+        },
+        "n": 600,
+        "net": 2,
+        "nonbinary": 0,
+        "risk": 0.0018484288354898336,
+        "ties": 3,
+        "yes_precision": 0.9090909090909091,
+        "yes_rate": 0.495,
+        "yes_recall": 0.9
+      },
+      "top": {
+        "accuracy": 0.91,
+        "changed": 7,
+        "correct": 546,
+        "f1": 0.9090909090909091,
+        "fixed": 6,
+        "fold_net": [
+          2,
+          -1,
+          2,
+          0,
+          2
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            0.0,
+            11.0
+          ],
+          "net": 5
+        },
+        "moves": {
+          "FP": 6,
+          "TP": 1
+        },
+        "n": 600,
+        "net": 5,
+        "nonbinary": 0,
+        "risk": 0.0018484288354898336,
+        "ties": 3,
+        "yes_precision": 0.9183673469387755,
+        "yes_rate": 0.49,
+        "yes_recall": 0.9
+      },
+      "top44": {
+        "accuracy": 0.9083333333333333,
+        "changed": 6,
+        "correct": 545,
+        "f1": 0.907563025210084,
+        "fixed": 5,
+        "fold_net": [
+          2,
+          -1,
+          2,
+          0,
+          1
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            0.0,
+            9.0
+          ],
+          "net": 4
+        },
+        "moves": {
+          "FP": 5,
+          "TP": 1
+        },
+        "n": 600,
+        "net": 4,
+        "nonbinary": 0,
+        "risk": 0.0018484288354898336,
+        "ties": 3,
+        "yes_precision": 0.9152542372881356,
+        "yes_rate": 0.49166666666666664,
+        "yes_recall": 0.9
+      }
+    },
+    "paired": {
+      "add": {
+        "both": 5,
+        "ci95": [
+          0.0,
+          3.0
+        ],
+        "different": 1,
+        "net": 1
+      },
+      "direct": {
+        "both": 7,
+        "ci95": [
+          -3.0,
+          12.0
+        ],
+        "different": 14,
+        "net": 4
+      },
+      "full": {
+        "both": 4,
+        "ci95": [
+          0.0,
+          5.0
+        ],
+        "different": 2,
+        "net": 2
+      },
+      "random": {
+        "both": 2,
+        "ci95": [
+          -1.0,
+          8.0
+        ],
+        "different": 5,
+        "net": 3
+      },
+      "random44": {
+        "both": 1,
+        "ci95": [
+          -3.0,
+          7.0
+        ],
+        "different": 6,
+        "net": 2
+      },
+      "shuffle": {
+        "both": 2,
+        "ci95": [
+          -3.0,
+          7.0
+        ],
+        "different": 6,
+        "net": 2
+      }
+    },
+    "primary_recount": {
+      "correct": 539,
+      "fixed": 0,
+      "hurt": 2
+    }
+  },
+  "development": {
+    "metrics": {
+      "add": {
+        "accuracy": 0.9025,
+        "changed": 3,
+        "correct": 361,
+        "f1": 0.9027431421446384,
+        "fixed": 3,
+        "fold_net": [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            7.0
+          ],
+          "net": 3
+        },
+        "moves": {
+          "FP": 3
+        },
+        "n": 400,
+        "net": 3,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.900497512437811,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.905
+      },
+      "direct": {
+        "accuracy": 0.9,
+        "changed": 16,
+        "correct": 360,
+        "f1": 0.8969072164948454,
+        "fixed": 9,
+        "fold_net": [
+          2,
+          0,
+          2,
+          -3,
+          1
+        ],
+        "hurt": 7,
+        "interval": {
+          "ci95": [
+            -6.0,
+            10.0
+          ],
+          "net": 2
+        },
+        "moves": {
+          "FP": 9,
+          "TP": 7
+        },
+        "n": 400,
+        "net": 2,
+        "nonbinary": 0,
+        "risk": 0.019553072625698324,
+        "ties": 0,
+        "yes_precision": 0.925531914893617,
+        "yes_rate": 0.47,
+        "yes_recall": 0.87
+      },
+      "full": {
+        "accuracy": 0.9,
+        "changed": 2,
+        "correct": 360,
+        "f1": 0.900497512437811,
+        "fixed": 2,
+        "fold_net": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            5.0
+          ],
+          "net": 2
+        },
+        "moves": {
+          "FP": 2
+        },
+        "n": 400,
+        "net": 2,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.8960396039603961,
+        "yes_rate": 0.505,
+        "yes_recall": 0.905
+      },
+      "random": {
+        "accuracy": 0.895,
+        "changed": 0,
+        "correct": 358,
+        "f1": 0.8960396039603961,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.8872549019607843,
+        "yes_rate": 0.51,
+        "yes_recall": 0.905
+      },
+      "random44": {
+        "accuracy": 0.895,
+        "changed": 0,
+        "correct": 358,
+        "f1": 0.8960396039603961,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.8872549019607843,
+        "yes_rate": 0.51,
+        "yes_recall": 0.905
+      },
+      "shuffle": {
+        "accuracy": 0.9025,
+        "changed": 3,
+        "correct": 361,
+        "f1": 0.9027431421446384,
+        "fixed": 3,
+        "fold_net": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            7.0
+          ],
+          "net": 3
+        },
+        "moves": {
+          "FP": 3
+        },
+        "n": 400,
+        "net": 3,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.900497512437811,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.905
+      },
+      "top": {
+        "accuracy": 0.9025,
+        "changed": 3,
+        "correct": 361,
+        "f1": 0.9027431421446384,
+        "fixed": 3,
+        "fold_net": [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            7.0
+          ],
+          "net": 3
+        },
+        "moves": {
+          "FP": 3
+        },
+        "n": 400,
+        "net": 3,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.900497512437811,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.905
+      },
+      "top44": {
+        "accuracy": 0.9025,
+        "changed": 3,
+        "correct": 361,
+        "f1": 0.9027431421446384,
+        "fixed": 3,
+        "fold_net": [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            7.0
+          ],
+          "net": 3
+        },
+        "moves": {
+          "FP": 3
+        },
+        "n": 400,
+        "net": 3,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 0,
+        "yes_precision": 0.900497512437811,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.905
+      }
+    },
+    "paired": {
+      "add": {
+        "both": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "net": 0
+      },
+      "direct": {
+        "both": 3,
+        "ci95": [
+          -6.0,
+          8.0
+        ],
+        "different": 13,
+        "net": 1
+      },
+      "full": {
+        "both": 2,
+        "ci95": [
+          0.0,
+          3.0
+        ],
+        "different": 1,
+        "net": 1
+      },
+      "random": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          7.0
+        ],
+        "different": 3,
+        "net": 3
+      },
+      "random44": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          7.0
+        ],
+        "different": 3,
+        "net": 3
+      },
+      "shuffle": {
+        "both": 1,
+        "ci95": [
+          -4.0,
+          4.0
+        ],
+        "different": 4,
+        "net": 0
+      }
+    },
+    "primary_recount": {
+      "correct": 358,
+      "fixed": 0,
+      "hurt": 0
+    }
+  },
+  "extension": {
+    "metrics": {
+      "add": {
+        "accuracy": 0.9175,
+        "changed": 0,
+        "correct": 367,
+        "f1": 0.9177057356608479,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 1,
+        "yes_precision": 0.9154228855721394,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.92
+      },
+      "direct": {
+        "accuracy": 0.9175,
+        "changed": 14,
+        "correct": 367,
+        "f1": 0.9147286821705426,
+        "fixed": 7,
+        "fold_net": [
+          1,
+          2,
+          -1,
+          -1,
+          -1
+        ],
+        "hurt": 7,
+        "interval": {
+          "ci95": [
+            -7.0,
+            7.0
+          ],
+          "net": 0
+        },
+        "moves": {
+          "FP": 7,
+          "TP": 7
+        },
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.01907356948228883,
+        "ties": 1,
+        "yes_precision": 0.946524064171123,
+        "yes_rate": 0.4675,
+        "yes_recall": 0.885
+      },
+      "full": {
+        "accuracy": 0.9175,
+        "changed": 2,
+        "correct": 367,
+        "f1": 0.9172932330827067,
+        "fixed": 1,
+        "fold_net": [
+          1,
+          0,
+          -1,
+          0,
+          0
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -3.0,
+            3.0
+          ],
+          "net": 0
+        },
+        "moves": {
+          "FP": 1,
+          "TP": 1
+        },
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0027247956403269754,
+        "ties": 1,
+        "yes_precision": 0.9195979899497487,
+        "yes_rate": 0.4975,
+        "yes_recall": 0.915
+      },
+      "random": {
+        "accuracy": 0.9175,
+        "changed": 0,
+        "correct": 367,
+        "f1": 0.9177057356608479,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 1,
+        "yes_precision": 0.9154228855721394,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.92
+      },
+      "random44": {
+        "accuracy": 0.9175,
+        "changed": 0,
+        "correct": 367,
+        "f1": 0.9177057356608479,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "ties": 1,
+        "yes_precision": 0.9154228855721394,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.92
+      },
+      "shuffle": {
+        "accuracy": 0.915,
+        "changed": 1,
+        "correct": 366,
+        "f1": 0.915,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          -1,
+          0
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -3.0,
+            0.0
+          ],
+          "net": -1
+        },
+        "moves": {
+          "TP": 1
+        },
+        "n": 400,
+        "net": -1,
+        "nonbinary": 0,
+        "risk": 0.0027247956403269754,
+        "ties": 1,
+        "yes_precision": 0.915,
+        "yes_rate": 0.5,
+        "yes_recall": 0.915
+      },
+      "top": {
+        "accuracy": 0.915,
+        "changed": 1,
+        "correct": 366,
+        "f1": 0.915,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -3.0,
+            0.0
+          ],
+          "net": -1
+        },
+        "moves": {
+          "TP": 1
+        },
+        "n": 400,
+        "net": -1,
+        "nonbinary": 0,
+        "risk": 0.0027247956403269754,
+        "ties": 1,
+        "yes_precision": 0.915,
+        "yes_rate": 0.5,
+        "yes_recall": 0.915
+      },
+      "top44": {
+        "accuracy": 0.915,
+        "changed": 1,
+        "correct": 366,
+        "f1": 0.915,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -3.0,
+            0.0
+          ],
+          "net": -1
+        },
+        "moves": {
+          "TP": 1
+        },
+        "n": 400,
+        "net": -1,
+        "nonbinary": 0,
+        "risk": 0.0027247956403269754,
+        "ties": 1,
+        "yes_precision": 0.915,
+        "yes_rate": 0.5,
+        "yes_recall": 0.915
+      }
+    },
+    "paired": {
+      "add": {
+        "both": 0,
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "different": 1,
+        "net": -1
+      },
+      "direct": {
+        "both": 1,
+        "ci95": [
+          -8.0,
+          6.0
+        ],
+        "different": 13,
+        "net": -1
+      },
+      "full": {
+        "both": 1,
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "different": 1,
+        "net": -1
+      },
+      "random": {
+        "both": 0,
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "different": 1,
+        "net": -1
+      },
+      "random44": {
+        "both": 0,
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "different": 1,
+        "net": -1
+      },
+      "shuffle": {
+        "both": 0,
+        "ci95": [
+          -3.0,
+          3.0
+        ],
+        "different": 2,
+        "net": 0
+      }
+    },
+    "primary_recount": {
+      "correct": 367,
+      "fixed": 0,
+      "hurt": 0
+    }
+  },
+  "signature": {
+    "commit": "663c39b6eb79730f7eda34606893878bc19ceb95",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config10": "4cf0b53199bd48509dc1056b02ac08e03e1b11edda05fa992eb3c27d1900d6b0",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol10": "1b23a05b33dfd6eade37da2ddeee9ec1ff9ab451"
+  }
+}

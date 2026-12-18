@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "calibration": {
+      "active": 154,
+      "digest": "1a30a3a6616865602f76ff271d0503d6fa74ac29edfe91407ba5815c5dab9b5b",
+      "images": 300,
+      "n": 600
+    },
+    "development": {
+      "active": 92,
+      "digest": "e14a5e7b54418294e82f1b68803c26312fe1ba011568feee77dfb90ce5d5bb35",
+      "images": 200,
+      "n": 400
+    },
+    "extension": {
+      "active": 90,
+      "digest": "afbfc132adb8d0fd3629cc0d68b8f1e4f8809d93b9be3851b9f4d69eb2190f7a",
+      "images": 200,
+      "n": 400
+    }
+  },
+  "signature": {
+    "commit": "8d9580f5c1a9a305dc9dcc613b748ac4294304ce",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config10": "4cf0b53199bd48509dc1056b02ac08e03e1b11edda05fa992eb3c27d1900d6b0",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol10": "1b23a05b33dfd6eade37da2ddeee9ec1ff9ab451"
+  },
+  "unique_images": 700
+}

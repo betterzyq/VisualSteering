@@ -1,0 +1,445 @@
+{
+  "development": {
+    "available": {
+      "accuracy": 0.9025,
+      "changed": 13,
+      "correct": 361,
+      "f1": 0.9032258064516129,
+      "fixed": 8,
+      "fold_net": [
+        2,
+        0,
+        4,
+        -2,
+        -1
+      ],
+      "hurt": 5,
+      "interval": {
+        "ci95": [
+          -4.0,
+          10.0
+        ],
+        "net": 3
+      },
+      "moves": {
+        "FN": 3,
+        "FP": 5,
+        "TN": 3,
+        "TP": 2
+      },
+      "n": 400,
+      "net": 3,
+      "nonbinary": 0,
+      "risk": 0.013966480446927373,
+      "ties": 0,
+      "yes_precision": 0.896551724137931,
+      "yes_rate": 0.5075,
+      "yes_recall": 0.91
+    },
+    "comparisons": {
+      "local": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "net": 0
+      },
+      "margin": {
+        "both": 0,
+        "ci95": [
+          -7.0,
+          0.0
+        ],
+        "different": 3,
+        "net": -3
+      },
+      "swapped": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "net": 0
+      }
+    },
+    "metrics": {
+      "difference": {
+        "accuracy": 0.895,
+        "changed": 0,
+        "correct": 358,
+        "f1": 0.8960396039603961,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 0,
+        "yes_precision": 0.8872549019607843,
+        "yes_rate": 0.51,
+        "yes_recall": 0.905
+      },
+      "local": {
+        "accuracy": 0.895,
+        "changed": 0,
+        "correct": 358,
+        "f1": 0.8960396039603961,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 0,
+        "yes_precision": 0.8872549019607843,
+        "yes_rate": 0.51,
+        "yes_recall": 0.905
+      },
+      "margin": {
+        "accuracy": 0.9025,
+        "changed": 3,
+        "correct": 361,
+        "f1": 0.9027431421446384,
+        "fixed": 3,
+        "fold_net": [
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            7.0
+          ],
+          "net": 3
+        },
+        "large": 2,
+        "moves": {
+          "FP": 3
+        },
+        "n": 400,
+        "net": 3,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 1,
+        "ties": 0,
+        "yes_precision": 0.900497512437811,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.905
+      },
+      "swapped": {
+        "accuracy": 0.895,
+        "changed": 0,
+        "correct": 358,
+        "f1": 0.8960396039603961,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 0,
+        "yes_precision": 0.8872549019607843,
+        "yes_rate": 0.51,
+        "yes_recall": 0.905
+      }
+    },
+    "plans": {
+      "difference": [
+        null
+      ],
+      "local": [
+        null
+      ],
+      "margin": [
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        }
+      ]
+    }
+  },
+  "extension": {
+    "available": {
+      "accuracy": 0.925,
+      "changed": 7,
+      "correct": 370,
+      "f1": 0.9242424242424242,
+      "fixed": 5,
+      "fold_net": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "hurt": 2,
+      "interval": {
+        "ci95": [
+          -2.0,
+          8.0
+        ],
+        "net": 3
+      },
+      "moves": {
+        "FN": 1,
+        "FP": 4,
+        "TP": 2
+      },
+      "n": 400,
+      "net": 3,
+      "nonbinary": 0,
+      "risk": 0.005449591280653951,
+      "ties": 1,
+      "yes_precision": 0.9336734693877551,
+      "yes_rate": 0.49,
+      "yes_recall": 0.915
+    },
+    "comparisons": {
+      "local": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "net": 0
+      },
+      "margin": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          3.0
+        ],
+        "different": 1,
+        "net": 1
+      },
+      "swapped": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "net": 0
+      }
+    },
+    "metrics": {
+      "difference": {
+        "accuracy": 0.9175,
+        "changed": 0,
+        "correct": 367,
+        "f1": 0.9177057356608479,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 1,
+        "yes_precision": 0.9154228855721394,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.92
+      },
+      "local": {
+        "accuracy": 0.9175,
+        "changed": 0,
+        "correct": 367,
+        "f1": 0.9177057356608479,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 1,
+        "yes_precision": 0.9154228855721394,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.92
+      },
+      "margin": {
+        "accuracy": 0.915,
+        "changed": 1,
+        "correct": 366,
+        "f1": 0.915,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          -1,
+          0,
+          0
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            -3.0,
+            0.0
+          ],
+          "net": -1
+        },
+        "large": 1,
+        "moves": {
+          "TP": 1
+        },
+        "n": 400,
+        "net": -1,
+        "nonbinary": 0,
+        "risk": 0.0027247956403269754,
+        "small": 0,
+        "ties": 1,
+        "yes_precision": 0.915,
+        "yes_rate": 0.5,
+        "yes_recall": 0.915
+      },
+      "swapped": {
+        "accuracy": 0.9175,
+        "changed": 0,
+        "correct": 367,
+        "f1": 0.9177057356608479,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 400,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 1,
+        "yes_precision": 0.9154228855721394,
+        "yes_rate": 0.5025,
+        "yes_recall": 0.92
+      }
+    },
+    "plans": {
+      "difference": [
+        null
+      ],
+      "local": [
+        null
+      ],
+      "margin": [
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        }
+      ]
+    }
+  },
+  "locked": "19945e152a99b49336c70de6eb3a92401baf0d951a491ba72e4b879c44db602c",
+  "signature": {
+    "commit": "663c39b6eb79730f7eda34606893878bc19ceb95",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config10": "4cf0b53199bd48509dc1056b02ac08e03e1b11edda05fa992eb3c27d1900d6b0",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol10": "1b23a05b33dfd6eade37da2ddeee9ec1ff9ab451"
+  }
+}

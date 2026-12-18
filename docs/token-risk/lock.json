@@ -1,0 +1,39 @@
+{
+  "advance": true,
+  "measurement": "7d7a93c498539f7a98510c2ae387590e7093426605a295f71734d59f22243ceb",
+  "opportunity": 6,
+  "plans": {
+    "bias": null,
+    "linear": {
+      "kind": "linear",
+      "ridge": 3,
+      "step": "44",
+      "threshold": 0
+    },
+    "margin": {
+      "kind": "margin",
+      "ridge": 0.3,
+      "step": "44",
+      "threshold": 0
+    },
+    "risk": {
+      "kind": "risk",
+      "ridge": 0.3,
+      "step": "22",
+      "threshold": 0
+    },
+    "simple": {
+      "kind": "simple",
+      "sign": 1,
+      "step": "44"
+    }
+  },
+  "report": "bad6e9c2275b7bbaa42b6399793cf55bb51c9ecaea30d0d979fc7be64f4d9ae5",
+  "signature": {
+    "commit": "dab9bf0a099cbbb549965382d9974c44621b7fb1",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config10": "4cf0b53199bd48509dc1056b02ac08e03e1b11edda05fa992eb3c27d1900d6b0",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol10": "1b23a05b33dfd6eade37da2ddeee9ec1ff9ab451"
+  }
+}

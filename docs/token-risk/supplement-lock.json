@@ -1,0 +1,277 @@
+{
+  "measurement": "7d7a93c498539f7a98510c2ae387590e7093426605a295f71734d59f22243ceb",
+  "oof": {
+    "available": {
+      "accuracy": 0.8933333333333333,
+      "changed": 19,
+      "correct": 536,
+      "f1": 0.8933333333333333,
+      "fixed": 7,
+      "fold_net": [
+        -3,
+        -2,
+        0,
+        -1,
+        1
+      ],
+      "hurt": 12,
+      "interval": {
+        "ci95": [
+          -13.0,
+          3.0
+        ],
+        "net": -5
+      },
+      "moves": {
+        "FN": 1,
+        "FP": 6,
+        "TN": 8,
+        "TP": 4
+      },
+      "n": 600,
+      "net": -5,
+      "nonbinary": 0,
+      "risk": 0.022181146025878003,
+      "ties": 3,
+      "yes_precision": 0.8933333333333333,
+      "yes_rate": 0.5,
+      "yes_recall": 0.8933333333333333
+    },
+    "comparisons": {
+      "local": {
+        "both": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "different": 0,
+        "net": 0
+      },
+      "margin": {
+        "both": 0,
+        "ci95": [
+          -11.0,
+          0.0
+        ],
+        "different": 7,
+        "net": -5
+      },
+      "swapped": {
+        "both": 0,
+        "ci95": [
+          -3.0,
+          0.0
+        ],
+        "different": 1,
+        "net": -1
+      }
+    },
+    "metrics": {
+      "difference": {
+        "accuracy": 0.9016666666666666,
+        "changed": 0,
+        "correct": 541,
+        "f1": 0.9018302828618968,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 600,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 3,
+        "yes_precision": 0.9003322259136213,
+        "yes_rate": 0.5016666666666667,
+        "yes_recall": 0.9033333333333333
+      },
+      "local": {
+        "accuracy": 0.9016666666666666,
+        "changed": 0,
+        "correct": 541,
+        "f1": 0.9018302828618968,
+        "fixed": 0,
+        "fold_net": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "net": 0
+        },
+        "large": 0,
+        "moves": {},
+        "n": 600,
+        "net": 0,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 3,
+        "yes_precision": 0.9003322259136213,
+        "yes_rate": 0.5016666666666667,
+        "yes_recall": 0.9033333333333333
+      },
+      "margin": {
+        "accuracy": 0.91,
+        "changed": 7,
+        "correct": 546,
+        "f1": 0.9090909090909091,
+        "fixed": 6,
+        "fold_net": [
+          2,
+          -1,
+          2,
+          0,
+          2
+        ],
+        "hurt": 1,
+        "interval": {
+          "ci95": [
+            0.0,
+            11.0
+          ],
+          "net": 5
+        },
+        "large": 3,
+        "moves": {
+          "FP": 6,
+          "TP": 1
+        },
+        "n": 600,
+        "net": 5,
+        "nonbinary": 0,
+        "risk": 0.0018484288354898336,
+        "small": 4,
+        "ties": 3,
+        "yes_precision": 0.9183673469387755,
+        "yes_rate": 0.49,
+        "yes_recall": 0.9
+      },
+      "swapped": {
+        "accuracy": 0.9033333333333333,
+        "changed": 1,
+        "correct": 542,
+        "f1": 0.9033333333333333,
+        "fixed": 1,
+        "fold_net": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "hurt": 0,
+        "interval": {
+          "ci95": [
+            0.0,
+            3.0
+          ],
+          "net": 1
+        },
+        "large": 1,
+        "moves": {
+          "FP": 1
+        },
+        "n": 600,
+        "net": 1,
+        "nonbinary": 0,
+        "risk": 0.0,
+        "small": 0,
+        "ties": 3,
+        "yes_precision": 0.9033333333333333,
+        "yes_rate": 0.5,
+        "yes_recall": 0.9033333333333333
+      }
+    },
+    "plans": {
+      "difference": [
+        null,
+        null,
+        {
+          "kind": "difference",
+          "ridge": 0.3,
+          "threshold": 0.5
+        },
+        {
+          "kind": "difference",
+          "ridge": 0.3,
+          "threshold": 0.5
+        },
+        null
+      ],
+      "local": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "margin": [
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        },
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        },
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        },
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        },
+        {
+          "kind": "margin",
+          "ridge": 0.3,
+          "threshold": 0
+        }
+      ]
+    }
+  },
+  "plans": {
+    "difference": null,
+    "local": null,
+    "margin": {
+      "kind": "margin",
+      "ridge": 0.3,
+      "threshold": 0
+    }
+  },
+  "prior": "8d9ddfb71629fb498b117c243b1dcf80a30fb45e2fa67553bf7469ad5f1824af",
+  "signature": {
+    "commit": "26f1dafb4809653d16fc95a3ee44e59910eec4de",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config10": "4cf0b53199bd48509dc1056b02ac08e03e1b11edda05fa992eb3c27d1900d6b0",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol10": "1b23a05b33dfd6eade37da2ddeee9ec1ff9ab451"
+  }
+}
