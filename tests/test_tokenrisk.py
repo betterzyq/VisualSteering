@@ -84,3 +84,19 @@ class TokenRisk(unittest.TestCase):
         pool.reward[~tr]*=-1
         self.assertEqual(p,choose(pool,tr,'difference'))
         np.testing.assert_array_equal(out,apply(pool,tr,pool,p))
+
+    def test_matched_gate(self):
+        from types import SimpleNamespace
+        from tokenrisk.audit import inspect
+        import numpy as np
+        n = 100
+        s = np.tile([-1.,1.],50)
+        x = np.column_stack([s,np.ones(n)])
+        masks = {k:np.zeros(n,bool) for k in ('top22','top44','random22','random44','add','full','shuffle')}
+        masks['top22'] = s>0
+        p = SimpleNamespace(active=np.ones(n,bool),all=np.ones(n,bool),reward=s,feat={'top':x,'random':x},
+               changes=masks,metric=lambda a:dict(net=int(a@s)),compare=lambda a,b:int((a!=b).sum()))
+        plans = [dict(kind='margin',threshold=0,ridge=.3)]
+        r = inspect(p,p,'review',plans,{'net':50})
+        self.assertEqual(r['paired']['direct'],0)
+        self.assertEqual(r['paired']['random'],50)
