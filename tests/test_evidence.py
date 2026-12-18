@@ -86,3 +86,26 @@ class Evidence(unittest.TestCase):
         self.assertAlmostEqual(after[0]-after[1],.125)
         self.assertAlmostEqual(np.logaddexp(*before[:2]),np.logaddexp(*after[:2]))
         self.assertAlmostEqual(after[2],before[2])
+
+    def test_cluster_intervals(self):
+        import numpy as np
+        from evidence.summary import aggregate
+        b = np.array([1,-1,1,-1])
+        y = np.array([-1,-1,1,-1])
+        out = aggregate([dict(pad=b,shield=np.array([-1,1,1,-1]),truth=y,ids=np.array([1,1,2,2]))])
+        self.assertEqual(out['shield']['net_interval']['ci95'],[0.,0.])
+        self.assertEqual(out['shield']['utility']['2'],-1)
+        self.assertEqual(out['shield']['fp_fixed'],1)
+        self.assertEqual(out['shield']['tn_hurt'],1)
+
+    def test_dropout_off_and_scaling(self):
+        import torch
+        import numpy as np
+        from evidence.probe import Presence,scale
+        x = torch.zeros(2,65,1024)
+        net = Presence().eval()
+        self.assertEqual(net(x).shape,(2,2,80))
+        torch.testing.assert_close(net(x),net(x))
+        slope,bias = scale(np.array([-1.,1.,-2.,2.]),np.array([0,1,0,1]))
+        self.assertGreater(slope,0)
+        self.assertAlmostEqual(bias,0)

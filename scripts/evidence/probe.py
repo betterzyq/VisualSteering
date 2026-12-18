@@ -103,4 +103,3 @@ def run(out):
 
 if __name__=='__main__':
     run(Path(sys.argv[1]))
-
