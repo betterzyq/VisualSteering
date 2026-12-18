@@ -1,0 +1,49 @@
+{
+  "advance": true,
+  "calibration": "9c47a2d9615e8fcf34261f8f760161ea96af8e9684c65485b1121da6f8ae5d78",
+  "config": "ffd42e2e4ec3b9b1dd1eb6dee8b1d0f2057ee158a0615c8970c3c19f395adbaa",
+  "plans": {
+    "main": {
+      "action": "zoom_8",
+      "kind": "main",
+      "region": "local",
+      "rule": "yes",
+      "train_hurt": 1,
+      "train_net": 4
+    },
+    "margin": {
+      "action": "zoom_8",
+      "kind": "margin",
+      "region": "local",
+      "rule": "yes",
+      "train_hurt": 1,
+      "train_net": 4
+    },
+    "output": {
+      "action": "blend",
+      "kind": "output",
+      "region": "local",
+      "rule": "pair0",
+      "train_hurt": 1,
+      "train_net": 7
+    },
+    "random": {
+      "action": "contrast_16",
+      "kind": "random",
+      "region": "random",
+      "ridge": 0.3,
+      "rule": "quadratic",
+      "threshold": 0.7,
+      "train_hurt": 0,
+      "train_net": 2
+    },
+    "residual": null
+  },
+  "signature": {
+    "commit": "2ea1e0172e994b6cb2ac441f344e1e78a01d9873",
+    "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+    "config9": "ffd42e2e4ec3b9b1dd1eb6dee8b1d0f2057ee158a0615c8970c3c19f395adbaa",
+    "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+    "protocol9": "842e506d599e35bd793b9d87537715608f3aaf26"
+  }
+}

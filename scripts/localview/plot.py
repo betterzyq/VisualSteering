@@ -5,13 +5,16 @@ import sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
 
-def plot(root,out):
+def page(root,extension):
     ref = json.loads((root/'refinement-report.json').read_text())
     dev = json.loads((root/'development-report.json').read_text())
     r = ref['development']['metrics']
-    rows = [('Locked policy',dev['policies']['main']),
-            ('Same gate, random area',dev['policies']['same_gate_random']),
+    if extension:
+        r = json.loads((root/'extension-report.json').read_text())['metrics']
+    rows = [('Locked policy',r['main'] if extension else dev['policies']['main']),
+            ('Same gate, random area',r['random_main'] if extension else dev['policies']['same_gate_random']),
             ('Adaptive step',r['adaptive']),('Random area',r['random']),
             ('Fixed 8%',r['fixed8']),('Fixed 16%',r['fixed16']),
             ('No erasure check',r['no_erase']),('Shared answer axis',r['shared']),
@@ -20,7 +23,7 @@ def plot(root,out):
                          'xtick.color':'#506076','pdf.fonttype':42})
     fig,(a,b) = plt.subplots(1,2,figsize=(10.8,5.9),gridspec_kw={'width_ratios':[1,1.14]})
     fig.subplots_adjust(top=.79,bottom=.16,left=.22,right=.96,wspace=.14)
-    fig.text(.048,.927,'Local visual re-checks on historical development images',
+    fig.text(.048,.927,'Local visual re-checks on remaining calibration images' if extension else 'Local visual re-checks on historical development images',
              fontsize=17,weight='bold')
     fig.text(.048,.872,'LLaVA 1.5 7B    /    200 images    /    400 questions    /    First-token accuracy',
              color='#4c657b',fontsize=11)
@@ -34,7 +37,9 @@ def plot(root,out):
         ax.axhspan(1.55,2.45,color='#eff6fc',zorder=-2)
     a.set_title('Harmed                  Corrected',fontsize=11,weight='bold',pad=11)
     b.set_title('Net change and 95% interval',fontsize=11,weight='bold',pad=11)
-    scale=max(max(m['fixed'],m['hurt']) for _,m in rows)+2
+    scale=14
+    b.set_xlim(-12,16)
+    b.set_xticks([-10,-5,0,5,10,15])
     a.set_xlim(-scale,scale)
     a.set_xticks([])
     for i,(name,m) in enumerate(rows):
@@ -50,8 +55,15 @@ def plot(root,out):
     b.set_xlabel('Questions',labelpad=7)
     fig.text(.048,.045,'Paired bootstrap over images with 10,000 draws. The lower eight rows are supplemental comparisons.',
              fontsize=9,color='#53667c')
-    fig.savefig(out,bbox_inches='tight',dpi=180)
-    plt.close(fig)
+    return fig
+
+
+def plot(root,out):
+    with PdfPages(out) as doc:
+        for extension in (False,True):
+            fig = page(root,extension)
+            doc.savefig(fig)
+            plt.close(fig)
 
 if __name__=='__main__':
     plot(Path(sys.argv[1]),sys.argv[2])

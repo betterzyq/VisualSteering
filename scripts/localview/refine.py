@@ -17,6 +17,16 @@ RULE = '82652a7c07c046be0ff965bfc51295e80febed91dc1b0672512e186f9a716c56'
 LOCK = '440abc290730f43a0eaa9ae8828b9d780442b1fb706d833251bba8eeac9648ca'
 
 
+def verify_lock(out):
+    """Pin choices across runs, even though run metadata (timestamps, SHA) changes."""
+    original = ROOT/'docs/local-contrast/lock.json'
+    require(digest(original)==LOCK, 'Changed archived lock')
+    actual,expected = load(out/'lock.json'),load(original)
+    require(all(actual[k]==expected[k] for k in ('advance','config','plans')) and
+            actual['calibration']==digest(out/'calibration-report.json'), 'Policy drift')
+    return digest(out/'lock.json')
+
+
 def estimate(m,m8,m16):
     if not m:
         return None
@@ -132,7 +142,8 @@ def summarize(pool,trials,outcomes):
 def run(root,previous,out):
     start = time.monotonic()
     sig = stamp()
-    require(digest(out/'lock.json')==LOCK and digest(ROOT/'docs/local-contrast-refinement.md')==RULE
+    lock = verify_lock(out)
+    require(digest(ROOT/'docs/local-contrast-refinement.md')==RULE
             and digest(previous/'A/mean.npy')==C['old_mean'],'Protocol')
     work = out/'refinement'
     work.mkdir()
@@ -145,7 +156,7 @@ def run(root,previous,out):
     def reserve(kind):
         require(elapsed()+prior<C['max_seconds'] and total[kind]<C['max_'+kind],'Total budget')
         total[kind]+=1
-    summary = dict(signature=sig,rule=RULE,lock=LOCK)
+    summary = dict(signature=sig,rule=RULE,lock=lock)
     try:
         source,model_path = paths(root)
         torch.manual_seed(C['seed'])

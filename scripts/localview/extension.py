@@ -19,7 +19,7 @@ from response.measure import edit,passes
 from response.space import unit,direction
 from . import load,save,require,digest,stamp,paths,C,MODEL,active
 from .measure import views,salience,windows,branch
-from .refine import estimate,LOCK
+from .refine import estimate,verify_lock
 
 METHODS = ['main','random_main','adaptive','random','fixed8','fixed16','blend','shared','add','no_erase']
 
@@ -178,7 +178,8 @@ def summarize(rows,items):
 @torch.inference_mode()
 def run(root,previous,out):
     sig = stamp()
-    require(digest(out/'lock.json')==LOCK and digest(previous/'A/mean.npy')==C['old_mean'],'Lock')
+    lock = verify_lock(out)
+    require(digest(previous/'A/mean.npy')==C['old_mean'],'Lock')
     source,path = paths(root)
     rows = inputs(source,out)
     work = out/'extension'
@@ -186,6 +187,7 @@ def run(root,previous,out):
     save(work/'started.json',sig)
     start = time.monotonic()
     prior = load(out/'refinement-report.json')
+    require(prior['lock']==lock,'Refinement lock mismatch')
     used = dict(prior['used'])
     def elapsed():
         return time.monotonic()-start

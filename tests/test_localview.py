@@ -69,3 +69,19 @@ class LocalView(unittest.TestCase):
         t = dict(base=dict(token=YES),regions=dict(local=dict(agree=False,c=.05)),
                  actions=dict(local_8=1,local_adaptive=2))
         self.assertEqual(decisions(t),dict(main=1,no_erase=2))
+
+    def test_reproduction_lock(self):
+        from tempfile import TemporaryDirectory
+        import json
+        from localview.refine import verify_lock, ROOT, digest
+        with TemporaryDirectory() as d:
+            p = Path(d)
+            original = json.loads((ROOT/'docs/local-contrast/lock.json').read_text())
+            (p/'calibration-report.json').write_text('{}')
+            original['calibration'] = digest(p/'calibration-report.json')
+            (p/'lock.json').write_text(json.dumps(original))
+            self.assertEqual(verify_lock(p),digest(p/'lock.json'))
+            original['plans']['main']['rule'] = 'no'
+            (p/'lock.json').write_text(json.dumps(original))
+            with self.assertRaises(ValueError):
+                verify_lock(p)
