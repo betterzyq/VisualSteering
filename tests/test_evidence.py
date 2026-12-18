@@ -74,3 +74,15 @@ class Evidence(unittest.TestCase):
         self.assertEqual(z[0,0,0],0)
         self.assertEqual(z[0,1,0],26)
         self.assertEqual(z[0,64,0],551)
+
+    def test_mass_conserving_step(self):
+        from evidence.audit import conserve
+        import numpy as np
+        h = np.array([.1,.3,.5,4.])
+        A = np.eye(4)[:3]
+        y = conserve(h,A,1)
+        self.assertAlmostEqual(np.linalg.norm(y),np.linalg.norm(h))
+        before,after = (A@u/np.sqrt(np.mean(u**2)+1.e-5) for u in [h,y])
+        self.assertAlmostEqual(after[0]-after[1],.125)
+        self.assertAlmostEqual(np.logaddexp(*before[:2]),np.logaddexp(*after[:2]))
+        self.assertAlmostEqual(after[2],before[2])
