@@ -82,6 +82,16 @@ def run(out,dest):
         bill[key] = {k:v for k,v in obj.items() if k in
             ('seconds','peak','images','prefills','vision','total','used','weights','gpu','signature','history','scale_accuracy')}
     report['accounting'] = bill
+    extra = load(out/'second-report.json')
+    with np.load(out/'second-answer.npz',allow_pickle=False) as b:
+        require(not set(b['ids'])&set(np.concatenate([a['ids'] for a in blocks])),'New images')
+        for k,m in extra['table'].items():
+            right = b['truth']==b[k]
+            original = b['truth']==b['pad']
+            require(m['correct']==int(right.sum()) and m['hurt_images']==len(np.unique(b['ids'][~right&original])),
+                    'Second recount')
+    extra['receipt'].pop('files')
+    report['second'] = extra
     save(dest,report)
 
 

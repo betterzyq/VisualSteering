@@ -19,7 +19,7 @@ LIGHT = '#DDE5EA'
 def panel(title,sub,n):
     f = plt.figure(figsize=(12.0,7.3),facecolor='white')
     f.text(.07,.93,'VISUAL STEERING     /     LLaVA 1.5 7B     /     COCO TRAIN 2014',color=TEAL,size=10,weight='bold')
-    f.text(.93,.93,'0%d   /   02'%n,ha='right',color=GREY,size=10)
+    f.text(.93,.93,'0%d   /   03'%n,ha='right',color=GREY,size=10)
     f.text(.07,.85,title,size=21,weight='bold',color=INK)
     f.text(.07,.8,sub,size=11,color=GREY)
     return f
@@ -34,8 +34,9 @@ def style(ax):
 
 def export(obj,pdf):
     plt.rcParams.update({'pdf.fonttype':42,'font.family':'DejaVu Sans'})
+    second = obj['second']
     with PdfPages(pdf) as doc:
-        f = panel('Which corrections hold up on reserved images?',
+        f = panel('First cohort  /  Performance on reserved images',
             'First-token accuracy gain over the padded baseline. Intervals resample whole images, retaining both questions.',1)
         a = f.add_axes([.22,.25,.38,.435])
         b = f.add_axes([.69,.25,.235,.435])
@@ -96,6 +97,44 @@ def export(obj,pdf):
         f.text(.07,.045,'These measures test numerical preservation. They do not establish better generation quality or a benefit over direct logit editing.',size=10,color=GREY)
         doc.savefig(f)
         f.savefig(pdf.with_name(pdf.stem+'-cost.png'),dpi=105)
+        plt.close(f)
+
+
+        f = panel('Second cohort  /  Does the risk limit hold?',
+              '800 additional images. Both thresholds were fixed on the original 300 calibration images. Lower harm is better.',3)
+        methods = [('double','Image gate'),('single','Single evidence'),('original','Original gate'),('fusion','Simple fusion')]
+        table = second['table']
+        y = np.arange(4)[::-1]
+        for j,(label,title) in enumerate([('interval','Accuracy gain (pp)'),('risk','Answer harm (%)'),('image_risk','Image harm (%)')]):
+            ax = f.add_axes([.207+j*.253,.29,.196,.37])
+            style(ax)
+            ax.set_title(title,loc='left',color=INK,size=11,weight='bold',pad=20)
+            if j==0:
+                ax.axvline(0,color=INK,lw=1)
+            else:
+                ax.axvline(1,color=OCHRE,ls='--',lw=1.35)
+            for yy,(k,_) in zip(y,methods):
+                color = TEAL if k=='double' else BLUE
+                q = table[k]
+                if j==0:
+                    lo,hi = np.array(q['interval']['ci95'])*100/q['n']
+                    ax.plot([lo,hi],[yy,yy],color=color,lw=2.1)
+                    gain = 100*q['net']/q['n']
+                    ax.scatter(gain,yy,c=color,s=42,zorder=3)
+                    ax.text(gain,yy+.21,'%+.2f'%gain,fontsize=9,va='center',ha='center',color=INK)
+                else:
+                    v = 100*q[label]
+                    ax.barh(yy,v,height=.41,color=color)
+                    ax.text(v+.06,yy,'%.2f'%v,va='center',fontsize=9,color=INK)
+            ax.set_ylim(-.6,3.6)
+            ax.set_yticks(y,[n for k,n in methods] if not j else ['']*len(methods))
+            if j:
+                ax.set_xlim(0,max(1.25,max(100*table[k][label] for k,n in methods))*1.35)
+        f.text(.07,.18,'Dashed lines mark 1%. Answer harm is measured among originally correct answers. Image harm counts images with any harm.',size=10,color=INK)
+        f.text(.07,.12,'Each image contributed one positive and one hard negative. Intervals use 10,000 paired image draws.',size=10,color=GREY)
+        f.text(.07,.065,'Both cohorts are development data from COCO train2014. No official evaluation split was used.',size=10,color=GREY)
+        doc.savefig(f)
+        f.savefig(pdf.with_name(pdf.stem+'-risk.png'),dpi=105)
         plt.close(f)
 
 
