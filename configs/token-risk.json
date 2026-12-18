@@ -1,0 +1,9 @@
+{
+ "base":"dd9ea86421845dda8bbd3e4307311420d665e13f",
+ "prior_audit":"a8b8128bc04bd11d555a724b491bbb8583a0659bd2cfd2e3046ce5152d18cd10",
+ "prior_extension":"021712bc223e09aec3c0b5f371a6ab9afa526b286941e02221425ddfafb80866",
+ "seed":1218,"gap":1.5,"k":16,"tokens":144,"taps":[13,17,21],
+ "chords":[0.22,0.44],"kl":0.02,"mass":0.01,"tol":0.0005,
+ "risk":0.01,"folds":5,"ridge":[0.3,3,30],"thresholds":[0,0.1,0.25,0.5],
+ "pilot":24,"min_fix":3,"max_seconds":1800,"prefills":4800,"tiles":2000
+}
