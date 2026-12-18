@@ -112,7 +112,7 @@ class Data:
             a = [v['actions'][k] for i,v in self.details.items() if k in v['actions'] and selected[i]]
             accepted = [p for p in a if p['ok']]
             stats[k] = dict(proposed=len(a),accepted=len(accepted),
-                            kl_fail=sum(p['kl']>C['kl'] for p in a),max_drift=max((p['drift'] for p in accepted),default=None),
+                            kl_fail=sum(bool(p['kl']>C['kl']) for p in a),max_drift=max((p['drift'] for p in accepted),default=None),
                             mean_chord=float(np.mean([p['chord'] for p in accepted])) if accepted else None,
                             mean_kl=float(np.mean([p['kl'] for p in accepted])) if accepted else None)
         diag = dict(disagree=int(self.valid.sum()),selected=int(selected.sum()),steps=stats,
@@ -135,7 +135,12 @@ def run(root,prior,out,phase):
         if phase=='calibration':
             plan = d.select(d.all)
             plans = [d.select(d.fold!=f) for f in range(5)]
-            save(out/'lock.json',dict(plan=plan,signature=sig,calibration=digest(out/'calibration/finished.json')))
+            proof = digest(out/'calibration/finished.json')
+            if (out/'lock.json').exists():
+                locked = load(out/'lock.json')
+                require(locked['plan']==plan and locked['calibration']==proof,'Frozen policy mismatch')
+            else:
+                save(out/'lock.json',dict(plan=plan,signature=sig,calibration=proof))
         else:
             require(phase=='review' and d.receipt['signature']['lock']==digest(out/'lock.json'),'Lock')
             plans = [load(out/'lock.json')['plan']]
