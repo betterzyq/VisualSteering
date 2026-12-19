@@ -64,8 +64,45 @@ def draw(data,folder):
     plt.close(fig)
 
 
+def curves(path,folder):
+    import matplotlib
+    matplotlib.use('Agg')
+    from matplotlib import pyplot as plt
+    colors = ['#647589','#C4732D','#62448F','#A57DC2','#00695D']
+    with path.open() as f:
+        rows = list(csv.DictReader(f))
+    fig,axes = plt.subplots(1,3,figsize=(13.8,5.8))
+    fig.subplots_adjust(left=.055,right=.976,top=.68,bottom=.18,wspace=.24)
+    fig.text(.027,.906,'How the comparison changes as descriptions grow',weight='bold',fontsize=20,color='#172D46')
+    fig.text(.027,.831,'Post hoc prefix evaluation    /    Same 325 images and full greedy trajectories    /    Prefixes may end inside a word',
+             color='#465366',fontsize=11)
+    for a,(key,title) in zip(axes,[('chair_i','CHAIRi (%) ↓'),('chair_s','CHAIRs (%) ↓'),('recall','Instance recall (%) ↑')]):
+        for (name,label),color in zip(LABELS.items(),colors):
+            data = [r for r in rows if r['arm']==name]
+            x = [int(r['prefix']) for r in data]
+            y = [float(r[key])*100 for r in data]
+            a.plot(x,y,marker='o',ms=4.7 if name=='sphere' else 3.6,lw=2.9 if name=='sphere' else 1.6,
+                   color=color,label=label,ls='--' if name in ['revis31','base'] else '-')
+        a.set_title(title,loc='left',fontsize=12,pad=10,weight='bold',color='#233A52')
+        a.set_xlabel('Maximum tokens retained',fontsize=10,labelpad=7,color='#344861')
+        a.set_xticks(x)
+        a.set_axisbelow(True)
+        a.grid(axis='y',lw=.8,color='#DDE4EB')
+        a.spines[:].set_visible(False)
+        a.tick_params(length=0,labelcolor='#465366',labelsize=10)
+    fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.50,.814),
+               ncol=5,frameon=False,fontsize=10)
+    fig.text(.027,.025,'A flat line can mean the model has already emitted EOS. All points reuse the same images.',
+             color='#465366',fontsize=10)
+    fig.savefig(folder/'prefixes.png',dpi=170)
+    fig.savefig(folder/'prefixes.pdf',metadata={'CreationDate':None,'ModDate':None})
+    plt.close(fig)
+
+
 if __name__=='__main__':
     path,folder = map(Path,sys.argv[1:])
     data = json.loads(path.read_text())
     tables(data,folder)
     draw(data,folder)
+    if (path.parent/'budgets.csv').is_file():
+        curves(path.parent/'budgets.csv',folder)

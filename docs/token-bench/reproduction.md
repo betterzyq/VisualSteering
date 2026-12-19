@@ -30,6 +30,7 @@ do
 done
 python -m tokenbench.score "$ROOT" "$S" "$O" "$B"
 python -m tokenbench.audit "$ROOT" "$S" "$O" "$B"
+python -m tokenbench.budgets "$ROOT" "$S" "$O" "$B"
 python scripts/tokenbench/export.py "$B/aggregate.json" "$B"
 ```
 
