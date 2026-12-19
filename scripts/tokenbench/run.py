@@ -53,6 +53,16 @@ def run(root, stage, old, out, name):
     upstream = root/'visualsteering-upstream'
     if name=='revis':
         hook, sig['author'] = repo_hook(SimpleNamespace(model=model),upstream/'Revis')
+    elif name=='revis31':
+        from run_revis_native import load_layer_symbols
+        path = upstream/'Revis'
+        control, meta = repo_hook(SimpleNamespace(model=model),path)
+        control.detach()
+        symbols = load_layer_symbols(path)
+        v = torch.load(path/'vector/llava15_none_image.pt',map_location='cpu',weights_only=True)
+        hook = symbols['MADRSteeringHook_visual_only'](v[31],30,1.1,.2,1.)
+        hook.attach(symbols['get_llm_layers_module'](model)[30])
+        sig['author'] = dict(meta,layer=30,vector_key=31,alpha=1.1)
     elif name=='hullu':
         from .hullu import Hullu
         editor = Hullu(model,upstream/'HulluEdit',sig)
