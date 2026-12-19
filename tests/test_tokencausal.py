@@ -106,3 +106,13 @@ class TokenTests(unittest.TestCase):
         self.assertIsNone(differences([1,4],[1,4]))
         self.assertEqual(differences([1,4,5],[1,4]),2)
         self.assertEqual(differences([1,2],[1,4]),1)
+
+    def test_fit_abstention(self):
+        from tokencausal.ambiguity import reject
+        self.assertEqual(reject({1:2,2:3,3:4},{1:2,2:2,3:2}),{2})
+
+    def test_boundary_diagnostic(self):
+        from tokencausal.boundary import end
+        self.assertFalse(end(['▁car','ry'],0))
+        self.assertTrue(end(['▁car','▁on'],0))
+        self.assertIsNone(end(['▁car'],0))
