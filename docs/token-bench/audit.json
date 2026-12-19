@@ -1,0 +1,41 @@
+{
+  "selective": {
+    "identical": 178,
+    "restore": 66,
+    "restore_hits_instance": 66,
+    "restore_net_h_removed": 13,
+    "source_category_in_caption": 66,
+    "source_category_removed": 56,
+    "source_supported_in_caption": 14,
+    "source_unverified_in_caption": 52,
+    "source_word_match": 69,
+    "weak": 81,
+    "weak_net_h_removed": 52
+  },
+  "sphere": {
+    "identical": 176,
+    "restore": 65,
+    "restore_hits_instance": 65,
+    "restore_net_h_removed": 13,
+    "source_category_in_caption": 69,
+    "source_category_removed": 55,
+    "source_supported_in_caption": 20,
+    "source_unverified_in_caption": 49,
+    "source_word_match": 72,
+    "weak": 84,
+    "weak_net_h_removed": 52
+  },
+  "transfer": {
+    "identical": 237,
+    "restore": 60,
+    "restore_hits_instance": 60,
+    "restore_net_h_removed": 0,
+    "source_category_in_caption": 17,
+    "source_category_removed": 16,
+    "source_supported_in_caption": 7,
+    "source_unverified_in_caption": 10,
+    "source_word_match": 20,
+    "weak": 28,
+    "weak_net_h_removed": 7
+  }
+}
