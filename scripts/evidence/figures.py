@@ -125,7 +125,7 @@ def export(obj,pdf):
                 else:
                     v = 100*q[label]
                     ax.barh(yy,v,height=.41,color=color)
-                    ax.text(v+.06,yy,'%.2f'%v,va='center',fontsize=9,color=INK)
+                    ax.text(v+.06,yy,'%.3f'%v,va='center',fontsize=9,color=INK)
             ax.set_ylim(-.6,3.6)
             ax.set_yticks(y,[n for k,n in methods] if not j else ['']*len(methods))
             if j:

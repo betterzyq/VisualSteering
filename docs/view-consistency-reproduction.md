@@ -43,6 +43,7 @@ python -m evidence.audit "$BASE" "$T" "$E" calibration development extension fre
 python -m evidence.rank "$T" "$E"
 CUDA_VISIBLE_DEVICES=0 python -m evidence.fresh second "$BASE" "$ARCHIVE" "$E"
 python -m evidence.second "$BASE" "$E"
+python -m evidence.utility "$E"
 python -m evidence.summary "$E" "$E/aggregate.json"
 python -m unittest discover -s tests
 ```
@@ -53,3 +54,4 @@ python -m unittest discover -s tests
 - historical 只含两组历史复核。prospective 只含首次新图。review 合并两组历史和首次新图，排除校准。accounting 为第十一、十二轮计时。
 - second.table 仅含第二批新图。double 和 single 为按图校准的双证据和单区域，original 为第十二轮锁定的双证据规则，fusion 为 m+e。second.shared 仅合并在两批前均已锁定的旧双证据和分差融合。second.receipt 为第二批计时。区间一律以原始题数给出。
 - 旧脚本名称保留数字索引，涉及层号时均从 0 开始计数。视图主表与第十二轮主表均相对补边。第十一轮 tiling 单独相对旧中心裁剪。无实际改答的未执行样本留在分母。
+- utility 为两批新图等改答量及误伤代价的事后分析，按图配对区间已列入汇总。

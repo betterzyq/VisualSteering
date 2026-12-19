@@ -92,6 +92,7 @@ def run(out,dest):
                     'Second recount')
     extra['receipt'].pop('files')
     report['second'] = extra
+    report['utility'] = load(out/'utility.json')
     save(dest,report)
 
 
