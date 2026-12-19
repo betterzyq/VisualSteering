@@ -8,7 +8,8 @@ from tokencausal import POOL
 from tokencausal.measure import caption, parser, totals, paired
 from . import load, save, stamp, paths, require, digest, ROWS, MANIFEST
 
-ARMS = ['base','hullu','revis','revis31','sphere']
+PRIMARY = ['base','hullu','revis','revis31','sphere']
+ARMS = PRIMARY+['selective','transfer']
 
 
 def read(folder):
@@ -58,15 +59,17 @@ def evaluate(root,stage,old,out,names):
         streams[name],runs[name] = read(out/name)
     result = dict(runs=runs,components=len(set(groups)),arms={},paired={},changes={})
     if 'sphere' in names:
-        result['actions'] = diagnostics(streams['sphere'])
+        result['actions'] = {n:diagnostics(streams[n]) for n in names if n not in PRIMARY[:4]}
     for horizon in ('full','prefix64','equal'):
         table = {}
         for name,stream in streams.items():
             counts = []
+            if horizon=='equal' and name not in PRIMARY:
+                continue
             for i,(r,record) in enumerate(zip(cases,stream)):
                 limit = 128 if horizon=='full' else 64
                 if horizon=='equal':
-                    limit = min(len(s[i]['ids'])-int(s[i]['ids'][-1]==2) for s in streams.values())
+                    limit = min(len(s[i]['ids'])-int(s[i]['ids'][-1]==2) for k,s in streams.items() if k in PRIMARY)
                     require(limit>0,'Empty')
                 v,_ = caption(record['ids'][:limit],labels[str(r['id'])],tok,parse)
                 counts.append(v)
@@ -80,7 +83,12 @@ def evaluate(root,stage,old,out,names):
             print(horizon,name,*[round(m[k]*100,3) for k in ['chair_i','chair_s','recall','harmonic']],
                   round(m['tokens'],2),m['h'],m['mentions'],flush=True)
         if 'sphere' in names:
-            result['paired'][horizon] = paired(table,groups,pairs=[('sphere',n) for n in names if n!='sphere'])
+            pairs = [('sphere',n) for n in table if n in PRIMARY[:4]]
+            if 'selective' in table:
+                pairs.extend(('selective',n) for n in PRIMARY)
+            if 'transfer' in table:
+                pairs.append(('transfer','revis'))
+            result['paired'][horizon] = paired(table,groups,pairs=pairs)
             if horizon=='full':
                 for name in names:
                     delta = table['sphere']-table[name]

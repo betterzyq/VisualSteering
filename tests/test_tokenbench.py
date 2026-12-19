@@ -92,3 +92,13 @@ class BenchTests(unittest.TestCase):
         except ImportError:
             self.skipTest('Optional dual PCA solver')
         self.assertFalse(dual(torch.zeros(25,10),None,3).any())
+
+    def test_reuse_only_if_no_possible_first_divergence(self):
+        from tokenbench.run import reusable
+        x = [dict(events=[dict(group=[3,6,5],status='guard')])]
+        self.assertFalse(reusable(x,{6}))
+        self.assertTrue(reusable(x,{3,5}))
+
+    def test_abstain_on_fit_only(self):
+        from tokenbench.abstain import rejected
+        self.assertEqual(rejected({'8':[0,0,0,0,0],'4':[1,1,0],'5':[0]}),[8])

@@ -39,6 +39,10 @@ def batch(model, proc, images, rows, editor):
     return records
 
 
+def reusable(records,reject):
+    return all(event['group'][1] not in reject for r in records for event in r['events'])
+
+
 def run(root, stage, old, out, name):
     sig = stamp()
     require(digest(old/'live-input.json')==MANIFEST, 'Manifest')
@@ -51,7 +55,7 @@ def run(root, stage, old, out, name):
     model.requires_grad_(False)
     hook = editor = None
     upstream = root/'visualsteering-upstream'
-    if name=='revis':
+    if name in ('revis','transfer'):
         hook, sig['author'] = repo_hook(SimpleNamespace(model=model),upstream/'Revis')
     elif name=='revis31':
         from run_revis_native import load_layer_symbols
@@ -63,12 +67,17 @@ def run(root, stage, old, out, name):
         hook = symbols['MADRSteeringHook_visual_only'](v[31],30,1.1,.2,1.)
         hook.attach(symbols['get_llm_layers_module'](model)[30])
         sig['author'] = dict(meta,layer=30,vector_key=31,alpha=1.1)
-    elif name=='hullu':
+    if name=='hullu':
         from .hullu import Hullu
         editor = Hullu(model,upstream/'HulluEdit',sig)
-    elif name!='base':
+    elif name not in ('base','revis','revis31'):
         from .steer import Editor
         editor = Editor(model,proc,old,out,name,sig)
+    if name=='selective':
+        from .score import read
+        previous,_ = read(out/'sphere')
+        sig['previous'] = digest(out/'sphere/finished.json')
+        editor.stats['reused_batches'] = 0
     folder = out/name
     folder.mkdir()
     save(folder/'started.json',sig)
@@ -83,7 +92,12 @@ def run(root, stage, old, out, name):
                 require(digest(f)==r['sha'],'Image')
                 with Image.open(f) as im:
                     images.append(im.convert('RGB'))
-            results = batch(model,proc,images,part,editor)
+            cached = previous[start:start+len(part)] if name=='selective' else []
+            if cached and reusable(cached,editor.reject):
+                results = cached
+                editor.stats['reused_batches'] += 1
+            else:
+                results = batch(model,proc,images,part,editor)
             f = folder/f'{start:04d}.json'
             save(f,results)
             files[f.name] = digest(f)

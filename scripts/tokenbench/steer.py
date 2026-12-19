@@ -93,8 +93,14 @@ def select(top,scores,seen,allow,article,vocab,ev,recovered):
 
 class Editor:
     def __init__(self,model,proc,old,out,name,sig):
-        require(name=='sphere' and digest(out/'lex.json')==LEX and digest(old/'scores.npy')==SCORES,'Inputs')
+        require(name in ('sphere','selective','transfer') and digest(out/'lex.json')==LEX and digest(old/'scores.npy')==SCORES,'Inputs')
         sig.update(lex=LEX,scores=SCORES)
+        self.reject = set()
+        if name!='sphere':
+            gate = out/'abstain.json'
+            self.reject = set(load(gate)['ids'])
+            require(self.reject=={553},'Abstention set')
+            sig['abstention'] = digest(gate)
         self.head = model.lm_head
         self.vocab = {int(k):v['idx'] for k,v in load(out/'lex.json').items()}
         self.ev = np.load(old/'scores.npy')
@@ -112,6 +118,8 @@ class Editor:
         for j,(r,top,scores) in enumerate(zip(records,indices.tolist(),values.tolist())):
             tokens,events = r['ids'],r['events']
             if (tokens and tokens[-1]==2) or len(events)>=6 or top[0]!=choices[j] or scores[0]==scores[1]:
+                continue
+            if top[0] in self.reject:
                 continue
             seen = {self.vocab[k] for k in tokens if k in self.vocab}
             proposal = select(top,scores,seen,self.allow,bool(tokens and tokens[-1] in self.articles),
