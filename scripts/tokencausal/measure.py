@@ -56,7 +56,7 @@ def totals(block):
         **{k:float(a[i]/max(a[j],1)) for k,(i,j) in RATIOS.items()})
 
 
-def paired(table,ids,baseline='clean'):
+def paired(table,ids,baseline='clean',pairs=None):
     unique,index = np.unique(ids,return_inverse=True)
     draws = np.random.default_rng(1219).integers(len(unique),size=(10000,len(unique)))
     # A matrix of component multiplicities keeps all four arms on the same bootstrap draws.
@@ -70,7 +70,7 @@ def paired(table,ids,baseline='clean'):
         return {k:a[:,i]/np.maximum(a[:,j],1) for k,(i,j) in RATIOS.items()}
     all_scores = {k:samples(v) for k,v in table.items()}
     result = {}
-    for name,control in [('activation',baseline),('token',baseline),('activation','token'),('clean','archive')]:
+    for name,control in pairs or [('activation',baseline),('token',baseline),('activation','token'),('clean','archive')]:
         base,other = totals(table[control]),totals(table[name])
         result[name+'_minus_'+control] = {k:dict(delta=other[k]-base[k],
             ci95=np.quantile(all_scores[name][k]-all_scores[control][k],[.025,.975]).tolist()) for k in RATIOS}
