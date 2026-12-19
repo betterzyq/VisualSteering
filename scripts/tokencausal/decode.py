@@ -48,7 +48,7 @@ def continue_ids(model,clean,edited,prefix,original,new,take):
     return dict(clean=seq[0],token=seq[1],activation=seq[2],kv_layers=changed,next_kl=initial)
 
 
-def action(model,proc,image,prefix,origin,vocab,e,threshold,allowed,take):
+def action(model,proc,image,prefix,origin,vocab,e,threshold,allowed,take,ablate=None):
     # The prefix excludes the risky token. Current logits are recomputed, including EOS.
     with torch.no_grad():
         batch = proc(text=user_prompt(proc,PROMPT,True),images=image,return_tensors='pt').to(model.device)
@@ -80,6 +80,7 @@ def action(model,proc,image,prefix,origin,vocab,e,threshold,allowed,take):
     clean = fork(cache)
     del current,cache,state
     res = dict(target=target,gap=float(z[origin]-z[target]),trials={},status='guard')
+    accepted = {}
     with torch.no_grad():
         for method in ['free','protected']:
             trials = []
@@ -88,10 +89,14 @@ def action(model,proc,image,prefix,origin,vocab,e,threshold,allowed,take):
                 test = check(z,q,origin,target)
                 trials.append(dict(meta,**test))
                 if test['safe']:
-                    if method=='protected':
+                    if ablate is not None:
+                        accepted[method] = kv
+                    elif method=='protected':
                         res.update(status='ok',**continue_ids(model,clean,kv,prefix,origin,target,take))
                     break
             res['trials'][method] = trials
+        if ablate is not None:
+            res.update(ablate(model,clean,accepted,prefix,origin,target,take))
     return res
 
 
