@@ -19,7 +19,7 @@ def batch(model, proc, images, rows, editor):
             'Input lengths')
     lang = model.model.language_model
     if editor:
-        editor.start(rows)
+        editor.start(rows, data.input_ids)
     state = model.model(**data, use_cache=True)
     records = [dict(ids=[], events=[]) for _ in rows]
     for t in range(128):

@@ -63,14 +63,19 @@ class Hullu:
             self.anchor = output[0]
         model.model.language_model.layers[23].register_forward_hook(capture)
 
-    def start(self,rows):
+    def start(self,rows,ids):
+        mask = ids==self.model.config.image_token_index
+        self.begin = int(mask[0].nonzero()[0].item())
+        self.end = self.begin+576
+        require(mask[:,self.begin:self.end].all() and mask.sum()==576*len(rows),'Image span')
+        self.stats['vision_start'] = self.begin
         self.text = [None]*len(rows)
 
     def step(self,h,z,choices,records,t):
         if t==0:
-            # Preserve the author's fixed slice even though HF templates can offset the image.
-            self.vis = self.anchor[:,1:577].clone()
-            self.text = [row[577:-1].clone() for row in self.anchor]
+            # Use the local visual fix with the expanded HF image positions.
+            self.vis = self.anchor[:,self.begin:self.end].clone()
+            self.text = [row[self.end:-1].clone() for row in self.anchor]
         for j,r in enumerate(records):
             if r['ids'] and r['ids'][-1]==2:
                 continue
