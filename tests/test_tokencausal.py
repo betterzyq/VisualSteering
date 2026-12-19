@@ -77,3 +77,32 @@ class TokenTests(unittest.TestCase):
         self.assertEqual(totals(x)['chair_i'],1/3)
         t = paired({k:x for k in ['archive','clean','token','activation']},[1,1])
         self.assertEqual(t['activation_minus_token']['recall']['ci95'],[0.,0.])
+
+    def test_isolated_cache_column(self):
+        from tokencausal.live import patch,row_prefix
+        c = DynamicCache()
+        for i in range(32):
+            a = torch.zeros(3,2,5,8)
+            c.update(a,a.clone(),i)
+        patch(c,1,[(torch.ones(2,8),torch.ones(2,8)) for _ in range(13)])
+        p = row_prefix(c,1)
+        self.assertEqual(p.get_seq_length(),4)
+        for i,(k,v) in enumerate(c):
+            for t in (k,v):
+                self.assertEqual(t.sum(),16 if i>18 else 0)
+                self.assertEqual(t[1,:,-1].sum(),16 if i>18 else 0)
+                self.assertEqual(p[i][0].sum(),0)
+
+    def test_independent_limits(self):
+        from tokencausal.live import targets,MODES
+        self.assertEqual(targets(MODES,0),['one','three'])
+        self.assertEqual(targets(MODES,1),['three'])
+        self.assertEqual(targets(MODES,2),['three'])
+        self.assertEqual(targets(MODES,3),[])
+        self.assertEqual(targets(['base'],0),[])
+
+    def test_suffix_difference(self):
+        from tokencausal.extra import differences
+        self.assertIsNone(differences([1,4],[1,4]))
+        self.assertEqual(differences([1,4,5],[1,4]),2)
+        self.assertEqual(differences([1,2],[1,4]),1)
