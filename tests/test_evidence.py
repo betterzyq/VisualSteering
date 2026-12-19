@@ -121,3 +121,12 @@ class Evidence(unittest.TestCase):
         correct[-2:] = False
         self.assertEqual(threshold(values,inv,correct,train),593)
         self.assertIsNone(threshold(values,inv,correct,inv<90))
+
+    def test_matched_cost(self):
+        import numpy as np
+        from evidence.utility import match,wilson
+        b = np.array([1,-1,1,1])
+        p = match(b,b,np.array([1,1,0,1]),np.array([-2,2,-9,-3]),2)
+        np.testing.assert_equal(p,[-1,-1,1,-1])
+        lo,hi = wilson(8,800)
+        self.assertTrue(0<lo<.01<hi<.03)
