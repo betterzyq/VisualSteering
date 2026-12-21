@@ -1,0 +1,23 @@
+{
+  "additional_correct": 304,
+  "additional_matched": 330,
+  "car": {
+    "matched": 42,
+    "n": 62
+  },
+  "category_pieces": 4369,
+  "handbag": {
+    "matched": 60,
+    "n": 89
+  },
+  "plain_correct": 3238,
+  "plain_matched": 3283,
+  "truck": {
+    "matched": 49,
+    "n": 64
+  },
+  "vase": {
+    "matched": 32,
+    "n": 52
+  }
+}

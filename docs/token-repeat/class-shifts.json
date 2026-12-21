@@ -1,0 +1,58 @@
+{
+  "repeat": {
+    "base": {
+      "class_unmapped": 23,
+      "not_weak": 57,
+      "weak_with_id": 49,
+      "weak_without_id": 4
+    },
+    "sphere": {
+      "class_unmapped": 34,
+      "not_weak": 65,
+      "weak_with_id": 14,
+      "weak_without_id": 10
+    },
+    "turnover": {
+      "added": {
+        "class_unmapped": 17,
+        "not_weak": 10,
+        "weak_with_id": 4,
+        "weak_without_id": 1
+      },
+      "removed": {
+        "class_unmapped": 6,
+        "not_weak": 2,
+        "weak_with_id": 33,
+        "weak_without_id": 1
+      }
+    }
+  },
+  "review": {
+    "base": {
+      "class_unmapped": 67,
+      "not_weak": 108,
+      "weak_with_id": 133,
+      "weak_without_id": 15
+    },
+    "sphere": {
+      "class_unmapped": 81,
+      "not_weak": 116,
+      "weak_with_id": 29,
+      "weak_without_id": 32
+    },
+    "turnover": {
+      "added": {
+        "class_unmapped": 21,
+        "not_weak": 23,
+        "weak_with_id": 12,
+        "weak_without_id": 12
+      },
+      "removed": {
+        "class_unmapped": 7,
+        "not_weak": 15,
+        "weak_with_id": 108,
+        "weak_without_id": 3
+      }
+    }
+  }
+}
