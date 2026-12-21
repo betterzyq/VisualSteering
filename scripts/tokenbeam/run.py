@@ -8,7 +8,7 @@ from transformers import LogitsProcessorList
 from llava_runtime import load_llava
 from evidence.collect import square
 from tokenbench.replicate import mount
-from . import ARMS,stamp,digest,require,save,load,MODEL,source,paths,PROMPT
+from . import ARMS,AUX,stamp,digest,require,save,load,MODEL,source,paths,PROMPT
 
 BEAMS = 3
 BATCH = 8
@@ -117,7 +117,7 @@ def run(root,out,phase,names):
     stationary = load(test)['stationary']
     print('Cache audit',load(test),flush=True)
     for name in names:
-        require(name in ARMS,'Arm')
+        require(name in ARMS or (phase=='pilot' and name in AUX),'Arm')
         t = time.monotonic()
         sig = dict(signature,arm=name,panel=data['rows'],beams=BEAMS,batch=BATCH,stationary=stationary)
         folder = work/name

@@ -32,6 +32,14 @@ def tilt(top,scores,seen,allowed,article,vocab,ev):
     return ids,weights
 
 
+def ablate(weights,name):
+    if name=='no_boost':
+        return [min(0.,w) for w in weights]
+    if name=='no_penalty':
+        return [max(0.,w) for w in weights]
+    return weights
+
+
 def balanced(z,w):
     moved = z+z.new_tensor(w)
     return moved+(z.logsumexp(0)-moved.logsumexp(0))
@@ -64,11 +72,12 @@ class Policy(Editor):
         sig['context'] = digest(folder/'context.json')
 
     def start(self,rows,anchor,start):
-        self.values = self.ev[[r['idx'] for r in rows]]
+        shift = int(self.name=='shift_image')
+        self.values = self.ev[[(r['idx']+shift)%len(self.ev) for r in rows]]
         self.history = {}
 
     def mapping(self,t):
-        return self.vocab if self.name=='sphere' else self.vocab | self.context.get(t,{})
+        return self.vocab if self.name in ('sphere','no_context') else self.vocab | self.context.get(t,{})
 
     def apply(self,prefix,h,z):
         output = z.clone()
@@ -107,6 +116,9 @@ class Policy(Editor):
                 if action is None:
                     continue
                 group,weights = action
+                weights = ablate(weights,self.name)
+                if max(weights)==min(weights):
+                    continue
                 b = balanced(z[j,group],weights)
             self.stats['attempts']+=1
             new,m = decision(self.head.weight,h[j],z[j],group,b,legacy)

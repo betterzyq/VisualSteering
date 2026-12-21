@@ -99,3 +99,41 @@ class BeamTests(unittest.TestCase):
             past.reorder_cache(parents)
         with self.assertRaises(ValueError):
             fast.reorder_cache(torch.tensor([3,1,2,0,4,5]))
+
+    def test_expansion_requires_all_three_and_strict_chair_i(self):
+        from tokenbeam.score import expand
+        model = dict(chair_i=.07,chair_s=.21,recall=.61)
+        for item,expected in [({},True),({'chair_i':.07},False),({'chair_s':.22},False),
+                              ({'recall':.599},False)]:
+            v = dict(chair_i=.065,chair_s=.21,recall=.60)
+            v.update(item)
+            self.assertEqual(expand(dict(base=model,tilt=v)),expected)
+
+    def test_context_and_rolled_image_ablation(self):
+        op = Policy.__new__(Policy)
+        op.ev = np.arange(12).reshape(4,3)
+        op.vocab = {5:0}
+        op.context = {5:{11:2}}
+        for name,indices,lookup in [('tilt',[3,1],2),('shift_image',[0,2],2),
+                                    ('no_context',[3,1],None)]:
+            op.name = name
+            op.start([dict(idx=3),dict(idx=1)],None,None)
+            np.testing.assert_array_equal(op.values,op.ev[indices])
+            self.assertEqual(op.mapping(5).get(11),lookup)
+
+    def test_sign_ablation(self):
+        from tokenbeam.policy import ablate
+        w = [-3,1.5,0]
+        self.assertEqual(ablate(w,'no_penalty'),[0,1.5,0])
+        self.assertEqual(ablate(w,'no_boost'),[-3,0,0])
+        self.assertEqual(ablate(w,'tilt'),w)
+
+    def test_category_substitution_is_not_zero_turnover(self):
+        from tokenbeam.components import turnover
+        self.assertEqual(turnover([{1,2}],[{2,3}]),dict(gained=1,lost=1,gained_on=1,lost_on=1,both=1))
+
+    def test_deco_repeated_mentions_and_union_recall(self):
+        from tokenbeam.deco import counts,aggregate
+        row = {'mscoco_gt_words':['dog','car'],'mscoco_generated_words':['dog','dog','cat'],
+               'mscoco_hallucinated_words':[('cat','cat')],'words':['dog','dog','cat']}
+        self.assertEqual(aggregate(np.array([counts(row)])),dict(CHAIRi=1/3,CHAIRs=1,Recall=.5,Len=.03))
