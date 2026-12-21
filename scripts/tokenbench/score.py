@@ -12,15 +12,15 @@ PRIMARY = ['base','hullu','revis','revis31','sphere']
 ARMS = PRIMARY+['selective','transfer']
 
 
-def read(folder):
+def read(folder,*,n=325,manifest=MANIFEST):
     receipt = load(folder/'finished.json')
-    require(receipt['manifest']==MANIFEST and receipt['signature']==load(folder/'started.json'),'Run')
+    require(receipt['manifest']==manifest and receipt['signature']==load(folder/'started.json'),'Run')
     data = []
-    for start in range(0,325,12):
+    for start in range(0,n,12):
         f = folder/f'{start:04d}.json'
         require(digest(f)==receipt['files'][f.name],'Digest')
         records = load(f)
-        require(len(records)==min(12,325-start),'Batch')
+        require(len(records)==min(12,n-start),'Batch')
         for r in records:
             require(0<len(r['ids'])<=128 and 2 not in r['ids'][:-1],'EOS')
             for event in r['events']:
