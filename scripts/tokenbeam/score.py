@@ -65,11 +65,13 @@ def expand(arms):
 
 
 def evaluate(root,stage,out,phase,names=ARMS):
-    folders = [out/'pilot'] if phase=='pilot' else [out/'pilot',out/'extension']
+    cut = {'pilot':slice(0,100),'remaining':slice(100,500),'combined':slice(0,500)}[phase]
+    roles = {'pilot':['pilot'],'remaining':['extension'],'combined':['pilot','extension']}
+    folders = [out/k for k in roles[phase]]
     require(digest(out/'sampling.json')==ORDER,'Panel')
     rows = [r for folder in folders for r in load(folder/'rows.json')]
     n = len(rows)
-    require(n==(100 if phase=='pilot' else 500) and [r['image'] for r in rows]==load(out/'sampling.json')[:n],
+    require(n==cut.stop-cut.start and [r['image'] for r in rows]==load(out/'sampling.json')[cut],
             'Order')
     tok = AutoTokenizer.from_pretrained(paths(root)[1],local_files_only=True)
     parse = parser(root,stage)
@@ -104,7 +106,12 @@ def evaluate(root,stage,out,phase,names=ARMS):
                 changed=sum(x!=y for x,y in zip(streams[a],streams[b])),
                 fixed=int((delta[:,2]<0).sum()),hurt=int((delta[:,2]>0).sum()),
                 hits_gained=int(delta[:,4].clip(min=0).sum()),hits_lost=int((-delta[:,4]).clip(min=0).sum()))
-        result['expand'] = expand(result['arms'])
+        result['direction'] = expand(result['arms'])
+        if phase=='pilot':
+            result['expand'] = result['direction']
+            gate = load(out/'pilot/gate.json')
+            require(gate['expand']==result['expand'] and all(gate['arms'][k]==result['arms'][k]
+                   for k in ['tilt','base']),'Gate changed')
     return result
 
 
@@ -112,11 +119,12 @@ if __name__=='__main__':
     root,stage,out = map(Path,sys.argv[1:4])
     phase = sys.argv[4]
     report = evaluate(root,stage,out,phase)
+    (out/phase).mkdir(exist_ok=True)
     path = out/phase/'results.json'
     if sys.argv[5]=='check':
         require(report==load(path),'Reproducibility')
     else:
         save(path,report)
-    print(phase,report['n'],report['expand'])
+    print(phase,report['n'],report['direction'])
     for k,m in report['arms'].items():
         print(k,m['h'],m['mentions'],*[round(100*m[key],2) for key in ['chair_i','chair_s','recall','bleu4']],round(m['tokens'],2))

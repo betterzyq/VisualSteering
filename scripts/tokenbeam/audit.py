@@ -14,7 +14,8 @@ def lengths(seq):
 
 
 def assess(root,stage,out,phase):
-    paths_in = [out/'pilot'] if phase=='pilot' else [out/'pilot',out/'extension']
+    roles = {'pilot':['pilot'],'remaining':['extension'],'combined':['pilot','extension']}
+    paths_in = [out/k for k in roles[phase]]
     rows = [r for p in paths_in for r in load(p/'rows.json')]
     labels = load(out/phase/'results.json')
     parse = parser(root,stage)
