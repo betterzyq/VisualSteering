@@ -149,3 +149,13 @@ class BeamTests(unittest.TestCase):
         b = balanced(h[[4,5]],[-1.,0.])
         y,_ = decision(torch.eye(160),h,h,[4,5],b,False,lambda before,after:False)
         self.assertIsNone(y)
+
+    def test_energy_screen_rejects_reverse_dominance(self):
+        from tokenbeam.energy_score import eligible
+        v = dict(chair_i=.04,chair_s=.13,recall=.65)
+        runs = dict(keep=v,tilt=dict(v,chair_i=.05),reverse=v)
+        self.assertFalse(eligible(runs))
+        runs['reverse'] = dict(v,chair_s=.14)
+        self.assertTrue(eligible(runs))
+        runs['keep'] = dict(v,recall=.63)
+        self.assertFalse(eligible(runs))
