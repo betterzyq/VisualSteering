@@ -38,3 +38,7 @@ timeout 160 env CUDA_VISIBLE_DEVICES=0 python -m tokenbench.recovery run "$ROOT"
 python -m tokenbench.recovery score "$ROOT" "$S" "$F"
 python -m tokenbench.recovery check "$ROOT" "$S" "$F"
 ```
+
+## 额外词首诊断
+
+用 python -m tokenbench.prefixcheck "$ROOT" "$S" "$O" "$F" 重算。以第十四轮 631 张拟合图的配对连通分量随机分五折。每次用其余四折按原门槛估计词首类别，先试当前 ID，若拒绝才试前一 ID 和当前 ID。评估单位为单个词首实例，参照值来自拟合档案中单个完整词的 CHAIR 映射，不测视觉存在性或实际生成质量。此诊断产生于观察新图后的假设，未接入任何在线解码器。
