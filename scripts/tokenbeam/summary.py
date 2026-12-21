@@ -56,7 +56,7 @@ def export(out,dest):
     checks = load(out/'combined/deco.json')
     components = load(out/'pilot/components.json')
     with (dest/'metrics.csv').open('w',newline='') as stream:
-        w = csv.writer(stream)
+        w = csv.writer(stream,lineterminator="\n")
         w.writerow(['panel','n','arm','CHAIRi_pct','CHAIRs_pct','instance_recall_pct','tokens',
                     'BLEU4_pct','DeCo_CHAIRi_pct','DeCo_CHAIRs_pct','DeCo_union_recall_pct'])
         for phase,rep in [*reports.items(),('components',components)]:
@@ -70,7 +70,7 @@ def export(out,dest):
                 w.writerow([phase,rep['n'],arm,*[round(a[k]*100,5) for k in METRICS],round(a['tokens'],5),
                             round(a['bleu4']*100,5),*extra])
     with (dest/'paired.csv').open('w',newline='') as stream:
-        w = csv.writer(stream)
+        w = csv.writer(stream,lineterminator="\n")
         w.writerow(['panel','comparison','metric','delta_pp','low_pp','high_pp'])
         for phase,rep in [*reports.items(),('components',components)]:
             for name,d in rep['paired'].items():
