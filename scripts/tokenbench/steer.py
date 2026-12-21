@@ -92,9 +92,10 @@ def select(top,scores,seen,allow,article,vocab,ev,recovered):
 
 
 class Editor:
-    def __init__(self,model,proc,old,out,name,sig):
-        require(name in ('sphere','selective','transfer') and digest(out/'lex.json')==LEX and digest(old/'scores.npy')==SCORES,'Inputs')
-        sig.update(lex=LEX,scores=SCORES)
+    def __init__(self,model,proc,old,out,name,sig,*,score_hash=SCORES,restore=True):
+        require(name in ('sphere','selective','transfer') and digest(out/'lex.json')==LEX and digest(old/'scores.npy')==score_hash,'Inputs')
+        sig.update(lex=LEX,scores=score_hash)
+        self.restore = restore
         self.reject = set()
         if name!='sphere':
             gate = out/'abstain.json'
@@ -123,7 +124,7 @@ class Editor:
                 continue
             seen = {self.vocab[k] for k in tokens if k in self.vocab}
             proposal = select(top,scores,seen,self.allow,bool(tokens and tokens[-1] in self.articles),
-                              self.vocab,self.values[j],any(e['rescue'] for e in events))
+                              self.vocab,self.values[j],not self.restore or any(e['rescue'] for e in events))
             if proposal is None:
                 continue
             group,rescue = proposal
