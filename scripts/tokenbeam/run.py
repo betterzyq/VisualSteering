@@ -91,10 +91,35 @@ def run(root,out,phase,names):
     torch.backends.cuda.matmul.allow_tf32 = False
     model,proc = load_llava(paths(root)[1],MODEL['model'])
     model.requires_grad_(False)
+    stationary = False
+    test = work/'cache-check.json'
+    if not test.exists():
+        images = []
+        for r in rows[:BATCH]:
+            f = source(work,r)
+            require(digest(f)==r['sha'],'Image')
+            with Image.open(f) as im:
+                images.append(im.convert('RGB'))
+        results,elapsed,trace = [],[],[]
+        for fast in [False,True]:
+            t = time.monotonic()
+            tokens = []
+            def collect(module,args,output):
+                tokens.append(output.detach().cpu())
+            with model.lm_head.register_forward_hook(collect):
+                results.append(batch(model,proc,images,rows[:BATCH],None,stationary=fast))
+            elapsed.append(time.monotonic()-t)
+            trace.append(torch.cat(tokens))
+        identical = results[0]==results[1] and torch.equal(*trace)
+        save(test,dict(signature=signature,identical=identical,seconds=elapsed,shape=list(trace[0].shape),
+                       stationary=identical and elapsed[1]<elapsed[0]))
+        del trace,tokens
+    stationary = load(test)['stationary']
+    print('Cache audit',load(test),flush=True)
     for name in names:
         require(name in ARMS,'Arm')
         t = time.monotonic()
-        sig = dict(signature,arm=name,panel=data['rows'],beams=BEAMS,batch=BATCH)
+        sig = dict(signature,arm=name,panel=data['rows'],beams=BEAMS,batch=BATCH,stationary=stationary)
         folder = work/name
         folder.mkdir()
         hook = editor = None
@@ -118,7 +143,7 @@ def run(root,out,phase,names):
                     require(digest(f)==r['sha'],'Image')
                     with Image.open(f) as im:
                         images.append(im.convert('RGB'))
-                result = batch(model,proc,images,part,editor)
+                result = batch(model,proc,images,part,editor,stationary=stationary)
                 f = folder/f'{start:04d}.json'
                 save(f,result)
                 files[f.name] = digest(f)
