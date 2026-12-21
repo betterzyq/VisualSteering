@@ -53,7 +53,9 @@ def prepare(root,s,e,old,b,out,archive,phase):
         save(out/'context.json',context)
         save(out/'lex.json',ids)
     else:
-        require(phase=='extension' and load(out/'pilot/results.json')['expand'],'Expansion gate')
+        from .score import expand
+        gate = load(out/'pilot/gate.json')
+        require(phase=='extension' and gate['expand'] and expand(gate['arms']),'Expansion gate')
     require(ordered==load(out/'sampling.json') and digest(out/'lex.json')==LEX,'Order')
     work = out/phase
     (work/'1/images/val2014').mkdir(parents=True)
@@ -80,7 +82,8 @@ def prepare(root,s,e,old,b,out,archive,phase):
                 context=digest(out/'context.json'),lex=LEX,fit=FIT,images=len(rows))
     save(work/'prepare.json',meta)
     print(meta,flush=True)
-    encode(root,work,e,work)
+    if phase=='pilot':
+        encode(root,work,e,work)
 
 
 if __name__=='__main__':
