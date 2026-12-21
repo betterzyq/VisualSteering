@@ -137,3 +137,15 @@ class BeamTests(unittest.TestCase):
         row = {'mscoco_gt_words':['dog','car'],'mscoco_generated_words':['dog','dog','cat'],
                'mscoco_hallucinated_words':[('cat','cat')],'words':['dog','dog','cat']}
         self.assertEqual(aggregate(np.array([counts(row)])),dict(CHAIRi=1/3,CHAIRs=1,Recall=.5,Len=.03))
+
+    def test_visual_energy_and_rejected_readout(self):
+        from tokenbeam.energy import energy
+        u = torch.eye(3)[:,:2]
+        x = torch.tensor([1.,1.,2.])
+        torch.testing.assert_close(energy(x,u),torch.tensor(1/3))
+        torch.testing.assert_close(energy(3*x,u),energy(x,u))
+        h = torch.ones(160)
+        h[4:6] = torch.tensor([3.,3.5])
+        b = balanced(h[[4,5]],[-1.,0.])
+        y,_ = decision(torch.eye(160),h,h,[4,5],b,False,lambda before,after:False)
+        self.assertIsNone(y)

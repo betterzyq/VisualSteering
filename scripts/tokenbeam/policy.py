@@ -45,7 +45,7 @@ def balanced(z,w):
     return moved+(z.logsumexp(0)-moved.logsumexp(0))
 
 
-def decision(weight,h,z,group,b,legacy):
+def decision(weight,h,z,group,b,legacy,guard=None):
     x = h.float()
     fixed = [i for i in z.topk(64).indices.tolist() if i not in group and i!=2][:32]+[2]
     A = weight[group+fixed].float()
@@ -58,6 +58,8 @@ def decision(weight,h,z,group,b,legacy):
     actual = F.linear(q[None],weight)[0,:len(z)].float()
     m = metrics(x,q.float(),z,actual,group)
     safe = acceptable(dict(m,win=m['win'] if legacy else True))
+    if safe and guard is not None:
+        safe = guard(h,q)
     return (actual if safe else None),m
 
 
@@ -75,6 +77,9 @@ class Policy(Editor):
         shift = int(self.name=='shift_image')
         self.values = self.ev[[(r['idx']+shift)%len(self.ev) for r in rows]]
         self.history = {}
+
+    def guard(self,image):
+        return None
 
     def mapping(self,t):
         return self.vocab if self.name in ('sphere','no_context') else self.vocab | self.context.get(t,{})
@@ -121,7 +126,7 @@ class Policy(Editor):
                     continue
                 b = balanced(z[j,group],weights)
             self.stats['attempts']+=1
-            new,m = decision(self.head.weight,h[j],z[j],group,b,legacy)
+            new,m = decision(self.head.weight,h[j],z[j],group,b,legacy,self.guard(i))
             if new is None:
                 self.stats['rejected']+=1
                 continue
