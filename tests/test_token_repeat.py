@@ -64,3 +64,26 @@ class RepeatTests(unittest.TestCase):
         result = turnover(before,after)
         self.assertEqual(sum(result['removed'].values()),3)
         self.assertEqual(sum(result['added'].values()),1)
+
+    def test_recovery_only_gate_does_not_modify_a_weak_source(self):
+        import torch
+        from tokenbench.steer import Editor
+        editor = Editor.__new__(Editor)
+        editor.head = torch.nn.Linear(128,128,bias=False)
+        with torch.no_grad():
+            editor.head.weight.copy_(torch.eye(128))
+        editor.reject = set()
+        editor.allow = {4,5,6}
+        editor.vocab = {4:0,5:1}
+        editor.articles = {3}
+        editor.restore,editor.suppress = True,False
+        editor.values = np.array([[-2,4],[-2,4]])
+        h = torch.ones(2,128)
+        h[:,5] = 3
+        h[0,4] = h[1,6] = 3.25
+        choices = h.argmax(-1).tolist()
+        records = [dict(ids=[3],events=[]) for _ in range(2)]
+        editor.step(h,h,choices,records,1)
+        self.assertEqual(choices,[4,5])
+        self.assertFalse(records[0]['events'])
+        self.assertTrue(records[1]['events'][0]['rescue'])
