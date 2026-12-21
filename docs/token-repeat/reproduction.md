@@ -28,3 +28,13 @@ python scripts/tokenbench/compare.py "$B/aggregate.json" "$F/aggregate.json" "$F
 新图命中数为每图生成集合与实例集合交集的大小。幻觉计数按未被参考描述及实例并集支持的每次提及累加。以图为单位重采样，不将不同轮次合并。paired.csv 中前者减后者，比例量以 0 到 1 表示，words 和 tokens 用原单位。未计划子集是剔除旧预处理清单后剩下的 114 张，一并保留原样本结果。equal 的截断长度只由五个主组确定。
 
 补充诊断 class-shifts.json 在生成后比较同一图、同一物体类的幻觉提及次数。turnover.removed 和 added 分别为次数下降和上升的绝对量。class_unmapped 表示该类别没有任何词首映射，not_weak 表示该类别视觉分数未低于 −1，weak_without_id 表示证据弱但描述里从未出现对应 ID，weak_with_id 表示证据弱且出现过相关 ID。出现过与当前提及精确对齐是两种不同判据。该分类只衡量覆盖条件，不将同一图的错误变化直接归因于单个动作。
+
+## 补充消融
+
+原六组的完整回执与分数生成后单独执行。restore 只保留恢复触发，suppress 只允许抑制，sphere 保留两个触发。恢复动作在选定目标后仍使用同一个集合和几何算法。以下对照是在看到部分结果后追加。
+
+```bash
+timeout 160 env CUDA_VISIBLE_DEVICES=0 python -m tokenbench.recovery run "$ROOT" "$B" "$F"
+python -m tokenbench.recovery score "$ROOT" "$S" "$F"
+python -m tokenbench.recovery check "$ROOT" "$S" "$F"
+```
