@@ -62,3 +62,17 @@ python -m tokenbeam.deco "$BASE" "$S" "$D" combined check
 - results.json 为 REVIS 词法解析器下的结果。实例类别召回只使用实例，而允许的对象集合为实例与参考描述之并。DeCo 的 Recall 分母为并集，两者不可混列。DeCo 的 Len 字段按原实现为平均词数的百分之一。主表长度为去 EOS 后 token 数。
 - paired 用种子 1219 做 10,000 次逐图配对自举，重复图按抽样次数加权，再求整体比值。delta 和 ci95 为比例差，乘以 100 得百分点。区间为逐比较百分位区间，未校正多重比较或先导选择。remaining 单列扩跑组。每个 phase 的 runs 里 peak 是进程截至该组结束的峰值。
 - audit.json 逐图取两条输出中较短的非 EOS 长度并重新评分。removed、added 为按图和幻觉类别计的多重集差。results 的 hits_gained、hits_lost 为同图命中数量的净差分解。请用 retention.json 检查逐类别真实得失，后者会保留同图等量替换。所有差值均为左减右。
+
+## 错误归因和后续训练图实验
+
+错误归因在生成和计分全部完成后执行，仅使用最终类别和已生成的本图分数。outside 为类别在两张查找表中均不存在，weak 为其余类别中分数低于 −1 的部分。high_score 为分数至少 3 的附加计数，不能重复求和。错误归因不进入解码。
+
+```bash
+python -m tokenbeam.errors "$BASE" "$S" "$E" "$D" score
+python -m tokenbeam.errors "$BASE" "$S" "$E" "$D" check
+python -m tokenbeam.summary "$D" "$D/tables"
+export F="$BASE/outputs/visualsteering/token-bench/r20261221-01"
+timeout 420 env CUDA_VISIBLE_DEVICES=0 python -m tokenbeam.energy "$BASE" "$F" "$D"
+python -m tokenbeam.energy_score "$BASE" "$S" "$F" "$D" score
+python -m tokenbeam.energy_score "$BASE" "$S" "$F" "$D" check
+```

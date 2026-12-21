@@ -1,0 +1,843 @@
+{
+  "arms": {
+    "base": {
+      "bad_images": 62,
+      "bleu4": 0.07185169741281221,
+      "chair_i": 0.049653579676674366,
+      "chair_s": 0.155,
+      "eos": 0.0125,
+      "eos_count": 5,
+      "h": 86,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1732,
+      "recall": 0.6405570060922542,
+      "repeated": 94,
+      "repetition": 0.0050570260383042825,
+      "token_count": 25579,
+      "tokens": 63.9475,
+      "trigrams": 18588,
+      "true": 736,
+      "words": 48.47,
+      "words_total": 19388
+    },
+    "direct": {
+      "bad_images": 53,
+      "bleu4": 0.07127661789251827,
+      "chair_i": 0.04372842347525892,
+      "chair_s": 0.1325,
+      "eos": 0.0125,
+      "eos_count": 5,
+      "h": 76,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1738,
+      "recall": 0.6553524804177546,
+      "repeated": 104,
+      "repetition": 0.005582094358864259,
+      "token_count": 25584,
+      "tokens": 63.96,
+      "trigrams": 18631,
+      "true": 753,
+      "words": 48.5775,
+      "words_total": 19431
+    },
+    "hullu": {
+      "bad_images": 46,
+      "bleu4": 0.07072940437893194,
+      "chair_i": 0.03384968445209409,
+      "chair_s": 0.115,
+      "eos": 0.01,
+      "eos_count": 4,
+      "h": 59,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1743,
+      "recall": 0.6492602262837249,
+      "repeated": 100,
+      "repetition": 0.005376344086021506,
+      "token_count": 25593,
+      "tokens": 63.9825,
+      "trigrams": 18600,
+      "true": 746,
+      "words": 48.5,
+      "words_total": 19400
+    },
+    "revis": {
+      "bad_images": 40,
+      "bleu4": 0.09151347879661287,
+      "chair_i": 0.04233226837060703,
+      "chair_s": 0.1,
+      "eos": 0.905,
+      "eos_count": 362,
+      "h": 53,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1252,
+      "recall": 0.556135770234987,
+      "repeated": 48,
+      "repetition": 0.0035584550374379124,
+      "token_count": 18811,
+      "tokens": 47.0275,
+      "trigrams": 13489,
+      "true": 639,
+      "words": 35.7225,
+      "words_total": 14289
+    },
+    "revis31": {
+      "bad_images": 67,
+      "bleu4": 0.07203767207701238,
+      "chair_i": 0.05485232067510549,
+      "chair_s": 0.1675,
+      "eos": 0.065,
+      "eos_count": 26,
+      "h": 91,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1659,
+      "recall": 0.6536118363794604,
+      "repeated": 88,
+      "repetition": 0.004879942327954306,
+      "token_count": 25420,
+      "tokens": 63.55,
+      "trigrams": 18033,
+      "true": 751,
+      "words": 47.0825,
+      "words_total": 18833
+    },
+    "sphere": {
+      "bad_images": 52,
+      "bleu4": 0.07009421199159478,
+      "chair_i": 0.04262877442273535,
+      "chair_s": 0.13,
+      "eos": 0.0125,
+      "eos_count": 5,
+      "h": 72,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1689,
+      "recall": 0.6353350739773717,
+      "repeated": 101,
+      "repetition": 0.005429231844326184,
+      "token_count": 25579,
+      "tokens": 63.9475,
+      "trigrams": 18603,
+      "true": 730,
+      "words": 48.5075,
+      "words_total": 19403
+    },
+    "tilt": {
+      "bad_images": 53,
+      "bleu4": 0.07127661789251827,
+      "chair_i": 0.04372842347525892,
+      "chair_s": 0.1325,
+      "eos": 0.0125,
+      "eos_count": 5,
+      "h": 76,
+      "images": 400,
+      "instances": 1149,
+      "mentions": 1738,
+      "recall": 0.6553524804177546,
+      "repeated": 104,
+      "repetition": 0.005582094358864259,
+      "token_count": 25584,
+      "tokens": 63.96,
+      "trigrams": 18631,
+      "true": 753,
+      "words": 48.5775,
+      "words_total": 19431
+    }
+  },
+  "differences": {
+    "direct_minus_base": {
+      "changed": 173,
+      "fixed": 15,
+      "hits_gained": 28,
+      "hits_lost": 11,
+      "hurt": 6
+    },
+    "sphere_minus_base": {
+      "changed": 97,
+      "fixed": 11,
+      "hits_gained": 9,
+      "hits_lost": 15,
+      "hurt": 1
+    },
+    "tilt_minus_base": {
+      "changed": 173,
+      "fixed": 15,
+      "hits_gained": 28,
+      "hits_lost": 11,
+      "hurt": 6
+    },
+    "tilt_minus_direct": {
+      "changed": 0,
+      "fixed": 0,
+      "hits_gained": 0,
+      "hits_lost": 0,
+      "hurt": 0
+    },
+    "tilt_minus_hullu": {
+      "changed": 370,
+      "fixed": 15,
+      "hits_gained": 40,
+      "hits_lost": 33,
+      "hurt": 22
+    },
+    "tilt_minus_revis": {
+      "changed": 390,
+      "fixed": 10,
+      "hits_gained": 122,
+      "hits_lost": 8,
+      "hurt": 23
+    },
+    "tilt_minus_revis31": {
+      "changed": 385,
+      "fixed": 24,
+      "hits_gained": 51,
+      "hits_lost": 49,
+      "hurt": 10
+    },
+    "tilt_minus_sphere": {
+      "changed": 159,
+      "fixed": 10,
+      "hits_gained": 28,
+      "hits_lost": 5,
+      "hurt": 11
+    }
+  },
+  "direction": true,
+  "historical_overlap": 4,
+  "n": 400,
+  "paired": {
+    "direct_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.013782587088458854,
+          0.0022252415079210713
+        ],
+        "delta": -0.005925156201415448
+      },
+      "chair_s": {
+        "ci95": [
+          -0.045,
+          0.0
+        ],
+        "delta": -0.022499999999999992
+      },
+      "eos": {
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.0033612035418193993,
+          0.026155436949887416
+        ],
+        "delta": 0.014795474325500435
+      },
+      "repetition": {
+        "ci95": [
+          -0.0004958175151565862,
+          0.0015393800524192837
+        ],
+        "delta": 0.0005250683205599762
+      },
+      "tokens": {
+        "ci95": [
+          -0.045000000000001705,
+          0.08250000000000313
+        ],
+        "delta": 0.012500000000002842
+      },
+      "words": {
+        "ci95": [
+          -0.05250000000000199,
+          0.269999999999996
+        ],
+        "delta": 0.1075000000000017
+      }
+    },
+    "sphere_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.012696837837681746,
+          -0.001767394935400193
+        ],
+        "delta": -0.007024805253939018
+      },
+      "chair_s": {
+        "ci95": [
+          -0.04250000000000001,
+          -0.009999999999999995
+        ],
+        "delta": -0.024999999999999994
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          -0.015557733465036807,
+          0.004329286165223626
+        ],
+        "delta": -0.005221932114882533
+      },
+      "repetition": {
+        "ci95": [
+          -0.0004459866879641123,
+          0.001286517492260616
+        ],
+        "delta": 0.0003722058060219016
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.09250000000000114,
+          0.16756250000000283
+        ],
+        "delta": 0.03750000000000142
+      }
+    },
+    "tilt_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.013782587088458854,
+          0.0022252415079210713
+        ],
+        "delta": -0.005925156201415448
+      },
+      "chair_s": {
+        "ci95": [
+          -0.045,
+          0.0
+        ],
+        "delta": -0.022499999999999992
+      },
+      "eos": {
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.0033612035418193993,
+          0.026155436949887416
+        ],
+        "delta": 0.014795474325500435
+      },
+      "repetition": {
+        "ci95": [
+          -0.0004958175151565862,
+          0.0015393800524192837
+        ],
+        "delta": 0.0005250683205599762
+      },
+      "tokens": {
+        "ci95": [
+          -0.045000000000001705,
+          0.08250000000000313
+        ],
+        "delta": 0.012500000000002842
+      },
+      "words": {
+        "ci95": [
+          -0.05250000000000199,
+          0.269999999999996
+        ],
+        "delta": 0.1075000000000017
+      }
+    },
+    "tilt_minus_direct": {
+      "chair_i": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "chair_s": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "repetition": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      }
+    },
+    "tilt_minus_hullu": {
+      "chair_i": {
+        "ci95": [
+          -0.00098566732937106,
+          0.021338945481814784
+        ],
+        "delta": 0.009878739023164829
+      },
+      "chair_s": {
+        "ci95": [
+          -0.012499999999999997,
+          0.0475
+        ],
+        "delta": 0.0175
+      },
+      "eos": {
+        "ci95": [
+          -0.005000000000000001,
+          0.010000000000000002
+        ],
+        "delta": 0.0025000000000000005
+      },
+      "recall": {
+        "ci95": [
+          -0.009585013019308735,
+          0.021719457013574587
+        ],
+        "delta": 0.006092254134029695
+      },
+      "repetition": {
+        "ci95": [
+          -0.001397378936514059,
+          0.0018090433414141704
+        ],
+        "delta": 0.00020575027284275293
+      },
+      "tokens": {
+        "ci95": [
+          -0.05749999999999744,
+          0.0024999999999977263
+        ],
+        "delta": -0.022500000000000853
+      },
+      "words": {
+        "ci95": [
+          -0.1700625000000016,
+          0.3250625000000017
+        ],
+        "delta": 0.07750000000000057
+      }
+    },
+    "tilt_minus_revis": {
+      "chair_i": {
+        "ci95": [
+          -0.008429653165843688,
+          0.011289300797636959
+        ],
+        "delta": 0.0013961551046518875
+      },
+      "chair_s": {
+        "ci95": [
+          0.0050000000000000044,
+          0.06000000000000001
+        ],
+        "delta": 0.0325
+      },
+      "eos": {
+        "ci95": [
+          -0.9225,
+          -0.8600000000000001
+        ],
+        "delta": -0.8925000000000001
+      },
+      "recall": {
+        "ci95": [
+          0.07966991341991336,
+          0.11927459097181146
+        ],
+        "delta": 0.09921671018276768
+      },
+      "repetition": {
+        "ci95": [
+          0.0005516100714195189,
+          0.0035220273154256093
+        ],
+        "delta": 0.0020236393214263463
+      },
+      "tokens": {
+        "ci95": [
+          15.880000000000003,
+          17.962562499999997
+        ],
+        "delta": 16.932499999999997
+      },
+      "words": {
+        "ci95": [
+          12.014999999999993,
+          13.707500000000003
+        ],
+        "delta": 12.855000000000004
+      }
+    },
+    "tilt_minus_revis31": {
+      "chair_i": {
+        "ci95": [
+          -0.02097221192494397,
+          -0.0015097585725856607
+        ],
+        "delta": -0.01112389719984657
+      },
+      "chair_s": {
+        "ci95": [
+          -0.0625,
+          -0.007500000000000007
+        ],
+        "delta": -0.035
+      },
+      "eos": {
+        "ci95": [
+          -0.07500000000000001,
+          -0.03
+        ],
+        "delta": -0.052500000000000005
+      },
+      "recall": {
+        "ci95": [
+          -0.01777777777777778,
+          0.02107944606513686
+        ],
+        "delta": 0.0017406440382942145
+      },
+      "repetition": {
+        "ci95": [
+          -0.0007567709479755995,
+          0.0022489869332452863
+        ],
+        "delta": 0.0007021520309099527
+      },
+      "tokens": {
+        "ci95": [
+          0.22000000000000597,
+          0.6199999999999977
+        ],
+        "delta": 0.4100000000000037
+      },
+      "words": {
+        "ci95": [
+          1.2325000000000015,
+          1.7625625000000018
+        ],
+        "delta": 1.4949999999999974
+      }
+    },
+    "tilt_minus_sphere": {
+      "chair_i": {
+        "ci95": [
+          -0.00576594593605085,
+          0.008458632770848363
+        ],
+        "delta": 0.00109964905252357
+      },
+      "chair_s": {
+        "ci95": [
+          -0.01999999999999999,
+          0.024999999999999994
+        ],
+        "delta": 0.0025000000000000022
+      },
+      "eos": {
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.010471204188481686,
+          0.029925187032418976
+        ],
+        "delta": 0.020017406440382968
+      },
+      "repetition": {
+        "ci95": [
+          -0.0009174837220027529,
+          0.0011588949574531386
+        ],
+        "delta": 0.0001528625145380746
+      },
+      "tokens": {
+        "ci95": [
+          -0.045000000000001705,
+          0.08250000000000313
+        ],
+        "delta": 0.012500000000002842
+      },
+      "words": {
+        "ci95": [
+          -0.08749999999999858,
+          0.22749999999999915
+        ],
+        "delta": 0.07000000000000028
+      }
+    }
+  },
+  "runs": {
+    "base": [
+      {
+        "peak": 25459168256,
+        "seconds": 189.73659429699183,
+        "signature": {
+          "arm": "base",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {}
+      }
+    ],
+    "direct": [
+      {
+        "peak": 25459168256,
+        "seconds": 197.81299843080342,
+        "signature": {
+          "arm": "direct",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "abceca4570c2712faa159d3dfaed2472e11aa05114c7f52b80169ad4080333f5",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 1463,
+          "attempts": 1463,
+          "context_actions": 266,
+          "kl_sum": 1.9014767309576381,
+          "local_change": 659,
+          "max_chord": 0.07878867536783218,
+          "max_drift": 7.408857345581055e-05
+        }
+      }
+    ],
+    "hullu": [
+      {
+        "peak": 25498817536,
+        "seconds": 546.2283210903406,
+        "signature": {
+          "arm": "hullu",
+          "author": {
+            "code": "385a3d760c6d33a30bfe9fdf1b2861244dc58b4de3323478799c42329ea38880",
+            "config": "a8456123bcf7da9a79b18fea2a7632e176131aa924253c26e3cebb53acd71e9b",
+            "options": {
+              "blend_tau": 0.3,
+              "eps": 1e-06,
+              "kappa": 0.35,
+              "lambda_n_max": 0.7,
+              "lambda_p_max": 0.12,
+              "lambda_prior": 0.025,
+              "norm_beta": 0.5,
+              "norm_preserve": true,
+              "pcr_ceiling": 0.85,
+              "pcr_threshold": 0.08,
+              "rank_evidence": 8,
+              "rank_prior": 1,
+              "vcr_floor": 0.1,
+              "weight_temp": 1.2
+            }
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {
+          "audited": 1450,
+          "changed": 2403,
+          "max_relative_error": 0.00045326538383960724,
+          "mean_logp_error_sum": 0.45346568522654707,
+          "states": 76800,
+          "text_len": 13,
+          "top1_diff": 0,
+          "top3_set_diff": 1,
+          "visual_start": 35
+        }
+      }
+    ],
+    "revis": [
+      {
+        "peak": 25459168256,
+        "seconds": 188.15881236456335,
+        "signature": {
+          "arm": "revis",
+          "author": {
+            "alpha": 2.5,
+            "hook_scope": "all received positions, including full prefill",
+            "hook_sha256": "c2bcb2c33f642c6f1b6689b00468df160a690ecfb49da16099de4ed398dffc5a",
+            "layer": 27,
+            "revis": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+            "risk_gamma": 1.0,
+            "tau": 0.2,
+            "vector_key": 28,
+            "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b"
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {}
+      }
+    ],
+    "revis31": [
+      {
+        "peak": 25459168256,
+        "seconds": 192.73527396284044,
+        "signature": {
+          "arm": "revis31",
+          "author": {
+            "alpha": 1.1,
+            "hook_scope": "all received positions, including full prefill",
+            "hook_sha256": "c2bcb2c33f642c6f1b6689b00468df160a690ecfb49da16099de4ed398dffc5a",
+            "layer": 30,
+            "revis": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+            "risk_gamma": 1.0,
+            "tau": 0.2,
+            "vector_key": 31,
+            "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b"
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {}
+      }
+    ],
+    "sphere": [
+      {
+        "peak": 25459168256,
+        "seconds": 195.66162785701454,
+        "signature": {
+          "arm": "sphere",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "abceca4570c2712faa159d3dfaed2472e11aa05114c7f52b80169ad4080333f5",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 603,
+          "attempts": 613,
+          "context_actions": 0,
+          "kl_sum": 0.223144534376587,
+          "local_change": 603,
+          "max_chord": 0.08346501737833023,
+          "max_drift": 5.614757537841797e-05,
+          "rejected": 10
+        }
+      }
+    ],
+    "tilt": [
+      {
+        "peak": 25459168256,
+        "seconds": 198.9613079316914,
+        "signature": {
+          "arm": "tilt",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "abceca4570c2712faa159d3dfaed2472e11aa05114c7f52b80169ad4080333f5",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 1464,
+          "attempts": 1464,
+          "context_actions": 266,
+          "kl_sum": 1.902049872187101,
+          "local_change": 659,
+          "max_chord": 0.07878867536783218,
+          "max_drift": 7.408857345581055e-05
+        }
+      }
+    ]
+  }
+}

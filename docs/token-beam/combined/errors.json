@@ -1,0 +1,67 @@
+{
+  "base": {
+    "high_score": 5,
+    "not_weak": 56,
+    "outside": 9,
+    "total": 114,
+    "weak": 49
+  },
+  "class_count": 67,
+  "hullu": {
+    "high_score": 5,
+    "not_weak": 48,
+    "outside": 3,
+    "total": 93,
+    "weak": 42
+  },
+  "hullu_only_vs_base": {
+    "high_score": 1,
+    "not_weak": 18,
+    "total": 38,
+    "weak": 20
+  },
+  "hullu_only_vs_tilt": {
+    "high_score": 2,
+    "not_weak": 21,
+    "outside": 1,
+    "total": 49,
+    "weak": 27
+  },
+  "images": {
+    "base_bad": 81,
+    "both_fixed": 14,
+    "both_spoiled": 2,
+    "neither_fixed": 38,
+    "only_hullu_fixed": 21,
+    "only_hullu_spoiled": 16,
+    "only_tilt_fixed": 8,
+    "only_tilt_spoiled": 7
+  },
+  "revis": {
+    "high_score": 4,
+    "not_weak": 40,
+    "outside": 2,
+    "total": 70,
+    "weak": 28
+  },
+  "tilt": {
+    "high_score": 6,
+    "not_weak": 57,
+    "outside": 6,
+    "total": 95,
+    "weak": 32
+  },
+  "tilt_only_vs_base": {
+    "high_score": 2,
+    "not_weak": 9,
+    "total": 19,
+    "weak": 10
+  },
+  "tilt_only_vs_hullu": {
+    "high_score": 3,
+    "not_weak": 30,
+    "outside": 4,
+    "total": 51,
+    "weak": 17
+  }
+}

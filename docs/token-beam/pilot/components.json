@@ -1,0 +1,561 @@
+{
+  "all": {
+    "base": {
+      "both": 1,
+      "changed": 49,
+      "fixed": 7,
+      "gained": 8,
+      "gained_on": 7,
+      "hurt": 3,
+      "lost": 2,
+      "lost_on": 2
+    },
+    "no_boost": {
+      "both": 1,
+      "changed": 29,
+      "fixed": 2,
+      "gained": 5,
+      "gained_on": 4,
+      "hurt": 2,
+      "lost": 1,
+      "lost_on": 1
+    },
+    "no_context": {
+      "both": 0,
+      "changed": 10,
+      "fixed": 0,
+      "gained": 2,
+      "gained_on": 2,
+      "hurt": 1,
+      "lost": 0,
+      "lost_on": 0
+    },
+    "no_penalty": {
+      "both": 0,
+      "changed": 25,
+      "fixed": 5,
+      "gained": 2,
+      "gained_on": 2,
+      "hurt": 1,
+      "lost": 1,
+      "lost_on": 1
+    },
+    "shift_image": {
+      "both": 5,
+      "changed": 88,
+      "fixed": 13,
+      "gained": 25,
+      "gained_on": 22,
+      "hurt": 6,
+      "lost": 8,
+      "lost_on": 8
+    }
+  },
+  "arms": {
+    "base": {
+      "bad_images": 19,
+      "bleu4": 0.06855760352563739,
+      "chair_i": 0.0681265206812652,
+      "chair_s": 0.19,
+      "eos": 0.02,
+      "eos_count": 2,
+      "h": 28,
+      "images": 100,
+      "instances": 269,
+      "mentions": 411,
+      "recall": 0.6282527881040892,
+      "repeated": 27,
+      "repetition": 0.005786540934419202,
+      "token_count": 6391,
+      "tokens": 63.91,
+      "trigrams": 4666,
+      "true": 169,
+      "words": 48.66,
+      "words_total": 4866
+    },
+    "no_boost": {
+      "bad_images": 15,
+      "bleu4": 0.06796900168251963,
+      "chair_i": 0.05486284289276808,
+      "chair_s": 0.15,
+      "eos": 0.03,
+      "eos_count": 3,
+      "h": 22,
+      "images": 100,
+      "instances": 269,
+      "mentions": 401,
+      "recall": 0.6356877323420075,
+      "repeated": 24,
+      "repetition": 0.005143591941705958,
+      "token_count": 6386,
+      "tokens": 63.86,
+      "trigrams": 4666,
+      "true": 171,
+      "words": 48.66,
+      "words_total": 4866
+    },
+    "no_context": {
+      "bad_images": 14,
+      "bleu4": 0.0697588638053081,
+      "chair_i": 0.04433497536945813,
+      "chair_s": 0.14,
+      "eos": 0.02,
+      "eos_count": 2,
+      "h": 18,
+      "images": 100,
+      "instances": 269,
+      "mentions": 406,
+      "recall": 0.6431226765799256,
+      "repeated": 19,
+      "repetition": 0.004065910549967901,
+      "token_count": 6391,
+      "tokens": 63.91,
+      "trigrams": 4673,
+      "true": 173,
+      "words": 48.73,
+      "words_total": 4873
+    },
+    "no_penalty": {
+      "bad_images": 19,
+      "bleu4": 0.067765049080868,
+      "chair_i": 0.059665871121718374,
+      "chair_s": 0.19,
+      "eos": 0.02,
+      "eos_count": 2,
+      "h": 25,
+      "images": 100,
+      "instances": 269,
+      "mentions": 419,
+      "recall": 0.6468401486988847,
+      "repeated": 28,
+      "repetition": 0.005997001499250375,
+      "token_count": 6391,
+      "tokens": 63.91,
+      "trigrams": 4669,
+      "true": 174,
+      "words": 48.69,
+      "words_total": 4869
+    },
+    "shift_image": {
+      "bad_images": 22,
+      "bleu4": 0.06412169342484297,
+      "chair_i": 0.08707865168539326,
+      "chair_s": 0.22,
+      "eos": 0.02,
+      "eos_count": 2,
+      "h": 31,
+      "images": 100,
+      "instances": 269,
+      "mentions": 356,
+      "recall": 0.587360594795539,
+      "repeated": 24,
+      "repetition": 0.005188067444876783,
+      "token_count": 6388,
+      "tokens": 63.88,
+      "trigrams": 4626,
+      "true": 158,
+      "words": 48.26,
+      "words_total": 4826
+    },
+    "tilt": {
+      "bad_images": 15,
+      "bleu4": 0.06824474325063018,
+      "chair_i": 0.046341463414634146,
+      "chair_s": 0.15,
+      "eos": 0.03,
+      "eos_count": 3,
+      "h": 19,
+      "images": 100,
+      "instances": 269,
+      "mentions": 410,
+      "recall": 0.6505576208178439,
+      "repeated": 25,
+      "repetition": 0.005362505362505363,
+      "token_count": 6386,
+      "tokens": 63.86,
+      "trigrams": 4662,
+      "true": 175,
+      "words": 48.62,
+      "words_total": 4862
+    }
+  },
+  "differences": {},
+  "historical_overlap": 3,
+  "n": 100,
+  "paired": {
+    "tilt_minus_no_boost": {
+      "chair_i": {
+        "ci95": [
+          -0.0246269420613468,
+          0.004907955789482257
+        ],
+        "delta": -0.00852137947813393
+      },
+      "chair_s": {
+        "ci95": [
+          -0.04000000000000001,
+          0.04000000000000001
+        ],
+        "delta": 0.0
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.0034965034965035446,
+          0.030303030303030276
+        ],
+        "delta": 0.014869888475836368
+      },
+      "repetition": {
+        "ci95": [
+          -0.0014868619162360039,
+          0.0019380304864138405
+        ],
+        "delta": 0.00021891342079940427
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.3300000000000054,
+          0.21999999999999886
+        ],
+        "delta": -0.03999999999999915
+      }
+    },
+    "tilt_minus_no_context": {
+      "chair_i": {
+        "ci95": [
+          -0.0009712153695480196,
+          0.007399797672144418
+        ],
+        "delta": 0.0020064880451760164
+      },
+      "chair_s": {
+        "ci95": [
+          0.0,
+          0.030000000000000013
+        ],
+        "delta": 0.009999999999999981
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.030000000000000002
+        ],
+        "delta": 0.009999999999999998
+      },
+      "recall": {
+        "ci95": [
+          0.0,
+          0.019232625482625495
+        ],
+        "delta": 0.0074349442379182396
+      },
+      "repetition": {
+        "ci95": [
+          0.00021808034997878564,
+          0.002773961847809305
+        ],
+        "delta": 0.0012965948125374617
+      },
+      "tokens": {
+        "ci95": [
+          -0.15000000000000568,
+          0.0
+        ],
+        "delta": -0.04999999999999716
+      },
+      "words": {
+        "ci95": [
+          -0.23999999999999488,
+          0.0
+        ],
+        "delta": -0.10999999999999943
+      }
+    },
+    "tilt_minus_no_penalty": {
+      "chair_i": {
+        "ci95": [
+          -0.03170748754490865,
+          0.0008760515014909127
+        ],
+        "delta": -0.013324407707084228
+      },
+      "chair_s": {
+        "ci95": [
+          -0.09,
+          0.0
+        ],
+        "delta": -0.04000000000000001
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.030000000000000002
+        ],
+        "delta": 0.009999999999999998
+      },
+      "recall": {
+        "ci95": [
+          -0.007968127490039834,
+          0.016877993499828953
+        ],
+        "delta": 0.0037174721189591198
+      },
+      "repetition": {
+        "ci95": [
+          -0.002584593914504625,
+          0.0012786939062841077
+        ],
+        "delta": -0.000634496136745012
+      },
+      "tokens": {
+        "ci95": [
+          -0.15000000000000568,
+          0.0
+        ],
+        "delta": -0.04999999999999716
+      },
+      "words": {
+        "ci95": [
+          -0.28000000000000114,
+          0.1599999999999966
+        ],
+        "delta": -0.07000000000000028
+      }
+    },
+    "tilt_minus_shift_image": {
+      "chair_i": {
+        "ci95": [
+          -0.07715998528071082,
+          -0.006847980073221392
+        ],
+        "delta": -0.04073718827075912
+      },
+      "chair_s": {
+        "ci95": [
+          -0.15000000000000002,
+          0.010000000000000009
+        ],
+        "delta": -0.07
+      },
+      "eos": {
+        "ci95": [
+          -0.020000000000000004,
+          0.049999999999999996
+        ],
+        "delta": 0.009999999999999998
+      },
+      "recall": {
+        "ci95": [
+          0.028668733019553874,
+          0.10212921261065384
+        ],
+        "delta": 0.06319702602230481
+      },
+      "repetition": {
+        "ci95": [
+          -0.0032523531826650067,
+          0.0035667325626906965
+        ],
+        "delta": 0.0001744379176285794
+      },
+      "tokens": {
+        "ci95": [
+          -0.20000000000000284,
+          0.1700000000000017
+        ],
+        "delta": -0.020000000000003126
+      },
+      "words": {
+        "ci95": [
+          -0.13000000000000256,
+          0.8502499999999977
+        ],
+        "delta": 0.35999999999999943
+      }
+    }
+  },
+  "runs": {
+    "base": [
+      {
+        "peak": 22991391232,
+        "seconds": 100.5597926415503,
+        "signature": {
+          "arm": "base",
+          "batch": 8,
+          "beams": 3,
+          "commit": "dc0f9c2aeef50a3b6d8aea06e1edb92239af8315",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12"
+        },
+        "stats": {}
+      }
+    ],
+    "no_boost": [
+      {
+        "peak": 25475945472,
+        "seconds": 50.05387565493584,
+        "signature": {
+          "arm": "no_boost",
+          "batch": 8,
+          "beams": 3,
+          "commit": "a941a88c3024c3617586064321f1273eca8a3ab0",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 275,
+          "attempts": 275,
+          "context_actions": 72,
+          "kl_sum": 0.2467307262724301,
+          "local_change": 50,
+          "max_chord": 0.051593054085969925,
+          "max_drift": 4.6193599700927734e-05
+        }
+      }
+    ],
+    "no_context": [
+      {
+        "peak": 25475945472,
+        "seconds": 50.75117243081331,
+        "signature": {
+          "arm": "no_context",
+          "batch": 8,
+          "beams": 3,
+          "commit": "a941a88c3024c3617586064321f1273eca8a3ab0",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 300,
+          "attempts": 300,
+          "context_actions": 0,
+          "kl_sum": 0.3187281931876562,
+          "local_change": 126,
+          "max_chord": 0.05337982997298241,
+          "max_drift": 4.6193599700927734e-05
+        }
+      }
+    ],
+    "no_penalty": [
+      {
+        "peak": 25475945472,
+        "seconds": 49.70950664952397,
+        "signature": {
+          "arm": "no_penalty",
+          "batch": 8,
+          "beams": 3,
+          "commit": "a941a88c3024c3617586064321f1273eca8a3ab0",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 108,
+          "attempts": 108,
+          "context_actions": 15,
+          "kl_sum": 0.14563422857603214,
+          "local_change": 97,
+          "max_chord": 0.037418682128190994,
+          "max_drift": 3.0517578125e-05
+        }
+      }
+    ],
+    "shift_image": [
+      {
+        "peak": 25475945472,
+        "seconds": 55.38350030593574,
+        "signature": {
+          "arm": "shift_image",
+          "batch": 8,
+          "beams": 3,
+          "commit": "a941a88c3024c3617586064321f1273eca8a3ab0",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 1792,
+          "attempts": 1792,
+          "context_actions": 250,
+          "kl_sum": 4.7194408073310505,
+          "local_change": 813,
+          "max_chord": 0.07166013866662979,
+          "max_drift": 7.033348083496094e-05
+        }
+      }
+    ],
+    "tilt": [
+      {
+        "peak": 25459168256,
+        "seconds": 51.26547380909324,
+        "signature": {
+          "arm": "tilt",
+          "batch": 8,
+          "beams": 3,
+          "commit": "d640cd0e843b3ee3d39959f2370e7c8ba234b2b4",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 358,
+          "attempts": 358,
+          "context_actions": 80,
+          "kl_sum": 0.39898999806514013,
+          "local_change": 144,
+          "max_chord": 0.05337982997298241,
+          "max_drift": 4.6193599700927734e-05
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "arms": {
+    "base": {
+      "bad_images": 81,
+      "bleu4": 0.07120257718972645,
+      "chair_i": 0.05319645356976201,
+      "chair_s": 0.162,
+      "eos": 0.014,
+      "eos_count": 7,
+      "h": 114,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 2143,
+      "recall": 0.6382228490832158,
+      "repeated": 121,
+      "repetition": 0.005203405865657522,
+      "token_count": 31970,
+      "tokens": 63.94,
+      "trigrams": 23254,
+      "true": 905,
+      "words": 48.508,
+      "words_total": 24254
+    },
+    "direct": {
+      "bad_images": 68,
+      "bleu4": 0.07068541692711026,
+      "chair_i": 0.04422718808193669,
+      "chair_s": 0.136,
+      "eos": 0.016,
+      "eos_count": 8,
+      "h": 95,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 2148,
+      "recall": 0.6544428772919605,
+      "repeated": 129,
+      "repetition": 0.005538144506933414,
+      "token_count": 31970,
+      "tokens": 63.94,
+      "trigrams": 23293,
+      "true": 928,
+      "words": 48.586,
+      "words_total": 24293
+    },
+    "hullu": {
+      "bad_images": 64,
+      "bleu4": 0.07078456517743963,
+      "chair_i": 0.043195541105434276,
+      "chair_s": 0.128,
+      "eos": 0.008,
+      "eos_count": 4,
+      "h": 93,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 2153,
+      "recall": 0.6431593794076164,
+      "repeated": 122,
+      "repetition": 0.0052538650359588305,
+      "token_count": 31993,
+      "tokens": 63.986,
+      "trigrams": 23221,
+      "true": 912,
+      "words": 48.442,
+      "words_total": 24221
+    },
+    "revis": {
+      "bad_images": 53,
+      "bleu4": 0.09099310742860582,
+      "chair_i": 0.04507405022537025,
+      "chair_s": 0.106,
+      "eos": 0.91,
+      "eos_count": 455,
+      "h": 70,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 1553,
+      "recall": 0.5564174894217208,
+      "repeated": 59,
+      "repetition": 0.0035016914950442165,
+      "token_count": 23503,
+      "tokens": 47.006,
+      "trigrams": 16849,
+      "true": 789,
+      "words": 35.698,
+      "words_total": 17849
+    },
+    "revis31": {
+      "bad_images": 90,
+      "bleu4": 0.07155571896352857,
+      "chair_i": 0.05779504613890238,
+      "chair_s": 0.18,
+      "eos": 0.072,
+      "eos_count": 36,
+      "h": 119,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 2059,
+      "recall": 0.6480959097320169,
+      "repeated": 111,
+      "repetition": 0.00492698299968929,
+      "token_count": 31766,
+      "tokens": 63.532,
+      "trigrams": 22529,
+      "true": 919,
+      "words": 47.058,
+      "words_total": 23529
+    },
+    "sphere": {
+      "bad_images": 72,
+      "bleu4": 0.07004794251250082,
+      "chair_i": 0.04775549188156638,
+      "chair_s": 0.144,
+      "eos": 0.014,
+      "eos_count": 7,
+      "h": 100,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 2094,
+      "recall": 0.6339915373765868,
+      "repeated": 127,
+      "repetition": 0.005457905367656539,
+      "token_count": 31970,
+      "tokens": 63.94,
+      "trigrams": 23269,
+      "true": 899,
+      "words": 48.538,
+      "words_total": 24269
+    },
+    "tilt": {
+      "bad_images": 68,
+      "bleu4": 0.07068541692711026,
+      "chair_i": 0.04422718808193669,
+      "chair_s": 0.136,
+      "eos": 0.016,
+      "eos_count": 8,
+      "h": 95,
+      "images": 500,
+      "instances": 1418,
+      "mentions": 2148,
+      "recall": 0.6544428772919605,
+      "repeated": 129,
+      "repetition": 0.005538144506933414,
+      "token_count": 31970,
+      "tokens": 63.94,
+      "trigrams": 23293,
+      "true": 928,
+      "words": 48.586,
+      "words_total": 24293
+    }
+  },
+  "differences": {
+    "direct_minus_base": {
+      "changed": 222,
+      "fixed": 22,
+      "hits_gained": 35,
+      "hits_lost": 12,
+      "hurt": 9
+    },
+    "sphere_minus_base": {
+      "changed": 116,
+      "fixed": 12,
+      "hits_gained": 10,
+      "hits_lost": 16,
+      "hurt": 3
+    },
+    "tilt_minus_base": {
+      "changed": 222,
+      "fixed": 22,
+      "hits_gained": 35,
+      "hits_lost": 12,
+      "hurt": 9
+    },
+    "tilt_minus_direct": {
+      "changed": 0,
+      "fixed": 0,
+      "hits_gained": 0,
+      "hits_lost": 0,
+      "hurt": 0
+    },
+    "tilt_minus_hullu": {
+      "changed": 460,
+      "fixed": 24,
+      "hits_gained": 53,
+      "hits_lost": 37,
+      "hurt": 28
+    },
+    "tilt_minus_revis": {
+      "changed": 487,
+      "fixed": 15,
+      "hits_gained": 148,
+      "hits_lost": 9,
+      "hurt": 30
+    },
+    "tilt_minus_revis31": {
+      "changed": 482,
+      "fixed": 37,
+      "hits_gained": 64,
+      "hits_lost": 55,
+      "hurt": 15
+    },
+    "tilt_minus_sphere": {
+      "changed": 206,
+      "fixed": 18,
+      "hits_gained": 36,
+      "hits_lost": 7,
+      "hurt": 14
+    }
+  },
+  "direction": true,
+  "historical_overlap": 7,
+  "n": 500,
+  "paired": {
+    "direct_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.016652954583237557,
+          -0.0013218439683918312
+        ],
+        "delta": -0.008969265487825326
+      },
+      "chair_s": {
+        "ci95": [
+          -0.048,
+          -0.0040000000000000036
+        ],
+        "delta": -0.025999999999999995
+      },
+      "eos": {
+        "ci95": [
+          -0.004,
+          0.009999999999999998
+        ],
+        "delta": 0.002
+      },
+      "recall": {
+        "ci95": [
+          0.005877065489630294,
+          0.026335053994978957
+        ],
+        "delta": 0.016220028208744686
+      },
+      "repetition": {
+        "ci95": [
+          -0.0005900387751251966,
+          0.0013111943884276
+        ],
+        "delta": 0.000334738641275892
+      },
+      "tokens": {
+        "ci95": [
+          -0.04600000000000648,
+          0.05600000000000449
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.07000000000000028,
+          0.2259999999999991
+        ],
+        "delta": 0.07799999999999585
+      }
+    },
+    "sphere_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.010324832484030108,
+          -0.0008081958916866258
+        ],
+        "delta": -0.0054409616881956335
+      },
+      "chair_s": {
+        "ci95": [
+          -0.033999999999999975,
+          -0.0040000000000000036
+        ],
+        "delta": -0.018000000000000016
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          -0.012702893436838392,
+          0.003794133102764156
+        ],
+        "delta": -0.004231311706629048
+      },
+      "repetition": {
+        "ci95": [
+          -0.00046527657203705947,
+          0.001029063918620155
+        ],
+        "delta": 0.00025449950199901705
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.0799999999999983,
+          0.14000000000000057
+        ],
+        "delta": 0.02999999999999403
+      }
+    },
+    "tilt_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.016652954583237557,
+          -0.0013218439683918312
+        ],
+        "delta": -0.008969265487825326
+      },
+      "chair_s": {
+        "ci95": [
+          -0.048,
+          -0.0040000000000000036
+        ],
+        "delta": -0.025999999999999995
+      },
+      "eos": {
+        "ci95": [
+          -0.004,
+          0.009999999999999998
+        ],
+        "delta": 0.002
+      },
+      "recall": {
+        "ci95": [
+          0.005877065489630294,
+          0.026335053994978957
+        ],
+        "delta": 0.016220028208744686
+      },
+      "repetition": {
+        "ci95": [
+          -0.0005900387751251966,
+          0.0013111943884276
+        ],
+        "delta": 0.000334738641275892
+      },
+      "tokens": {
+        "ci95": [
+          -0.04600000000000648,
+          0.05600000000000449
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.07000000000000028,
+          0.2259999999999991
+        ],
+        "delta": 0.07799999999999585
+      }
+    },
+    "tilt_minus_direct": {
+      "chair_i": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "chair_s": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "repetition": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      }
+    },
+    "tilt_minus_hullu": {
+      "chair_i": {
+        "ci95": [
+          -0.010549004475136597,
+          0.012172943713431417
+        ],
+        "delta": 0.0010316469765024108
+      },
+      "chair_s": {
+        "ci95": [
+          -0.020000000000000004,
+          0.036000000000000004
+        ],
+        "delta": 0.008000000000000007
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.018000000000000002
+        ],
+        "delta": 0.008
+      },
+      "recall": {
+        "ci95": [
+          -0.002829105276947635,
+          0.02560455192034139
+        ],
+        "delta": 0.01128349788434413
+      },
+      "repetition": {
+        "ci95": [
+          -0.001186256041674248,
+          0.0017890269095808841
+        ],
+        "delta": 0.00028427947097458325
+      },
+      "tokens": {
+        "ci95": [
+          -0.08800000000000097,
+          -0.010000000000005116
+        ],
+        "delta": -0.045999999999999375
+      },
+      "words": {
+        "ci95": [
+          -0.07600000000000051,
+          0.3640000000000043
+        ],
+        "delta": 0.14399999999999835
+      }
+    },
+    "tilt_minus_revis": {
+      "chair_i": {
+        "ci95": [
+          -0.009961033473781349,
+          0.008226548687718117
+        ],
+        "delta": -0.0008468621434335605
+      },
+      "chair_s": {
+        "ci95": [
+          0.0040000000000000036,
+          0.055999999999999994
+        ],
+        "delta": 0.030000000000000013
+      },
+      "eos": {
+        "ci95": [
+          -0.92,
+          -0.866
+        ],
+        "delta": -0.894
+      },
+      "recall": {
+        "ci95": [
+          0.08047355019650541,
+          0.11638524866391099
+        ],
+        "delta": 0.09802538787023973
+      },
+      "repetition": {
+        "ci95": [
+          0.0006944574773697066,
+          0.003424196200201473
+        ],
+        "delta": 0.0020364530118891972
+      },
+      "tokens": {
+        "ci95": [
+          15.997949999999998,
+          17.882100000000005
+        ],
+        "delta": 16.933999999999997
+      },
+      "words": {
+        "ci95": [
+          12.13995,
+          13.652000000000001
+        ],
+        "delta": 12.887999999999998
+      }
+    },
+    "tilt_minus_revis31": {
+      "chair_i": {
+        "ci95": [
+          -0.02288509220077934,
+          -0.004639054187557527
+        ],
+        "delta": -0.013567858056965691
+      },
+      "chair_s": {
+        "ci95": [
+          -0.07200000000000001,
+          -0.016000000000000014
+        ],
+        "delta": -0.043999999999999984
+      },
+      "eos": {
+        "ci95": [
+          -0.078,
+          -0.036000000000000004
+        ],
+        "delta": -0.055999999999999994
+      },
+      "recall": {
+        "ci95": [
+          -0.011062983240497896,
+          0.024273495215128085
+        ],
+        "delta": 0.006346967559943573
+      },
+      "repetition": {
+        "ci95": [
+          -0.0007871559145635594,
+          0.0020343845167747334
+        ],
+        "delta": 0.0006111615072441241
+      },
+      "tokens": {
+        "ci95": [
+          0.25199999999999534,
+          0.5900000000000034
+        ],
+        "delta": 0.40800000000000125
+      },
+      "words": {
+        "ci95": [
+          1.2899999999999991,
+          1.7659999999999982
+        ],
+        "delta": 1.5279999999999987
+      }
+    },
+    "tilt_minus_sphere": {
+      "chair_i": {
+        "ci95": [
+          -0.010399218057212811,
+          0.003562728472231975
+        ],
+        "delta": -0.0035283037996296923
+      },
+      "chair_s": {
+        "ci95": [
+          -0.03,
+          0.014000000000000012
+        ],
+        "delta": -0.00799999999999998
+      },
+      "eos": {
+        "ci95": [
+          -0.004,
+          0.009999999999999998
+        ],
+        "delta": 0.002
+      },
+      "recall": {
+        "ci95": [
+          0.011651641719867573,
+          0.029536020791653395
+        ],
+        "delta": 0.020451339915373734
+      },
+      "repetition": {
+        "ci95": [
+          -0.0008629183545082394,
+          0.0010047809016063944
+        ],
+        "delta": 8.023913927687493e-05
+      },
+      "tokens": {
+        "ci95": [
+          -0.04600000000000648,
+          0.05600000000000449
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.0940000000000012,
+          0.18599999999999994
+        ],
+        "delta": 0.04800000000000182
+      }
+    }
+  },
+  "runs": {
+    "base": [
+      {
+        "peak": 22991391232,
+        "seconds": 100.5597926415503,
+        "signature": {
+          "arm": "base",
+          "batch": 8,
+          "beams": 3,
+          "commit": "dc0f9c2aeef50a3b6d8aea06e1edb92239af8315",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12"
+        },
+        "stats": {}
+      },
+      {
+        "peak": 25459168256,
+        "seconds": 189.73659429699183,
+        "signature": {
+          "arm": "base",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {}
+      }
+    ],
+    "direct": [
+      {
+        "peak": 25459168256,
+        "seconds": 50.47554031200707,
+        "signature": {
+          "arm": "direct",
+          "batch": 8,
+          "beams": 3,
+          "commit": "d640cd0e843b3ee3d39959f2370e7c8ba234b2b4",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 358,
+          "attempts": 358,
+          "context_actions": 80,
+          "kl_sum": 0.39898999806514013,
+          "local_change": 145,
+          "max_chord": 0.05337982997298241,
+          "max_drift": 4.6193599700927734e-05
+        }
+      },
+      {
+        "peak": 25459168256,
+        "seconds": 197.81299843080342,
+        "signature": {
+          "arm": "direct",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "abceca4570c2712faa159d3dfaed2472e11aa05114c7f52b80169ad4080333f5",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 1463,
+          "attempts": 1463,
+          "context_actions": 266,
+          "kl_sum": 1.9014767309576381,
+          "local_change": 659,
+          "max_chord": 0.07878867536783218,
+          "max_drift": 7.408857345581055e-05
+        }
+      }
+    ],
+    "hullu": [
+      {
+        "peak": 25498817536,
+        "seconds": 135.56945753470063,
+        "signature": {
+          "arm": "hullu",
+          "author": {
+            "code": "385a3d760c6d33a30bfe9fdf1b2861244dc58b4de3323478799c42329ea38880",
+            "config": "a8456123bcf7da9a79b18fea2a7632e176131aa924253c26e3cebb53acd71e9b",
+            "options": {
+              "blend_tau": 0.3,
+              "eps": 1e-06,
+              "kappa": 0.35,
+              "lambda_n_max": 0.7,
+              "lambda_p_max": 0.12,
+              "lambda_prior": 0.025,
+              "norm_beta": 0.5,
+              "norm_preserve": true,
+              "pcr_ceiling": 0.85,
+              "pcr_threshold": 0.08,
+              "rank_evidence": 8,
+              "rank_prior": 1,
+              "vcr_floor": 0.1,
+              "weight_temp": 1.2
+            }
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "d640cd0e843b3ee3d39959f2370e7c8ba234b2b4",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {
+          "audited": 363,
+          "changed": 568,
+          "max_relative_error": 0.000415128335589543,
+          "mean_logp_error_sum": 0.09031785153274541,
+          "states": 19200,
+          "text_len": 13,
+          "top1_diff": 0,
+          "top3_set_diff": 0,
+          "visual_start": 35
+        }
+      },
+      {
+        "peak": 25498817536,
+        "seconds": 546.2283210903406,
+        "signature": {
+          "arm": "hullu",
+          "author": {
+            "code": "385a3d760c6d33a30bfe9fdf1b2861244dc58b4de3323478799c42329ea38880",
+            "config": "a8456123bcf7da9a79b18fea2a7632e176131aa924253c26e3cebb53acd71e9b",
+            "options": {
+              "blend_tau": 0.3,
+              "eps": 1e-06,
+              "kappa": 0.35,
+              "lambda_n_max": 0.7,
+              "lambda_p_max": 0.12,
+              "lambda_prior": 0.025,
+              "norm_beta": 0.5,
+              "norm_preserve": true,
+              "pcr_ceiling": 0.85,
+              "pcr_threshold": 0.08,
+              "rank_evidence": 8,
+              "rank_prior": 1,
+              "vcr_floor": 0.1,
+              "weight_temp": 1.2
+            }
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {
+          "audited": 1450,
+          "changed": 2403,
+          "max_relative_error": 0.00045326538383960724,
+          "mean_logp_error_sum": 0.45346568522654707,
+          "states": 76800,
+          "text_len": 13,
+          "top1_diff": 0,
+          "top3_set_diff": 1,
+          "visual_start": 35
+        }
+      }
+    ],
+    "revis": [
+      {
+        "peak": 22991391232,
+        "seconds": 97.59061351791024,
+        "signature": {
+          "arm": "revis",
+          "author": {
+            "alpha": 2.5,
+            "hook_scope": "all received positions, including full prefill",
+            "hook_sha256": "c2bcb2c33f642c6f1b6689b00468df160a690ecfb49da16099de4ed398dffc5a",
+            "layer": 27,
+            "revis": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+            "risk_gamma": 1.0,
+            "tau": 0.2,
+            "vector_key": 28,
+            "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b"
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "dc0f9c2aeef50a3b6d8aea06e1edb92239af8315",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12"
+        },
+        "stats": {}
+      },
+      {
+        "peak": 25459168256,
+        "seconds": 188.15881236456335,
+        "signature": {
+          "arm": "revis",
+          "author": {
+            "alpha": 2.5,
+            "hook_scope": "all received positions, including full prefill",
+            "hook_sha256": "c2bcb2c33f642c6f1b6689b00468df160a690ecfb49da16099de4ed398dffc5a",
+            "layer": 27,
+            "revis": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+            "risk_gamma": 1.0,
+            "tau": 0.2,
+            "vector_key": 28,
+            "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b"
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {}
+      }
+    ],
+    "revis31": [
+      {
+        "peak": 22991391232,
+        "seconds": 100.49344996735454,
+        "signature": {
+          "arm": "revis31",
+          "author": {
+            "alpha": 1.1,
+            "hook_scope": "all received positions, including full prefill",
+            "hook_sha256": "c2bcb2c33f642c6f1b6689b00468df160a690ecfb49da16099de4ed398dffc5a",
+            "layer": 30,
+            "revis": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+            "risk_gamma": 1.0,
+            "tau": 0.2,
+            "vector_key": 31,
+            "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b"
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "dc0f9c2aeef50a3b6d8aea06e1edb92239af8315",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12"
+        },
+        "stats": {}
+      },
+      {
+        "peak": 25459168256,
+        "seconds": 192.73527396284044,
+        "signature": {
+          "arm": "revis31",
+          "author": {
+            "alpha": 1.1,
+            "hook_scope": "all received positions, including full prefill",
+            "hook_sha256": "c2bcb2c33f642c6f1b6689b00468df160a690ecfb49da16099de4ed398dffc5a",
+            "layer": 30,
+            "revis": "75f4d29d402d4c1c4dbb2c69e88e3aa50cd0c9cc",
+            "risk_gamma": 1.0,
+            "tau": 0.2,
+            "vector_key": 31,
+            "vector_sha256": "c130a713856860fdb1f8f1819dff253f84445c4629172502670bd3395905fd4b"
+          },
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "stationary": true
+        },
+        "stats": {}
+      }
+    ],
+    "sphere": [
+      {
+        "peak": 25459168256,
+        "seconds": 49.97161438502371,
+        "signature": {
+          "arm": "sphere",
+          "batch": 8,
+          "beams": 3,
+          "commit": "d640cd0e843b3ee3d39959f2370e7c8ba234b2b4",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 114,
+          "attempts": 117,
+          "context_actions": 0,
+          "kl_sum": 0.02347260415745822,
+          "local_change": 114,
+          "max_chord": 0.045249201357364655,
+          "max_drift": 3.6716461181640625e-05,
+          "rejected": 3
+        }
+      },
+      {
+        "peak": 25459168256,
+        "seconds": 195.66162785701454,
+        "signature": {
+          "arm": "sphere",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "abceca4570c2712faa159d3dfaed2472e11aa05114c7f52b80169ad4080333f5",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 603,
+          "attempts": 613,
+          "context_actions": 0,
+          "kl_sum": 0.223144534376587,
+          "local_change": 603,
+          "max_chord": 0.08346501737833023,
+          "max_drift": 5.614757537841797e-05,
+          "rejected": 10
+        }
+      }
+    ],
+    "tilt": [
+      {
+        "peak": 25459168256,
+        "seconds": 51.26547380909324,
+        "signature": {
+          "arm": "tilt",
+          "batch": 8,
+          "beams": 3,
+          "commit": "d640cd0e843b3ee3d39959f2370e7c8ba234b2b4",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "6516d1de279ef312812b0768638c9fe128e960b630e3f577359b53eac6fb628e",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "02a5e56ca5d0fced3af41807a79c90f9f8bf48265a0b0bb2f4e9c61402869694",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 358,
+          "attempts": 358,
+          "context_actions": 80,
+          "kl_sum": 0.39898999806514013,
+          "local_change": 144,
+          "max_chord": 0.05337982997298241,
+          "max_drift": 4.6193599700927734e-05
+        }
+      },
+      {
+        "peak": 25459168256,
+        "seconds": 198.9613079316914,
+        "signature": {
+          "arm": "tilt",
+          "batch": 8,
+          "beams": 3,
+          "commit": "e5230b0abc0648ef7e2cea89b922e5948845648e",
+          "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+          "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+          "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+          "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+          "panel": "8245457adaee906740349f5b833b94f978859c44659e79acb3228d943edac18a",
+          "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+          "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+          "scores": "abceca4570c2712faa159d3dfaed2472e11aa05114c7f52b80169ad4080333f5",
+          "stationary": true
+        },
+        "stats": {
+          "accepted": 1464,
+          "attempts": 1464,
+          "context_actions": 266,
+          "kl_sum": 1.902049872187101,
+          "local_change": 659,
+          "max_chord": 0.07878867536783218,
+          "max_drift": 7.408857345581055e-05
+        }
+      }
+    ]
+  }
+}
