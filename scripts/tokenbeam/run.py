@@ -44,7 +44,7 @@ class BeamReadout:
 
 
 @torch.inference_mode()
-def batch(model,proc,images,rows,editor):
+def batch(model,proc,images,rows,editor,*,stationary=False):
     tokens = prompt_ids(proc.tokenizer,model.config.image_token_index)
     ids = torch.tensor(tokens,device=model.device)[None].repeat(len(rows),1)
     prep = proc.image_processor
@@ -59,7 +59,11 @@ def batch(model,proc,images,rows,editor):
         editor.start(rows,anchors[0],tokens.index(model.config.image_token_index))
     cache = pre.past_key_values
     del pre,anchors
-    cache.batch_repeat_interleave(BEAMS)
+    if stationary:
+        from .cache import BeamCache
+        cache = BeamCache(cache,BEAMS,64)
+    else:
+        cache.batch_repeat_interleave(BEAMS)
     op = BeamReadout(editor,len(tokens),model.lm_head)
     with model.lm_head.register_forward_hook(op.capture):
         seq = model.generate(input_ids=ids,attention_mask=torch.ones_like(ids),past_key_values=cache,

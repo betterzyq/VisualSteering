@@ -78,3 +78,24 @@ class BeamTests(unittest.TestCase):
         ids = prompt_ids(tok,32000)
         self.assertEqual(ids.count(1),1)
         self.assertEqual(ids.count(32000),576)
+
+    def test_stationary_cache(self):
+        from tokenbeam.cache import BeamCache
+        from transformers import DynamicCache
+        past = DynamicCache()
+        for i in range(3):
+            past.update(torch.randn(2,2,10,8),torch.randn(2,2,10,8),i)
+        fast = BeamCache(past,3,5)
+        past.batch_repeat_interleave(3)
+        for j in range(5):
+            for i in range(3):
+                k,v = torch.randn(2,6,2,1,8)
+                x = past.update(k,v,i)
+                y = fast.update(k,v,i)
+                for a,b in zip(x,y):
+                    self.assertTrue(torch.equal(a,b))
+            parents = torch.tensor([2,1,2,3,3,4])
+            fast.reorder_cache(parents)
+            past.reorder_cache(parents)
+        with self.assertRaises(ValueError):
+            fast.reorder_cache(torch.tensor([3,1,2,0,4,5]))
