@@ -56,3 +56,11 @@ class RepeatTests(unittest.TestCase):
             (f/'0000.json').write_text('[]')
             with self.assertRaises(ValueError):
                 read(f,n=1,manifest='panel')
+
+    def test_class_turnover_preserves_same_label_across_id_status(self):
+        from tokenbench.coverage import turnover
+        before = [{('cat','weak_with_id'):3,('dog','not_weak'):2}]
+        after = [{('cat','weak_without_id'):2,('cow','class_unmapped'):1}]
+        result = turnover(before,after)
+        self.assertEqual(sum(result['removed'].values()),3)
+        self.assertEqual(sum(result['added'].values()),1)
