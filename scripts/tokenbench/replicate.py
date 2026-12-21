@@ -32,7 +32,7 @@ def mount(model,path,name,sig):
     return hook
 
 
-def run(root,old,out):
+def run(root,old,out,*,additional=False):
     sig = stamp()
     require(digest(out/'rows.json')==PANEL and digest(out/'scores.npy')==SCORE,'Frozen panel')
     rows = load(out/'rows.json')
@@ -43,7 +43,7 @@ def run(root,old,out):
     model,proc = load_llava(paths(root)[1],MODEL['model'])
     model.requires_grad_(False)
     upstream = root/'visualsteering-upstream'
-    for name in ARMS:
+    for name in (('restore',) if additional else ARMS):
         t = time.monotonic()
         sub = dict(sig,method=name)
         hook = editor = None
@@ -51,8 +51,9 @@ def run(root,old,out):
             hook = mount(model,upstream/'Revis',name,sub)
         if name=='hullu':
             editor = Hullu(model,upstream/'HulluEdit',sub)
-        if name in ('sphere','suppress'):
-            editor = Editor(model,proc,out,old,'sphere',sub,score_hash=SCORE,restore=name=='sphere')
+        if name in ('sphere','suppress','restore'):
+            editor = Editor(model,proc,out,old,'sphere',sub,score_hash=SCORE,restore=name!='suppress',
+                            suppress=name!='restore')
         folder = out/name
         folder.mkdir()
         save(folder/'started.json',sub)
@@ -77,6 +78,8 @@ def run(root,old,out):
         finally:
             if hook:
                 hook.detach()
+    if additional:
+        return
     save(out/'complete.json',dict(signature=sig,seconds=time.monotonic()-start,
                                   files={n:digest(out/n/'finished.json') for n in ARMS}))
 

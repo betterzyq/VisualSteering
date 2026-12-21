@@ -92,10 +92,11 @@ def select(top,scores,seen,allow,article,vocab,ev,recovered):
 
 
 class Editor:
-    def __init__(self,model,proc,old,out,name,sig,*,score_hash=SCORES,restore=True):
+    def __init__(self,model,proc,old,out,name,sig,*,score_hash=SCORES,restore=True,suppress=True):
         require(name in ('sphere','selective','transfer') and digest(out/'lex.json')==LEX and digest(old/'scores.npy')==score_hash,'Inputs')
         sig.update(lex=LEX,scores=score_hash)
         self.restore = restore
+        self.suppress = suppress
         self.reject = set()
         if name!='sphere':
             gate = out/'abstain.json'
@@ -128,6 +129,8 @@ class Editor:
             if proposal is None:
                 continue
             group,rescue = proposal
+            if not self.suppress and not rescue:
+                continue
             result = solve(self.head,h[j],z[j].float(),group)
             events.append(dict(result,t=t,rescue=rescue,group=group))
             if result['status']=='ok':
