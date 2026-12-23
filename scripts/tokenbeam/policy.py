@@ -87,6 +87,9 @@ class Policy(Editor):
     def propose(self,top,scores,seen,article,vocab,ev,pos):
         return tilt(top,scores,seen,self.allow,article,vocab,ev)
 
+    def permit(self,old,vocab,ev,weights,output):
+        return True
+
     def apply(self,prefix,h,z):
         output = z.clone()
         raw,indices = z.topk(16)
@@ -130,6 +133,9 @@ class Policy(Editor):
                 b = balanced(z[j,group],weights)
             self.stats['attempts']+=1
             new,m = decision(self.head.weight,h[j],z[j],group,b,legacy,self.guard(i))
+            if new is not None and not legacy and not self.permit(top[0],vocab,ev,weights,new):
+                self.stats['replacement_veto']+=1
+                new = None
             if new is None:
                 self.stats['rejected']+=1
                 continue
