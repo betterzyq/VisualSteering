@@ -1,0 +1,324 @@
+{
+  "arms": {
+    "base": {
+      "bad_images": 20,
+      "chair_i": 0.05420560747663551,
+      "chair_s": 0.15625,
+      "eos": 0.0078125,
+      "eos_count": 1,
+      "h": 29,
+      "images": 128,
+      "instances": 360,
+      "mentions": 535,
+      "recall": 0.6444444444444445,
+      "repeated": 46,
+      "repetition": 0.007778153533987149,
+      "token_count": 8190,
+      "tokens": 63.984375,
+      "trigrams": 5914,
+      "true": 232,
+      "words": 48.203125,
+      "words_total": 6170
+    },
+    "protected": {
+      "bad_images": 17,
+      "chair_i": 0.04150943396226415,
+      "chair_s": 0.1328125,
+      "eos": 0.0,
+      "eos_count": 0,
+      "h": 22,
+      "images": 128,
+      "instances": 360,
+      "mentions": 530,
+      "recall": 0.6555555555555556,
+      "repeated": 38,
+      "repetition": 0.0064276048714479025,
+      "token_count": 8192,
+      "tokens": 64.0,
+      "trigrams": 5912,
+      "true": 236,
+      "words": 48.1875,
+      "words_total": 6168
+    },
+    "risk": {
+      "bad_images": 17,
+      "chair_i": 0.03977272727272727,
+      "chair_s": 0.1328125,
+      "eos": 0.0,
+      "eos_count": 0,
+      "h": 21,
+      "images": 128,
+      "instances": 360,
+      "mentions": 528,
+      "recall": 0.65,
+      "repeated": 39,
+      "repetition": 0.006603454114459871,
+      "token_count": 8192,
+      "tokens": 64.0,
+      "trigrams": 5906,
+      "true": 234,
+      "words": 48.140625,
+      "words_total": 6162
+    }
+  },
+  "edits": {
+    "base": {
+      "fixed": 0,
+      "introduced": 0
+    },
+    "protected": {
+      "fixed": 6,
+      "introduced": 3
+    },
+    "risk": {
+      "fixed": 7,
+      "introduced": 4
+    }
+  },
+  "paired": {
+    "protected_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.027754926040733503,
+          0.0011041117811027056
+        ],
+        "delta": -0.012696173514371363
+      },
+      "chair_s": {
+        "ci95": [
+          -0.0703125,
+          0.0234375
+        ],
+        "delta": -0.0234375
+      },
+      "eos": {
+        "ci95": [
+          -0.0234375,
+          0.0
+        ],
+        "delta": -0.0078125
+      },
+      "recall": {
+        "ci95": [
+          -0.011235955056179803,
+          0.03426835781041388
+        ],
+        "delta": 0.011111111111111072
+      },
+      "repetition": {
+        "ci95": [
+          -0.003724160941070517,
+          0.0005141804454460846
+        ],
+        "delta": -0.0013505486625392466
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.046875
+        ],
+        "delta": 0.015625
+      },
+      "words": {
+        "ci95": [
+          -0.28125,
+          0.2578125
+        ],
+        "delta": -0.015625
+      }
+    },
+    "protected_minus_risk": {
+      "chair_i": {
+        "ci95": [
+          -0.004186987549855977,
+          0.008661675833575059
+        ],
+        "delta": 0.0017367066895368766
+      },
+      "chair_s": {
+        "ci95": [
+          -0.0234375,
+          0.0234375
+        ],
+        "delta": 0.0
+      },
+      "eos": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "recall": {
+        "ci95": [
+          0.0,
+          0.01754385964912275
+        ],
+        "delta": 0.005555555555555536
+      },
+      "repetition": {
+        "ci95": [
+          -0.0005195508562982566,
+          -9.213540781169552e-07
+        ],
+        "delta": -0.00017584924301196868
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0
+      },
+      "words": {
+        "ci95": [
+          -0.015625,
+          0.125
+        ],
+        "delta": 0.046875
+      }
+    },
+    "risk_minus_base": {
+      "chair_i": {
+        "ci95": [
+          -0.03068259840278633,
+          0.0006943464459258705
+        ],
+        "delta": -0.01443288020390824
+      },
+      "chair_s": {
+        "ci95": [
+          -0.078125,
+          0.0234375
+        ],
+        "delta": -0.0234375
+      },
+      "eos": {
+        "ci95": [
+          -0.0234375,
+          0.0
+        ],
+        "delta": -0.0078125
+      },
+      "recall": {
+        "ci95": [
+          -0.01939192828562638,
+          0.030555555555555558
+        ],
+        "delta": 0.005555555555555536
+      },
+      "repetition": {
+        "ci95": [
+          -0.003552160558168657,
+          0.0006978730336818441
+        ],
+        "delta": -0.001174699419527278
+      },
+      "tokens": {
+        "ci95": [
+          0.0,
+          0.046875
+        ],
+        "delta": 0.015625
+      },
+      "words": {
+        "ci95": [
+          -0.3361328124999998,
+          0.21875
+        ],
+        "delta": -0.0625
+      }
+    }
+  },
+  "protected_vs_risk": {
+    "changed": 10,
+    "fixed": 1,
+    "hurt": 1
+  },
+  "reference": "1daa5f9abf96fe1409cc735fad07ccabf1e321fed633dd3b0a61245531d4003d",
+  "runs": {
+    "base": {
+      "peak": 25475945472,
+      "seconds": 60.731913555413485,
+      "signature": {
+        "arm": "base",
+        "batch": 8,
+        "beams": 3,
+        "commit": "30264fe97ee672f788cb86525e0ddca29fd5562c",
+        "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+        "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+        "panel": "15dd4fd45b907e249da8e03067773e43bef8185f2f2e20a8c25a39fe772e1fd7",
+        "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+        "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+        "stationary": true
+      },
+      "stats": {}
+    },
+    "protected": {
+      "peak": 25475945472,
+      "seconds": 62.916572231799364,
+      "signature": {
+        "arm": "protected",
+        "batch": 8,
+        "beams": 3,
+        "commit": "11dc518f0b183d85931e33c7b0aff28c43e4772d",
+        "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+        "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+        "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+        "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+        "panel": "15dd4fd45b907e249da8e03067773e43bef8185f2f2e20a8c25a39fe772e1fd7",
+        "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+        "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+        "risk": "e6a6e59a8f4cf30901fdf36429b226f022eda0775ab50b5d66f8877d362ee495",
+        "scores": "153238641ecff1d26c5ff7c80deec40b325f104ee74c5ad312cb1f337bd5cfe2",
+        "stationary": true
+      },
+      "stats": {
+        "accepted": 625,
+        "attempts": 672,
+        "checked_replacements": 64,
+        "context_actions": 143,
+        "kl_sum": 1.071263953445671,
+        "local_change": 219,
+        "max_chord": 0.08000055700540543,
+        "max_drift": 5.7578086853027344e-05,
+        "rejected": 47,
+        "replacement_veto": 47,
+        "unknown_target": 47
+      }
+    },
+    "risk": {
+      "peak": 25475945472,
+      "seconds": 52.27093532681465,
+      "signature": {
+        "arm": "risk",
+        "batch": 8,
+        "beams": 3,
+        "commit": "30264fe97ee672f788cb86525e0ddca29fd5562c",
+        "config": "5a64f60c5246fc5027a359df72a2f4d0024ffcf19ebf5d748c22599864dd1ee0",
+        "config11": "2976e500af533dd453e04d599cc12a695e33a6a33fec889e3091ace6467ca0b0",
+        "context": "4dc5762d774c5365bb38977fc274dcb1b1b8695fe9445fdac6dd99d5775284f3",
+        "lex": "59996a8df526e9844de600bc48680c89975665038ecd27883a7fb5e2110e3d50",
+        "panel": "15dd4fd45b907e249da8e03067773e43bef8185f2f2e20a8c25a39fe772e1fd7",
+        "protocol": "ec1882aa3e413cc3b6847771389ca4a7dd47920b",
+        "protocol11": "3b7e4dddb79fde846db30f3410d48e1bf0af3d12",
+        "risk": "e6a6e59a8f4cf30901fdf36429b226f022eda0775ab50b5d66f8877d362ee495",
+        "scores": "153238641ecff1d26c5ff7c80deec40b325f104ee74c5ad312cb1f337bd5cfe2",
+        "stationary": true
+      },
+      "stats": {
+        "accepted": 549,
+        "attempts": 549,
+        "context_actions": 129,
+        "kl_sum": 0.9401231948004192,
+        "local_change": 212,
+        "max_chord": 0.08000055700540543,
+        "max_drift": 5.7578086853027344e-05,
+        "profiled_images": 104,
+        "resume_commit": "11dc518f0b183d85931e33c7b0aff28c43e4772d",
+        "reused_images": 24
+      }
+    }
+  },
+  "selected": "risk"
+}
