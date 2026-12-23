@@ -71,3 +71,11 @@ class TestCoverage(unittest.TestCase):
         self.assertEqual(counts['groups']['unmapped']['removed_tilt'],1)
         self.assertEqual(counts['new_risk'],2)
         self.assertEqual(counts['shared_new'],1)
+
+    def test_bootstrap_budget(self):
+        from tokencoverage.uncertainty import paired_budget
+        # Each image contributes one low-score alias and one actual error.
+        cases = [(e,risk,True,False,i,label,real) for i in range(3)
+                 for e,risk,label,real in [(-2,0,'car',False),(0,1,'cup',True)]]
+        s = paired_budget(cases,3,np.ones(3,dtype=int),25)
+        self.assertEqual(s['ci95']['confirmed_coverage_delta'],[1.,1.])

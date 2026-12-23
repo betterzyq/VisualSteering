@@ -16,7 +16,7 @@ def summarize(cases):
                 removed=count([r for r in old if not penalty(r[1])]))
 
 
-def audit(prior,model,ev,ids,ref,parsed):
+def opportunities(prior,model,ev,ids,ref,parsed):
     vocab,context = lexical(prior)
     predict = Predictor(model['model'])
     cases = []
@@ -26,4 +26,8 @@ def audit(prior,model,ev,ids,ref,parsed):
             label = model['labels'][str(c)]
             e = v[c]
             cases.append((e,predict.odds(t,c,e,pos,repeat),label not in r['union'],label in r['instances'],i,label,label in parsed[i]))
-    return summarize(cases)
+    return cases
+
+
+def audit(prior,model,ev,ids,ref,parsed):
+    return summarize(opportunities(prior,model,ev,ids,ref,parsed))
