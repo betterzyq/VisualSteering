@@ -25,3 +25,10 @@ python -m tokennative.revis_score "$ROOT" "$N" check
 ```
 
 由 runpy 执行作者入口路径，工作目录切到仓库 utils 让评分器从其默认位置读取 synonyms.txt。预计算向量、层索引及全部干预参数保留作者设置。REVIS 对照无额外的模型 hook。Tilt 通过作者不加载引导向量的入口生成，只在该组接入冻结的 Policy。每步核对作者生成器交给处理器的分数与末层输出逐元素一致。在 HF 扩充的 64 个非原词表槽上屏蔽生成，要求原模型在该位置的首选在 32000 以内。长度为解码文本去除特殊符号后再分词的长度。所有参数与数据路径保存在本地原始配置，公开结果只保留汇总。
+
+复算同长度诊断只读取已经形成摘要的输出。使用同一 REVIS 环境，依次执行以下命令。
+
+```bash
+python -m tokennative.length "$ROOT" "$N" score
+python -m tokennative.length "$ROOT" "$N" check
+```

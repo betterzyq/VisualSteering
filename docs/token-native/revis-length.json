@@ -1,0 +1,44 @@
+{
+  "revis_minus_base": {
+    "base": {
+      "CHAIRi": 0.04304635761589404,
+      "CHAIRs": 0.11
+    },
+    "left_shorter": 98,
+    "mean_tokens": 40.32,
+    "revis": {
+      "CHAIRi": 0.043478260869565216,
+      "CHAIRs": 0.11
+    },
+    "right_shorter": 0,
+    "same_prefix": 94
+  },
+  "tilt_minus_base": {
+    "base": {
+      "CHAIRi": 0.1262002743484225,
+      "CHAIRs": 0.49
+    },
+    "left_shorter": 31,
+    "mean_tokens": 104.35,
+    "right_shorter": 22,
+    "same_prefix": 45,
+    "tilt": {
+      "CHAIRi": 0.09735744089012517,
+      "CHAIRs": 0.41
+    }
+  },
+  "tilt_minus_revis": {
+    "left_shorter": 1,
+    "mean_tokens": 40.23,
+    "revis": {
+      "CHAIRi": 0.043478260869565216,
+      "CHAIRs": 0.11
+    },
+    "right_shorter": 99,
+    "same_prefix": 63,
+    "tilt": {
+      "CHAIRi": 0.035483870967741936,
+      "CHAIRs": 0.08
+    }
+  }
+}
