@@ -1,0 +1,616 @@
+{
+  "combined": {
+    "arms": {
+      "base": {
+        "CHAIRi": 0.05570902394106814,
+        "CHAIRs": 0.168,
+        "Len": 0.5305,
+        "Recall": 0.6210790464240903,
+        "bad": 84,
+        "false_mentions": 121,
+        "instance_hits": 916,
+        "instance_recall": 0.6459802538787024,
+        "instance_total": 1418,
+        "mean_words": 53.05,
+        "mentions": 2172,
+        "union_hits": 990,
+        "union_total": 1594
+      },
+      "hullu": {
+        "CHAIRi": 0.03905160390516039,
+        "CHAIRs": 0.124,
+        "Len": 0.52874,
+        "Recall": 0.6204516938519448,
+        "bad": 62,
+        "false_mentions": 84,
+        "instance_hits": 920,
+        "instance_recall": 0.6488011283497884,
+        "instance_total": 1418,
+        "mean_words": 52.873999999999995,
+        "mentions": 2151,
+        "union_hits": 989,
+        "union_total": 1594
+      },
+      "tilt": {
+        "CHAIRi": 0.04251386321626617,
+        "CHAIRs": 0.136,
+        "Len": 0.53126,
+        "Recall": 0.622961104140527,
+        "bad": 68,
+        "false_mentions": 92,
+        "instance_hits": 933,
+        "instance_recall": 0.657968970380818,
+        "instance_total": 1418,
+        "mean_words": 53.126,
+        "mentions": 2164,
+        "union_hits": 993,
+        "union_total": 1594
+      }
+    },
+    "n": 500,
+    "paired": {
+      "hullu_minus_base": {
+        "chair_i": {
+          "ci95": [
+            -0.026475057387280565,
+            -0.006981886341701915
+          ],
+          "delta": -0.016657420035907755
+        },
+        "chair_s": {
+          "ci95": [
+            -0.07200000000000001,
+            -0.014000000000000012
+          ],
+          "delta": -0.04400000000000001
+        },
+        "instance_recall": {
+          "ci95": [
+            -0.011103786219032663,
+            0.01619726088489699
+          ],
+          "delta": 0.0028208744710860323
+        },
+        "recall": {
+          "ci95": [
+            -0.013506049015441245,
+            0.01200276397686385
+          ],
+          "delta": -0.0006273525721455231
+        },
+        "words": {
+          "ci95": [
+            -0.3999999999999986,
+            0.044000000000004036
+          ],
+          "delta": -0.17599999999999483
+        }
+      },
+      "tilt_minus_base": {
+        "chair_i": {
+          "ci95": [
+            -0.020915028336161923,
+            -0.005466650909940294
+          ],
+          "delta": -0.013195160724801973
+        },
+        "chair_s": {
+          "ci95": [
+            -0.05399999999999999,
+            -0.011999999999999997
+          ],
+          "delta": -0.032
+        },
+        "instance_recall": {
+          "ci95": [
+            0.0,
+            0.02373939081010357
+          ],
+          "delta": 0.011988716502115637
+        },
+        "recall": {
+          "ci95": [
+            -0.01046493073053194,
+            0.013731380550431438
+          ],
+          "delta": 0.0018820577164366803
+        },
+        "words": {
+          "ci95": [
+            -0.07800000000000296,
+            0.22999999999999687
+          ],
+          "delta": 0.07600000000000051
+        }
+      },
+      "tilt_minus_hullu": {
+        "chair_i": {
+          "ci95": [
+            -0.006340362872465668,
+            0.013344585175907897
+          ],
+          "delta": 0.0034622593111057823
+        },
+        "chair_s": {
+          "ci95": [
+            -0.016,
+            0.039999999999999994
+          ],
+          "delta": 0.01200000000000001
+        },
+        "instance_recall": {
+          "ci95": [
+            -0.006378908333698502,
+            0.024647945970292073
+          ],
+          "delta": 0.009167842031029605
+        },
+        "recall": {
+          "ci95": [
+            -0.012706614907501074,
+            0.01781195676819589
+          ],
+          "delta": 0.0025094102885822034
+        },
+        "words": {
+          "ci95": [
+            0.027999999999998693,
+            0.480000000000004
+          ],
+          "delta": 0.25199999999999534
+        }
+      }
+    },
+    "passes": false,
+    "turnover": {
+      "hullu_minus_base": {
+        "added": 35,
+        "changed": 461,
+        "fixed": 40,
+        "introduced": 18,
+        "removed": 72,
+        "union_gained": 60,
+        "union_lost": 61
+      },
+      "tilt_minus_base": {
+        "added": 14,
+        "changed": 221,
+        "fixed": 22,
+        "introduced": 6,
+        "removed": 43,
+        "union_gained": 49,
+        "union_lost": 46
+      },
+      "tilt_minus_hullu": {
+        "added": 51,
+        "changed": 465,
+        "fixed": 22,
+        "introduced": 28,
+        "removed": 43,
+        "union_gained": 72,
+        "union_lost": 68
+      }
+    }
+  },
+  "panel": "f71ac5c59c7a9002e5cb0a538a047abc41296e6dff81b6fb060db199c6bdaf4a",
+  "pilot": {
+    "arms": {
+      "base": {
+        "CHAIRi": 0.07398568019093078,
+        "CHAIRs": 0.21,
+        "Len": 0.5326,
+        "Recall": 0.6033333333333334,
+        "bad": 21,
+        "false_mentions": 31,
+        "instance_hits": 170,
+        "instance_recall": 0.6319702602230484,
+        "instance_total": 269,
+        "mean_words": 53.26,
+        "mentions": 419,
+        "union_hits": 181,
+        "union_total": 300
+      },
+      "hullu": {
+        "CHAIRi": 0.06467661691542288,
+        "CHAIRs": 0.16,
+        "Len": 0.527,
+        "Recall": 0.5766666666666667,
+        "bad": 16,
+        "false_mentions": 26,
+        "instance_hits": 165,
+        "instance_recall": 0.6133828996282528,
+        "instance_total": 269,
+        "mean_words": 52.7,
+        "mentions": 402,
+        "union_hits": 173,
+        "union_total": 300
+      },
+      "tilt": {
+        "CHAIRi": 0.03940886699507389,
+        "CHAIRs": 0.13,
+        "Len": 0.5336,
+        "Recall": 0.6133333333333333,
+        "bad": 13,
+        "false_mentions": 16,
+        "instance_hits": 176,
+        "instance_recall": 0.654275092936803,
+        "instance_total": 269,
+        "mean_words": 53.36,
+        "mentions": 406,
+        "union_hits": 184,
+        "union_total": 300
+      }
+    },
+    "n": 100,
+    "paired": {
+      "hullu_minus_base": {
+        "chair_i": {
+          "ci95": [
+            -0.03666160435060941,
+            0.01777702006586674
+          ],
+          "delta": -0.0093090632755079
+        },
+        "chair_s": {
+          "ci95": [
+            -0.13,
+            0.020000000000000018
+          ],
+          "delta": -0.04999999999999999
+        },
+        "instance_recall": {
+          "ci95": [
+            -0.04577464788732388,
+            0.007407407407407418
+          ],
+          "delta": -0.0185873605947956
+        },
+        "recall": {
+          "ci95": [
+            -0.056783230570691116,
+            0.0
+          ],
+          "delta": -0.026666666666666727
+        },
+        "words": {
+          "ci95": [
+            -1.009999999999998,
+            -0.11999999999999744
+          ],
+          "delta": -0.5599999999999952
+        }
+      },
+      "tilt_minus_base": {
+        "chair_i": {
+          "ci95": [
+            -0.060473424728111874,
+            -0.01146462014260637
+          ],
+          "delta": -0.03457681319585689
+        },
+        "chair_s": {
+          "ci95": [
+            -0.15,
+            -0.010000000000000009
+          ],
+          "delta": -0.07999999999999999
+        },
+        "instance_recall": {
+          "ci95": [
+            0.0,
+            0.04471577183822953
+          ],
+          "delta": 0.022304832713754608
+        },
+        "recall": {
+          "ci95": [
+            -0.018796992481203034,
+            0.03767284828120963
+          ],
+          "delta": 0.009999999999999898
+        },
+        "words": {
+          "ci95": [
+            -0.27025000000000265,
+            0.46000000000000085
+          ],
+          "delta": 0.10000000000000142
+        }
+      },
+      "tilt_minus_hullu": {
+        "chair_i": {
+          "ci95": [
+            -0.05216529998601702,
+            -0.0010229342345625316
+          ],
+          "delta": -0.02526774992034899
+        },
+        "chair_s": {
+          "ci95": [
+            -0.09000000000000001,
+            0.03999999999999998
+          ],
+          "delta": -0.03
+        },
+        "instance_recall": {
+          "ci95": [
+            0.01171875,
+            0.07168492594846826
+          ],
+          "delta": 0.040892193308550207
+        },
+        "recall": {
+          "ci95": [
+            0.006896551724137942,
+            0.06968843691759172
+          ],
+          "delta": 0.036666666666666625
+        },
+        "words": {
+          "ci95": [
+            0.17999999999999972,
+            1.1300000000000026
+          ],
+          "delta": 0.6599999999999966
+        }
+      }
+    },
+    "passes": true,
+    "turnover": {
+      "hullu_minus_base": {
+        "added": 12,
+        "changed": 87,
+        "fixed": 10,
+        "introduced": 5,
+        "removed": 17,
+        "union_gained": 7,
+        "union_lost": 15
+      },
+      "tilt_minus_base": {
+        "added": 2,
+        "changed": 50,
+        "fixed": 10,
+        "introduced": 2,
+        "removed": 17,
+        "union_gained": 9,
+        "union_lost": 6
+      },
+      "tilt_minus_hullu": {
+        "added": 6,
+        "changed": 88,
+        "fixed": 7,
+        "introduced": 4,
+        "removed": 16,
+        "union_gained": 17,
+        "union_lost": 6
+      }
+    }
+  },
+  "remaining": {
+    "arms": {
+      "base": {
+        "CHAIRi": 0.0513405590416429,
+        "CHAIRs": 0.1575,
+        "Len": 0.529975,
+        "Recall": 0.625193199381762,
+        "bad": 63,
+        "false_mentions": 90,
+        "instance_hits": 746,
+        "instance_recall": 0.6492602262837249,
+        "instance_total": 1149,
+        "mean_words": 52.997499999999995,
+        "mentions": 1753,
+        "union_hits": 809,
+        "union_total": 1294
+      },
+      "hullu": {
+        "CHAIRi": 0.03316180674671241,
+        "CHAIRs": 0.115,
+        "Len": 0.5291750000000001,
+        "Recall": 0.6306027820710973,
+        "bad": 46,
+        "false_mentions": 58,
+        "instance_hits": 755,
+        "instance_recall": 0.6570931244560487,
+        "instance_total": 1149,
+        "mean_words": 52.917500000000004,
+        "mentions": 1749,
+        "union_hits": 816,
+        "union_total": 1294
+      },
+      "tilt": {
+        "CHAIRi": 0.04323094425483504,
+        "CHAIRs": 0.1375,
+        "Len": 0.530675,
+        "Recall": 0.625193199381762,
+        "bad": 55,
+        "false_mentions": 76,
+        "instance_hits": 757,
+        "instance_recall": 0.6588337684943429,
+        "instance_total": 1149,
+        "mean_words": 53.0675,
+        "mentions": 1758,
+        "union_hits": 809,
+        "union_total": 1294
+      }
+    },
+    "n": 400,
+    "paired": {
+      "hullu_minus_base": {
+        "chair_i": {
+          "ci95": [
+            -0.02865766252315869,
+            -0.00801714368418841
+          ],
+          "delta": -0.01817875229493049
+        },
+        "chair_s": {
+          "ci95": [
+            -0.075,
+            -0.012499999999999983
+          ],
+          "delta": -0.042499999999999996
+        },
+        "instance_recall": {
+          "ci95": [
+            -0.007887817703768674,
+            0.02290093149947869
+          ],
+          "delta": 0.007832898172323799
+        },
+        "recall": {
+          "ci95": [
+            -0.008744735447521789,
+            0.01956392044701273
+          ],
+          "delta": 0.005409582689335335
+        },
+        "words": {
+          "ci95": [
+            -0.3300625000000051,
+            0.17499999999999716
+          ],
+          "delta": -0.0800000000000054
+        }
+      },
+      "tilt_minus_base": {
+        "chair_i": {
+          "ci95": [
+            -0.015408164577468287,
+            -0.0006346774838437738
+          ],
+          "delta": -0.008109614786807856
+        },
+        "chair_s": {
+          "ci95": [
+            -0.04000000000000001,
+            0.0
+          ],
+          "delta": -0.01999999999999999
+        },
+        "instance_recall": {
+          "ci95": [
+            -0.003626555525024133,
+            0.022867194371152148
+          ],
+          "delta": 0.009573542210618013
+        },
+        "recall": {
+          "ci95": [
+            -0.013107423232150237,
+            0.012913992947826828
+          ],
+          "delta": 0.0
+        },
+        "words": {
+          "ci95": [
+            -0.09499999999999886,
+            0.2350625000000054
+          ],
+          "delta": 0.07000000000000028
+        }
+      },
+      "tilt_minus_hullu": {
+        "chair_i": {
+          "ci95": [
+            -0.00024659244475175215,
+            0.02086309456321626
+          ],
+          "delta": 0.010069137508122633
+        },
+        "chair_s": {
+          "ci95": [
+            -0.007500000000000007,
+            0.052500000000000005
+          ],
+          "delta": 0.022500000000000006
+        },
+        "instance_recall": {
+          "ci95": [
+            -0.015625,
+            0.019014869320957507
+          ],
+          "delta": 0.0017406440382942145
+        },
+        "recall": {
+          "ci95": [
+            -0.022256362045762156,
+            0.011309019663200378
+          ],
+          "delta": -0.005409582689335335
+        },
+        "words": {
+          "ci95": [
+            -0.10999999999999943,
+            0.40749999999999886
+          ],
+          "delta": 0.15000000000000568
+        }
+      }
+    },
+    "passes": false,
+    "turnover": {
+      "hullu_minus_base": {
+        "added": 23,
+        "changed": 374,
+        "fixed": 30,
+        "introduced": 13,
+        "removed": 55,
+        "union_gained": 53,
+        "union_lost": 46
+      },
+      "tilt_minus_base": {
+        "added": 12,
+        "changed": 171,
+        "fixed": 12,
+        "introduced": 4,
+        "removed": 26,
+        "union_gained": 40,
+        "union_lost": 40
+      },
+      "tilt_minus_hullu": {
+        "added": 45,
+        "changed": 377,
+        "fixed": 15,
+        "introduced": 24,
+        "removed": 27,
+        "union_gained": 55,
+        "union_lost": 62
+      }
+    }
+  },
+  "runs": {
+    "base": {
+      "evaluated": "933be76180151def77518b7b78e2ad83f5fcf87362e958085823412e9e788f17",
+      "generated": "0ccaeba82f7d5c73562eb2dca2a8c3eef60788b40bd16cec41812645d1d5ee4e",
+      "steps": {
+        "seconds": 1178.869827825576,
+        "tokens": 31976
+      }
+    },
+    "hullu": {
+      "evaluated": "e597e93460594e8e039f8d9748fc20b4882fd4c3cd35042ad554945b3a31a48c",
+      "generated": "fe7092fc87411fbbc56c0bb5219eaea9e71f895724fb118a3721c0180e826e6a"
+    },
+    "tilt": {
+      "evaluated": "6dc73ba24278dbf2619ce88dc55607208f2726f1b383f150388d1463a599b69f",
+      "generated": "c1b67bf7ccf8b47ed15eb1f7e51e445037bb79957a8db162fd675933547daf0a",
+      "steps": {
+        "accepted": 1829,
+        "attempts": 1829,
+        "context_actions": 333,
+        "local_change": 803,
+        "seconds": 1217.2516866568476,
+        "tokens": 31980
+      }
+    }
+  },
+  "scorer": {
+    "annotations": "031296bbc80c45a1d1f76bf9a90ead27e94e99ec629208449507a4917a3bf009",
+    "cache": "92c9ca5b3b5252f993d7f1304e496f06df61ee4cd8e3d43bb68a312fb98e123f",
+    "deco": "162c462c9058c6ac91ca134ce8dbde215218b87ff67cc0fadc88de60e5991d14",
+    "images": 123287,
+    "wrapper": "2f06e33983d49c09e1dc9f14f634fc5d9f138995f4bf79b14331b75df7331421"
+  },
+  "source": "6bc38b2a89dcae5be5681b949bf2b1272ad291d4"
+}
