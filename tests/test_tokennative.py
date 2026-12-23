@@ -88,3 +88,20 @@ class NativeTests(unittest.TestCase):
         from tokennative.revis_run import missing
         with self.assertRaises(RuntimeError):
             missing('unused')
+
+    def test_zero_threshold_keeps_prior_positive_rules(self):
+        from tokennative.threshold import centered
+        from tokenbeam.policy import tilt
+        values = centered([-.25,3.,1.,-4.,0.])
+        args = ([4,5,6,7,8],[6.,5.,4.,3.,2.],set(),{4,5,6,7,8},False,
+                {t:t-4 for t in range(4,9)},values)
+        self.assertEqual(tilt(*args)[1],[-.25,1.5,0.,-3.,0.])
+
+    def test_threshold_net_improvement_cannot_hide_more_spoiled_images(self):
+        from tokennative.threshold import eligible
+        arms = dict(tilt=dict(chair_i=.05,chair_s=.16,recall=.64),
+                    zero=dict(chair_i=.04,chair_s=.15,recall=.64))
+        turns = dict(tilt=dict(introduced=3),zero=dict(introduced=4))
+        self.assertFalse(eligible(arms,turns))
+        turns['zero']['introduced'] = 3
+        self.assertTrue(eligible(arms,turns))
