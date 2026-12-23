@@ -53,7 +53,7 @@ def verify_panel(prior,out):
     return lookup
 
 
-def run(repo,prior,out,arm,limit=500):
+def run(repo,prior,out,arm,limit=500,*,policy_factory=None):
     verify(repo)
     check(arm in ('base','tilt') and limit in (2,500),'Mode')
     import transformers
@@ -84,7 +84,7 @@ def run(repo,prior,out,arm,limit=500):
             if arm=='tilt':
                 for phase in SCORES:
                     signatures[phase] = {}
-                    self.policies[phase] = Policy(self.model,self,prior,prior/phase,'tilt',signatures[phase])
+                    self.policies[phase] = (policy_factory or Policy)(self.model,self,prior,prior/phase,'tilt',signatures[phase])
 
         def generate(self,prompt,image,max_new_tokens=None):
             try:

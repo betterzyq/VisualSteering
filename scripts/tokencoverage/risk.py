@@ -105,9 +105,9 @@ def penalty(r):
 
 
 class RiskPolicy(Policy):
-    def __init__(self,model,proc,folder,work,name,sig):
+    def __init__(self,model,proc,folder,work,name,sig,*,risk_file=None):
         super().__init__(model,proc,folder,work,name,sig)
-        f = work.parent/'risk.json'
+        f = risk_file if risk_file is not None else work.parent/'risk.json'
         self.predict = Predictor(load(f)['model'])
         sig['risk'] = digest(f)
 
