@@ -68,3 +68,23 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(result['turnover']['tilt_minus_hullu']['fixed'],2)
         self.assertAlmostEqual(result['arms']['hullu']['CHAIRi'],2/3)
         self.assertEqual(result['paired']['tilt_minus_base']['recall']['delta'],.25)
+
+    def test_single_prefix_tilt_keeps_original_vocabulary(self):
+        from tokennative.revis_run import GreedyTilt
+        editor = Recorder()
+        op = GreedyTilt(2,editor)
+        for step in range(3):
+            states = torch.randn(1,1,12)
+            scores = torch.zeros(1,1,32064)
+            scores[0,0,5] = 3
+            op.capture(None,(states,),scores)
+            ids = torch.tensor([[6,7]+[5]*step])
+            new = op(ids,scores[:,0])
+            self.assertEqual(new.argmax(),5)
+            self.assertTrue(torch.isneginf(new[:,32000:]).all())
+            self.assertEqual(editor.calls[-1][0].tolist(),[[5]*step])
+
+    def test_unrelated_import_never_performs_an_evaluation(self):
+        from tokennative.revis_run import missing
+        with self.assertRaises(RuntimeError):
+            missing('unused')
