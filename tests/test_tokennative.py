@@ -41,3 +41,30 @@ class NativeTests(unittest.TestCase):
             op(torch.zeros(3,5),x[:,0].log_softmax(-1))
         with self.assertRaises(ValueError):
             op.capture(None,(x,),x)
+
+    def test_joint_win_requires_same_baseline(self):
+        from tokennative.analyze import passes
+        ref = dict(CHAIRi=.05,CHAIRs=.18,Recall=.62)
+        for field in ref:
+            x = dict(CHAIRi=.04,CHAIRs=.16,Recall=.64)
+            self.assertTrue(passes(x,ref))
+            x[field] = ref[field]
+            self.assertFalse(passes(x,ref))
+
+    def test_official_object_and_sentence_counts(self):
+        from tokennative.analyze import partition,counts
+        import numpy as np
+        def row(good,caption):
+            words = ['person']+(['dog'] if good else ['cat','cat'])
+            return dict(mscoco_gt_words=['person','dog'],mscoco_generated_words=words,
+                        mscoco_hallucinated_words=[] if good else [['cat','cat']]*2,
+                        words=words,caption=caption)
+        bad,good = row(False,'x'),row(True,'y')
+        arms = {'base':[good,bad],'hullu':[bad,bad],'tilt':[good,good]}
+        data = {k:np.stack([counts(i) for i in v]) for k,v in arms.items()}
+        result = partition(data,data,arms,slice(None))
+        self.assertTrue(result['passes'])
+        self.assertEqual(result['turnover']['tilt_minus_hullu']['removed'],4)
+        self.assertEqual(result['turnover']['tilt_minus_hullu']['fixed'],2)
+        self.assertAlmostEqual(result['arms']['hullu']['CHAIRi'],2/3)
+        self.assertEqual(result['paired']['tilt_minus_base']['recall']['delta'],.25)
