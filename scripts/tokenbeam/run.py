@@ -5,9 +5,6 @@ import time
 from PIL import Image
 import torch
 from transformers import LogitsProcessorList
-from llava_runtime import load_llava
-from evidence.collect import square
-from tokenbench.replicate import mount
 from . import ARMS,AUX,stamp,digest,require,save,load,MODEL,source,paths,PROMPT
 
 BEAMS = 3
@@ -45,6 +42,7 @@ class BeamReadout:
 
 @torch.inference_mode()
 def batch(model,proc,images,rows,editor,*,stationary=False):
+    from evidence.collect import square
     tokens = prompt_ids(proc.tokenizer,model.config.image_token_index)
     ids = torch.tensor(tokens,device=model.device)[None].repeat(len(rows),1)
     prep = proc.image_processor
@@ -80,6 +78,9 @@ def batch(model,proc,images,rows,editor,*,stationary=False):
 
 
 def run(root,out,phase,names):
+    from llava_runtime import load_llava
+    from tokenbench.replicate import mount
+    from evidence.collect import square
     signature = stamp()
     work = out/phase
     data = load(work/'prepare.json')
