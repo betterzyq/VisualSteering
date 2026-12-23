@@ -1,0 +1,38 @@
+{
+  "combined": {
+    "fixed": {
+      "both": 16,
+      "exploratory_p": 0.0014309063553810122,
+      "neither": 38,
+      "other_only": 24,
+      "tilt_only": 6,
+      "total": 84
+    },
+    "introduced": {
+      "both": 2,
+      "exploratory_p": 0.01181793212890625,
+      "neither": 394,
+      "other_only": 16,
+      "tilt_only": 4,
+      "total": 416
+    }
+  },
+  "remaining": {
+    "fixed": {
+      "both": 9,
+      "exploratory_p": 0.0002771615982055664,
+      "neither": 30,
+      "other_only": 21,
+      "tilt_only": 3,
+      "total": 63
+    },
+    "introduced": {
+      "both": 1,
+      "exploratory_p": 0.03515625,
+      "neither": 321,
+      "other_only": 12,
+      "tilt_only": 3,
+      "total": 337
+    }
+  }
+}

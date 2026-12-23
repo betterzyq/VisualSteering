@@ -38,3 +38,12 @@ python -m tokennative.analyze "$D" "$N" check
 ```
 
 计分缓存可在生成期间由 CPU 构造。缓存只进入评测进程，包含 COCO 2014 训练及验证的全量实例和参考描述。原生评测命令逐组运行两次，验证作者生成的完整评测 JSON 相同。主 Recall 为 DeCo 的逐图去重实例与参考文本并集的全局命中比例。另以相同词形解析只对实例类别统计一次。区间采用种子 1219，按图配对自举 10,000 次，以重采样后的总计数求比值。历史 500 张面板含先导 100 张，后 400 张也已在上轮使用。
+
+事后分组图在仓库内执行以下命令。两项条件检查只检验完整生成的物体幻觉状态。条件组检验未校正多次比较。
+
+```bash
+python -m tokennative.diagnose "$N" score
+python -m tokennative.diagnose "$N" check
+cp "$N/diagnostic.json" docs/token-native/diagnostic.json
+python -m tokennative.plot docs/token-native
+```

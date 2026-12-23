@@ -105,3 +105,15 @@ class NativeTests(unittest.TestCase):
         self.assertFalse(eligible(arms,turns))
         turns['zero']['introduced'] = 3
         self.assertTrue(eligible(arms,turns))
+
+    def test_initial_status_defines_the_denominator(self):
+        import numpy as np
+        from tokennative.diagnose import compare
+        bad = np.array([True,True,False,False,False])
+        status = compare(bad,np.array([False,True,False,True,False]),
+                             np.array([True,True,False,True,True]))
+        self.assertEqual(status['fixed']['total'],2)
+        self.assertEqual(status['introduced']['total'],3)
+        self.assertEqual(status['fixed']['tilt_only'],1)
+        self.assertEqual(status['introduced']['other_only'],1)
+        self.assertEqual(status['introduced']['both'],1)
