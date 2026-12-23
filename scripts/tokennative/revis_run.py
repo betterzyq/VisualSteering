@@ -71,7 +71,7 @@ def encode(root,work):
     encode(root,work,e,work)
 
 
-def tilt_cli(code,prior,work,rows):
+def tilt_cli(code,prior,work,rows,policy_factory=None):
     from tokenbeam.policy import Policy
     from tokenbeam.run import CONTEXT
     from transformers import LlavaForConditionalGeneration as LLaVA,LogitsProcessorList,AutoProcessor
@@ -84,7 +84,7 @@ def tilt_cli(code,prior,work,rows):
         nonlocal policy
         try:
             if policy is None:
-                policy = Policy(model,processor,prior,work,'tilt',{})
+                policy = (policy_factory or Policy)(model,processor,prior,work,'tilt',{})
             check(kwargs['max_new_tokens']==512 and kwargs['do_sample'] is False and
                   'logits_processor' not in kwargs and not args,'Author generation settings')
             row = rows[len(trace)]
@@ -104,12 +104,14 @@ def tilt_cli(code,prior,work,rows):
     return dict(tokens_with_eos=sum(trace),stats=policy.stats)
 
 
-def run(root,prior,out,arm):
+def run(root,prior,out,arm,*,policy_factory=None):
     repo = root/'visualsteering-upstream/Revis'
     verify_revis(repo)
     work = out/'revis'
     rows = panel(work)
-    if arm!='imports':
+    if policy_factory is not None:
+        check(arm=='tilt','Only apply custom steering to our own arm')
+    elif arm!='imports':
         check(not load(out/'report.json')['combined']['passes'],'HulluEdit comparison already won')
     if arm=='encode':
         return encode(root,work)
@@ -130,7 +132,7 @@ def run(root,prior,out,arm):
     start = time.monotonic()
     extra = {}
     if arm=='tilt':
-        extra = tilt_cli(code,prior,work,rows)
+        extra = tilt_cli(code,prior,work,rows,policy_factory)
     else:
         runpy.run_path(str(code),run_name='__main__')
     pred, = folder.glob('chair/*/chair_captions.jsonl')
