@@ -1,0 +1,9 @@
+protocol,images,arm,false_mentions,mentions,bad_images,CHAIRi_pct,CHAIRs_pct,DeCo_union_recall_pct,instance_recall_pct,mean_length,length_unit
+HulluEdit,500,base,121,2172,84,5.570902,16.8,62.107905,64.598025,53.05,DeCo words
+HulluEdit,500,fixed,92,2164,68,4.251386,13.6,62.29611,65.796897,53.126,DeCo words
+HulluEdit,500,hullu,84,2151,62,3.90516,12.4,62.045169,64.880113,52.874,DeCo words
+HulluEdit,500,tilt,79,2137,58,3.696771,11.6,62.421581,66.008463,53.124,DeCo words
+REVIS,100,base,95,747,49,12.717537,49.0,,85.714286,108.51,HF tokens
+REVIS,100,fixed,70,729,41,9.602195,41.0,,86.046512,106.99,HF tokens
+REVIS,100,revis,13,299,11,4.347826,11.0,,56.478405,40.32,HF tokens
+REVIS,100,tilt,74,698,40,10.601719,40.0,,81.727575,107.63,HF tokens
