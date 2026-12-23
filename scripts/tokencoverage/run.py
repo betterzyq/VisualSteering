@@ -9,7 +9,6 @@ from tokenbeam import stamp,require,digest,save,load,paths,source,MODEL
 from tokenbeam.run import batch,BATCH,CONTEXT
 from tokenbeam.policy import Policy
 from tokenbeam.score import records
-from tokenbench.replicate import PANEL,SCORE
 from .panel import SIZES
 
 
@@ -20,10 +19,7 @@ def run(root,prior,work,phase,arms):
     manifest = digest(work/'rows.json')
     require(digest(prior/'context.json')==CONTEXT and
             digest(work/'scores.npy')==load(work/'vision.json')['scores'],'Model inputs')
-    if phase=='dev':
-        require(manifest==PANEL and digest(work/'scores.npy')==SCORE,'Development inputs')
-    else:
-        require(len(rows)==SIZES[phase] and manifest==load(work/'prepare.json')['rows'],'Training sample')
+    require(len(rows)==SIZES[phase] and manifest==load(work/'prepare.json')['rows'],'Training sample')
     for i,r in enumerate(rows):
         require(set(r)=={'image','idx','block','sha'} and r['idx']==i and
                 r['image'].startswith('train2014/') and digest(source(work,r))==r['sha'],'Images only')

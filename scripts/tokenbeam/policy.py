@@ -84,6 +84,9 @@ class Policy(Editor):
     def mapping(self,t):
         return self.vocab if self.name in ('sphere','no_context') else self.vocab | self.context.get(t,{})
 
+    def propose(self,top,scores,seen,article,vocab,ev,pos):
+        return tilt(top,scores,seen,self.allow,article,vocab,ev)
+
     def apply(self,prefix,h,z):
         output = z.clone()
         raw,indices = z.topk(16)
@@ -117,7 +120,7 @@ class Policy(Editor):
                 parents[key] = (count+1,recovered or rescue,seen)
                 b = transport(self.head.weight[group].float()@h[j].float())
             else:
-                action = tilt(top,scores,seen,self.allow,article,vocab,ev)
+                action = self.propose(top,scores,seen,article,vocab,ev,len(ids))
                 if action is None:
                     continue
                 group,weights = action
