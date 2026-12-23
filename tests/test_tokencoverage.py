@@ -63,3 +63,11 @@ class TestCoverage(unittest.TestCase):
         for k,v in [('fixed',8),('introduced',4)]:
             alt = dict(changes,risk_minus_base={**changes['risk_minus_base'],k:v})
             self.assertFalse(gate(arms,alt))
+
+    def test_pair_changes(self):
+        from tokencoverage.pairs import compare
+        counts = compare({1:'risk_only'},{1,2},{1,3},{2,3,4})
+        self.assertEqual(counts['groups']['risk_only']['removed_risk'],1)
+        self.assertEqual(counts['groups']['unmapped']['removed_tilt'],1)
+        self.assertEqual(counts['new_risk'],2)
+        self.assertEqual(counts['shared_new'],1)

@@ -10,6 +10,7 @@ from tokenbeam.components import turnover
 from tokenbeam.score import records
 from .panel import SIZES
 from .audit import audit
+from .pairs import breakdown
 
 
 def gate(arms,changes):
@@ -28,7 +29,7 @@ def evaluate(root,stage,prior,work,n,panel):
     model = work.parent/'risk.json'
     stats = dict(arms={},runs={},changes={},audit={},panel=panel,
                  reference_hash=digest(work/'references.json'),risk=digest(model))
-    table,streams,hits = {},{},{}
+    table,streams,hits,classes = {},{},{},{}
     for name in ('base','tilt','risk'):
         seq,meta = records(work,name)
         require(meta['signature']['batch']==8 and meta['signature']['stationary'],'Batch controls')
@@ -40,6 +41,7 @@ def evaluate(root,stage,prior,work,n,panel):
         streams[name] = seq
         hits[name] = [h for _,h in data]
         parsed = [set(parse(tok.decode(s,skip_special_tokens=True).strip())[1]) for s in seq]
+        classes[name] = parsed
         table[name] = np.stack([v for v,_ in data])
         counts = totals(table[name])
         counts['union_hits'] = sum(len(p.intersection(r['union'])) for p,r in zip(parsed,refs))
@@ -49,6 +51,7 @@ def evaluate(root,stage,prior,work,n,panel):
         stats['arms'][name] = counts
         stats['runs'][name] = meta
         stats['audit'][name] = audit(prior,load(model),np.load(work/'scores.npy'),seq,refs,parsed)
+    stats['errors'] = breakdown(prior,load(model),np.load(work/'scores.npy'),streams['base'],refs,classes)
     pairs = [('risk','tilt'),('tilt','base'),('risk','base')]
     stats['paired'] = paired(table,np.arange(n),pairs=pairs)
     for new,old in pairs:
