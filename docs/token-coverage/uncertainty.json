@@ -1,0 +1,60 @@
+{
+  "audit": {
+    "added": {
+      "confirmed_pairs": 13,
+      "images": 12,
+      "instances": 18,
+      "n": 40,
+      "unsupported": 14
+    },
+    "all": {
+      "confirmed_pairs": 33,
+      "images": 39,
+      "instances": 747,
+      "n": 856,
+      "unsupported": 59
+    },
+    "matched": {
+      "confirmed_pairs": 25,
+      "images": 32,
+      "instances": 13,
+      "n": 70,
+      "unsupported": 44
+    },
+    "old": {
+      "confirmed_pairs": 17,
+      "images": 27,
+      "instances": 8,
+      "n": 70,
+      "unsupported": 40
+    },
+    "removed": {
+      "confirmed_pairs": 0,
+      "images": 0,
+      "instances": 0,
+      "n": 6,
+      "unsupported": 0
+    },
+    "risk": {
+      "confirmed_pairs": 30,
+      "images": 36,
+      "instances": 26,
+      "n": 104,
+      "unsupported": 54
+    }
+  },
+  "bootstrap": {
+    "ci95": {
+      "confirmed_coverage_delta": [
+        0.041666666666666664,
+        0.2972972972972973
+      ],
+      "instance_flags_per_image_delta": [
+        -0.004166666666666667,
+        0.041666666666666664
+      ]
+    },
+    "replicates": 10000
+  },
+  "pairs": 44
+}

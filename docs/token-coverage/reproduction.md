@@ -32,3 +32,11 @@ python -m tokencoverage.uncertainty "$ROOT" "$S" "$D" "$W" check
 若第一批通过，将 phase 改成 confirm，复用同一个 T，从设置 W 开始执行。程序检查门限并排除 fresh 图片。运行中只用冻结的视觉分数和风险系数。生成与评分互相隔离，本次原模型和 Tilt 的生成开始于风险拟合完成前，使用独立进程。参考类别表在 CPU 上提前构建，推理代码不读取它。原版 Tilt 分支只是将原函数调用封装为可覆盖的 propose 方法。相同种子不能保证跨硬件逐位复现。训练产物含提交签名，重建于不同提交时文件摘要会变化。
 
 评分阶段使用作者 CHAIR 解析函数与 train2014 标注重建支持集合，实例召回只计算每图出现过的不同实例类别。配对区间固定抽图 10,000 次。额外的等数量比较在每次重抽后重新计算 K 并排序，对错误按图像类别去重，重复抽到同一图片则按抽到次数计权。该分析为探索性分析，未做多重比较校正。
+
+事后核对三组回答的幻觉状态交集，并绘制计数图。
+
+```bash
+python -m tokencoverage.changes "$ROOT" "$S" "$W" score
+python -m tokencoverage.changes "$ROOT" "$S" "$W" check
+python -m tokencoverage.plot "$W"
+```

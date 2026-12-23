@@ -1,0 +1,39 @@
+{
+  "changed": {
+    "001": {
+      "first_difference_second_half": 1,
+      "lost_instance": 1,
+      "lost_supported": 2,
+      "n": 2,
+      "new_unsupported": 2
+    },
+    "010": {
+      "first_difference_second_half": 0,
+      "lost_instance": 0,
+      "lost_supported": 0,
+      "n": 1,
+      "new_unsupported": 0
+    },
+    "110": {
+      "first_difference_second_half": 4,
+      "lost_instance": 1,
+      "lost_supported": 1,
+      "n": 5,
+      "new_unsupported": 0
+    }
+  },
+  "state_order": [
+    "base",
+    "tilt",
+    "risk"
+  ],
+  "states": {
+    "000": 201,
+    "001": 2,
+    "010": 1,
+    "011": 3,
+    "100": 8,
+    "110": 5,
+    "111": 20
+  }
+}

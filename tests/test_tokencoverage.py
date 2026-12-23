@@ -79,3 +79,12 @@ class TestCoverage(unittest.TestCase):
                  for e,risk,label,real in [(-2,0,'car',False),(0,1,'cup',True)]]
         s = paired_budget(cases,3,np.ones(3,dtype=int),25)
         self.assertEqual(s['ci95']['confirmed_coverage_delta'],[1.,1.])
+
+    def test_conditional_changes(self):
+        from tokencoverage.changes import analyze
+        labels = [dict(union=['cat'],instances=['cat'])]*3
+        streams = [[['cat'],['dog'],['dog']],[['cat'],['cat'],['dog']],[['dog'],['cat'],['cat']]]
+        result = analyze(labels,streams,lambda x:x,lambda x:(None,x))
+        self.assertEqual(result['states'],{'001':1,'100':1,'110':1})
+        self.assertEqual(result['changed']['001']['lost_instance'],1)
+        self.assertEqual(result['changed']['110']['new_unsupported'],0)
