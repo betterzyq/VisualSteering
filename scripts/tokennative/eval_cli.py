@@ -17,7 +17,7 @@ def caption_rows(file,prior):
 
 
 def run(repo,prior,out,arm,repeat):
-    check(arm in ('base','hullu','tilt'),'Arm')
+    check(arm in ('base','hullu','tilt','revis'),'Arm')
     verify(repo)
     setup = load(out/'setup.json')
     check(digest(out/'paths.yaml')==setup['paths'] and

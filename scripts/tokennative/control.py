@@ -53,9 +53,10 @@ def verify_panel(prior,out):
     return lookup
 
 
-def run(repo,prior,out,arm,limit=500,*,policy_factory=None):
+def run(repo,prior,out,arm,limit=500,*,policy_factory=None,intervention=None):
     verify(repo)
-    check(arm in ('base','tilt') and limit in (2,500),'Mode')
+    check(arm in ('base','tilt','revis') and limit in (2,500),'Mode')
+    check((arm=='revis')==(intervention is not None),'Intervention adapter')
     import transformers
     from hulluedit.eval import generate_chair_captions as cli
     from tokenbeam.policy import Policy
@@ -81,6 +82,9 @@ def run(repo,prior,out,arm,limit=500,*,policy_factory=None):
             check(hashlib.sha256(json.dumps(vocab).encode()).hexdigest()==TOKENS,'Token IDs')
             check(self.model.lm_head.weight.shape==(32000,4096),'Readout shape')
             self.policies = {}
+            if intervention is not None:
+                intervention.attach(self.model)
+                signatures[arm] = intervention.settings
             if arm=='tilt':
                 for phase in SCORES:
                     signatures[phase] = {}
@@ -115,6 +119,8 @@ def run(repo,prior,out,arm,limit=500,*,policy_factory=None):
                         with self.model.lm_head.register_forward_hook(op.capture):
                             return original(ids,logits_processor=transformers.LogitsProcessorList([op]),**options)
                     stack.enter_context(patch.object(self.model,'generate',generate))
+                if intervention is not None:
+                    stack.enter_context(intervention.trace(self.model,trial))
                 result = super().generate(prompt,image,max_new_tokens)
                 check(not result['certs'] and result['text'].strip() and 0<len(result['tokens'])<=64,'Native stop')
                 if arm=='tilt':
