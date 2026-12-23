@@ -46,15 +46,15 @@ def passes(new,other):
     return new['CHAIRi']<other['CHAIRi'] and new['CHAIRs']<other['CHAIRs'] and new['Recall']>other['Recall']
 
 
-def partition(table,inst,items,interval):
+def partition(table,inst,items,interval,*,arms=ARMS,pairs=PAIRS):
     a = {k:v[interval] for k,v in table.items()}
     b = {k:v[interval] for k,v in inst.items()}
     n = len(a['base'])
-    scores = {k:performance(a[k],b[k]) for k in ARMS}
-    boot = paired(a,np.arange(n),pairs=PAIRS)
-    iboot = paired(b,np.arange(n),pairs=PAIRS)
+    scores = {k:performance(a[k],b[k]) for k in arms}
+    boot = paired(a,np.arange(n),pairs=pairs)
+    iboot = paired(b,np.arange(n),pairs=pairs)
     result = dict(n=n,arms=scores,passes=passes(scores['tilt'],scores['hullu']),paired={},turnover={})
-    for left,right in PAIRS:
+    for left,right in pairs:
         key = left+'_minus_'+right
         result['paired'][key] = {k:boot[key][k] for k in ('chair_i','chair_s','recall','words')}
         result['paired'][key]['instance_recall'] = iboot[key]['recall']
@@ -80,12 +80,12 @@ def partition(table,inst,items,interval):
     return result
 
 
-def analyze(prior,out):
+def analyze(prior,out,*,arms=ARMS,pairs=PAIRS):
     work = out/'scoring'
     table,inst,items = {},{},{}
     summary = dict(source=load(out/'setup.json')['source'],panel=load(out/'setup.json')['panel'],
                    scorer=load(work/'receipt.json'),runs={})
-    for arm in ARMS:
+    for arm in arms:
         file = work/(arm+'.json')
         target = out/(arm+'.jsonl')
         receipts = load(work/(arm+'.done.json'))
@@ -113,7 +113,7 @@ def analyze(prior,out):
             summary['runs'][arm]['steps'] = {k:sum(s[k] for s in steps) for k in
                 ('tokens','seconds','attempts','accepted','local_change','context_actions') if k in steps[0]}
     for name,idx in [('combined',slice(None)),('pilot',slice(0,100)),('remaining',slice(100,None))]:
-        summary[name] = partition(table,inst,items,idx)
+        summary[name] = partition(table,inst,items,idx,arms=arms,pairs=pairs)
     return summary
 
 
