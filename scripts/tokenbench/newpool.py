@@ -44,7 +44,7 @@ def exclusions(root,stage,e):
     return ids,hashes
 
 
-def prepare(root,stage,e,old,out,archive):
+def prepare(root,stage,e,old,out,archive,*,n=N,seed=SEED,exclude=None):
     sig = stamp()
     require(digest(stage/'pool.json')==POOL and digest(e/'fit.json')==FIT and digest(old/'lex.json')==LEX,'Fit')
     require(digest(e/'study.json')==load(e/'vision.json')['study'] and
@@ -55,12 +55,12 @@ def prepare(root,stage,e,old,out,archive):
     require(spec['revision']==REVISION,'Model revision')
     for f,sha in spec['shards'].items():
         require(digest(paths(root)[1]/f)==sha,'Shard')
-    excluded,hashes = exclusions(root,stage,e)
+    excluded,hashes = exclusions(root,stage,e) if exclude is None else exclude
     raw = annotation(root,stage,'instances')
     names = {a['id']:'train2014/'+a['file_name'] for a in raw['images']}
     pool = sorted({a['image_id'] for a in raw['annotations']}-excluded)
     del raw
-    random.Random(SEED).shuffle(pool)
+    random.Random(seed).shuffle(pool)
     require(archive.name=='train2014.zip','Training images')
     (out/'1/images/train2014').mkdir(parents=True)
     rows = []
@@ -78,12 +78,12 @@ def prepare(root,stage,e,old,out,archive):
                 f.write(data)
             rows.append(row)
             hashes.add(sha)
-            if len(rows)==N:
+            if len(rows)==n:
                 break
-    require(len(rows)==N and len(hashes)==before+N,'Overlap')
+    require(len(rows)==n and len(hashes)==before+n,'Overlap')
     save(out/'rows.json',rows)
     meta = dict(signature=sig,rows=digest(out/'rows.json'),excluded_ids=len(excluded),excluded_hashes=before,
-                candidates=len(pool),n=N,seed=SEED,model=REVISION,lex=LEX,detector=FIT)
+                candidates=len(pool),n=n,seed=seed,model=REVISION,lex=LEX,detector=FIT)
     save(out/'prepare.json',meta)
     print(meta,flush=True)
 
