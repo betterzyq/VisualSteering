@@ -13,7 +13,7 @@ from .panel import SIZES
 
 
 @torch.inference_mode()
-def run(root,prior,work,phase,arms,*,size=None,custom=None):
+def run(root,prior,work,phase,arms,*,size=None,custom=None,resume=False):
     sig = stamp()
     rows = load(work/'rows.json')
     manifest = digest(work/'rows.json')
@@ -31,6 +31,10 @@ def run(root,prior,work,phase,arms,*,size=None,custom=None):
     custom = custom or {}
     for name in arms:
         require(name in ('base','tilt','risk') or name in custom,'Unknown method')
+        dest = work/name
+        if resume and (dest/'finished.json').is_file():
+            records(work,name)
+            continue
         t = time.monotonic()
         meta = dict(sig,arm=name,panel=manifest,batch=BATCH,beams=3,stationary=True)
         editor = None
@@ -41,23 +45,37 @@ def run(root,prior,work,phase,arms,*,size=None,custom=None):
             editor = RiskPolicy(model,proc,prior,work,name,meta)
         if name in custom:
             editor = custom[name](model,proc,prior,work,name,meta)
-        dest = work/name
-        dest.mkdir()
-        save(dest/'started.json',meta)
+        dest.mkdir(exist_ok=resume)
+        receipt = dest/'started.json'
+        if resume and receipt.exists():
+            saved = load(receipt)
+            require(dict(saved,commit=sig['commit'])==meta,'Mismatched resume manifest')
+            meta = saved
+        else:
+            save(receipt,meta)
         files = {}
+        reused = 0
         for start in range(0,len(rows),BATCH):
+            f = dest/f'{start:04d}.json'
+            if resume and f.exists():
+                require(start==reused and len(load(f))==min(BATCH,len(rows)-start),'Partial batch')
+                files[f.name] = digest(f)
+                reused += len(load(f))
+                continue
             images = []
             part = rows[start:start+BATCH]
             for row in part:
                 with Image.open(source(work,row)) as im:
                     images.append(im.convert('RGB'))
             result = batch(model,proc,images,part,editor,stationary=True)
-            f = dest/f'{start:04d}.json'
             save(f,result)
             files[f.name] = digest(f)
             print(name,start+len(part),round(time.monotonic()-t,2),flush=True)
+        stats = dict(editor.stats) if editor else {}
+        if reused:
+            stats.update(reused_images=reused,profiled_images=len(rows)-reused,resume_commit=sig['commit'])
         save(dest/'finished.json',dict(signature=meta,seconds=time.monotonic()-t,peak=torch.cuda.max_memory_allocated(),
-             files=files,stats=editor.stats if editor else {}))
+             files=files,stats=stats))
         records(work,name)
 
 
