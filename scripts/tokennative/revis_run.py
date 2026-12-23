@@ -109,7 +109,8 @@ def run(root,prior,out,arm):
     verify_revis(repo)
     work = out/'revis'
     rows = panel(work)
-    check(not load(out/'report.json')['combined']['passes'],'HulluEdit comparison already won')
+    if arm!='imports':
+        check(not load(out/'report.json')['combined']['passes'],'HulluEdit comparison already won')
     if arm=='encode':
         return encode(root,work)
     check(arm in ('base','revis','tilt','imports'),'Arm')
