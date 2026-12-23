@@ -14,8 +14,8 @@ from .replicate import ARMS, PANEL, SCORE
 from .export import tables
 
 
-def references(root,stage,out):
-    require(digest(stage/'pool.json')==POOL and digest(out/'rows.json')==PANEL,'Panel')
+def references(root,stage,out,*,panel=PANEL,n=N,planned=6):
+    require(digest(stage/'pool.json')==POOL and digest(out/'rows.json')==panel,'Panel')
     meta = load(stage/'pool.json')
     require(digest(root/'DATA/coco2014-annotations/annotations_trainval2014.zip')==
             meta['scorer']['annotations_archive_sha256'],'Annotation source')
@@ -37,7 +37,7 @@ def references(root,stage,out):
         if k in union:
             union[k].update(parse(a['caption'])[1])
             counts[k]+=1
-    require(len(objects)==N and all(objects.values()) and min(counts[k] for k in keys)>=5,'References')
+    require(len(objects)==n and all(objects.values()) and min(counts[k] for k in keys)>=5,'References')
     previous = load(stage/'labels.json')
     result = []
     for k in keys:
@@ -45,8 +45,8 @@ def references(root,stage,out):
         if v['planned']:
             require(all(v[x]==previous[str(k)][x] for x in ['instances','union']),'Scorer drift')
         result.append(v)
-    require(sum(r['planned'] for r in result)==6,'Plan count')
-    save(out/'references.json',dict(manifest=PANEL,items=result))
+    require(sum(r['planned'] for r in result)==planned,'Plan count')
+    save(out/'references.json',dict(manifest=panel,items=result))
     print('Training references complete',len(result))
 
 
