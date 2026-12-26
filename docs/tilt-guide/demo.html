@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt 小课堂 · 谁会成为下一个词？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182a40;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:930px;margin:auto;padding:30px 18px}section{background:#fff;padding:clamp(16px,4vw,32px);border-radius:18px;margin:20px 0;border:1px solid #dce3ea}
+h1,h2,h3{line-height:1.35;letter-spacing:-.02em}h1{font-size:clamp(26px,5vw,38px);margin:.35em 0}h2{font-size:22px;margin:.4em 0}p{margin:12px 0}
+small,footer{color:#495b70}em{font-style:normal;color:#007363;font-weight:700}
+.eyebrow{color:#076c61;font-weight:750;letter-spacing:.08em;font-size:14px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.controls{margin:20px 0}
+.controls>div,.tint{background:#f1f6f8;padding:14px;border-radius:12px}button,select{font:inherit;border:1px solid #adbbc7;border-radius:8px;padding:.4em .8em;color:#183348;background:white;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#134967;color:white}input[type=range]{width:100%;accent-color:#08776a}
+.bar{height:15px;background:#e7ecf1;border-radius:5px;overflow:hidden;margin:.3em 0 .7em}
+.bar i{background:#57779c;display:block;height:100%;transition:width .16s}
+#after i{background:#008879}b,output,td{font-variant-numeric:tabular-nums}output{font-weight:bold;color:#007065}
+.label{display:flex;justify-content:space-between;gap:.3em}#explain{border-left:4px solid #008879;padding:8px 15px;background:#eff9f6}
+table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:.35em;border-bottom:1px solid #dfe5e9}th:first-child,td:first-child{text-align:left}
+.keep{background:#def4ee;color:#095949}#restart{font-size:14px;margin-top:12px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr;gap:10px}main{padding:20px 10px}table{font-size:14px}button{margin:3px 0}th,td{padding:.4em .1em}}
+@media print{section{break-inside:avoid}body{background:white}.bar,.keep{print-color-adjust:exact}}
+</style>
+<main>
+<div class="eyebrow">TILT　/　逐 token 引导演示</div>
+<h1>图片支持猫，模型却想说狗</h1>
+<p>先只改变一个数字，观察同一条前缀的下一词。再看看为什么排名第一也不一定能留到最后。两组演示都能离线使用。</p>
+<section id="example"><div class="eyebrow">01　/　同一句话，改变视觉证据</div>
+<h2>In the very center of the photo there is a <em id="guess">…</em></h2>
+<p>已经生成 10 个 token。假定模型给 dog、cat、small 的原始分数为 6、5.5、5。只有这三个词进入调整组，前文没有提过猫或狗。</p>
+<div class="controls">
+<div><label for="dog" class="label"><strong>狗的图像证据</strong><output id="num">−2</output></label>
+<input id="dog" type="range" min="-3" max="4" step="1" value="-2">
+<div class="label"><small>−3　弱</small><small>强　+4</small></div></div>
+<div><label for="cat"><strong>猫的图像证据</strong></label><br>
+<select id="cat"><option value="4">+4　强，允许加分</option><option value="2">+2　未达到加分线</option></select></div>
+</div>
+<div class="tint" id="risk"></div>
+<p id="explain" aria-live="polite"></p>
+<div class="grid"><div><b>原始组内份额</b><div id="before"></div></div><div><b>计划调整后的组内份额</b><div id="after"></div></div></div>
+<table><thead><tr><th>候选</th><th>原分</th><th>调整</th><th>平衡后</th></tr></thead><tbody id="detail"></tbody></table>
+<button id="restart">恢复初始值</button>
+<p><b>试一下</b>　把狗的证据从 −2 调到 +1，猫保持 +4。此时狗不会被罚，第一名又已能映射到物体，恢复分支也没有触发。即使猫证据很强，Tilt 也不会主动改动这一步。</p>
+<small>输入为教学假设。狗的三类估计与罚分来自冻结的条件风险模型，强证据时额外显示分类器的假想估计以便理解，正式流程直接免罚。百分数只在三个词内计算。页面演示到目标分数为止，未执行 4,096 维求解、数值保护或真实图像推理。</small>
+</section>
+<section id="search"><div class="eyebrow">02　/　独立算例</div>
+<h2>只留一条路，还是同时留三条？</h2>
+<p>假设上一步三条路径的概率为 0.40、0.35、0.25。点击切换。单束从第一步就淘汰了 cat 和 small，三束能让三条前缀再竞争一次。</p>
+<button id="one" aria-pressed="false">单束贪心</button> <button id="three" aria-pressed="true">三束搜索</button>
+<p id="result" aria-live="polite"></p>
+<table><thead><tr><th>扩展</th><th>路径 × 续词</th><th>新概率</th><th>去留</th></tr></thead><tbody id="paths"></tbody></table>
+<p>第二轮按整条路径的概率重新排名。一个父路径可以有多个后继。实际生成中使用对数概率相加，并处理结束符和长度。</p>
+<small>与上面的三词示例独立。每条前缀只列出两个扩展，其余扩展都假定低于保留线。最终交付一条回答。</small>
+</section>
+<footer>Tilt · 条件风险版 · COCO 词首映射 · 示例只解释机制，不能用作评测成绩。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), names=['dog','cat','small'], z=[6,5.5,5];
+const rows=[[0.7997637426, 0.1353246644, 0.064911593, 6.0325870371, 2.9495711089], [0.6943777571, 0.1315219225, 0.1741003203, 2.8949138956, 2.270551625], [0.5033797556, 0.1067296767, 0.3898905677, 1.1356426764, 1.4831778547], [0.2754780112, 0.0653827959, 0.6591391929, 0.3981870921, 0.7859821525], [0.1118869474, 0.0301647098, 0.8579483428, 0.1281592362, 0.0], [0.0386397385, 0.0118330604, 0.9495272011, 0.0404416683, 0.0], [0.0124843269, 0.0043428138, 0.9831728593, 0.0126700152, 0.0], [0.0039404843, 0.0015570367, 0.9945024789, 0.0039591676, 0.0]];
+const pct=x=>(100*x).toFixed(2)+'%';
+const lse=a=>Math.log(a.reduce((s,x)=>s+Math.exp(x),0));
+function bars(id,a){
+ el(id).innerHTML=a.map((x,i)=>{const p=pct(Math.exp(x-lse(a)));return '<div class="label"><span>'+names[i]+'</span><b>'+p+'</b></div><div class="bar"><i style="width:'+p+'"></i></div>'}).join('')
+}
+function update(){
+ const e=Number(el('dog').value),f=Number(el('cat').value);
+ const [u,b,d,r,cost]=rows[e+3], active=cost>0;
+ const w=[-cost,active&&f>=3?1.5:0,0];
+ const a=z.map((x,i)=>x+w[i]),y=a.map(x=>x+lse(z)-lse(a));
+ el('num').textContent=e;
+ el('risk').textContent='dog 的支持预测　缺乏支持 '+pct(u)+'　仅参考描述 '+pct(b)+'　有实例 '+pct(d)+'。风险比值 '+r.toFixed(3)+'。';
+ el('explain').textContent=active?'触发抑制。dog 扣 '+cost.toFixed(2)+' 分，'+(f>=3?'cat 获得 1.50 分奖励。':'cat 没有额外加分。')+' 然后给全组加上同一个修正数 '+(lse(z)-lse(a)).toFixed(2)+'。':'本步跳过。前三名中没有候选需要受罚，首选 dog 有映射，冠词后的特殊恢复也不触发。';
+ el('guess').textContent=names[y.indexOf(Math.max(...y))]+' ?';
+ bars('before',z);bars('after',y);
+ el('detail').innerHTML=names.map((k,i)=>'<tr><td>'+k+'</td><td>'+z[i].toFixed(2)+'</td><td>'+w[i].toFixed(2)+'</td><td>'+y[i].toFixed(2)+'</td></tr>').join('');
+ return y
+}
+el('dog').oninput=el('cat').onchange=update;
+el('restart').onclick=()=>{el('dog').value=-2;el('cat').value=4;update()};
+const choices=[['a dog is',.4,.3],['a dog runs',.4,.2],['a cat sits',.35,.55],['a cat is',.35,.4],['a small animal',.25,.4],['a small dog',.25,.3]];
+function beams(n){
+ el('one').setAttribute('aria-pressed',String(n===1));el('three').setAttribute('aria-pressed',String(n===3));
+ const ranked=choices.slice(0,2*n).sort((a,b)=>b[1]*b[2]-a[1]*a[2]).slice(0,n);
+ el('paths').innerHTML=choices.map((row,i)=>{const [s,a,b]=row,r=ranked.indexOf(row),out=i>=n*2;return '<tr class="'+(r>=0?'keep':'')+'"><td>'+s+'</td><td>'+a.toFixed(2)+' × '+b.toFixed(2)+'</td><td>'+(out?'—':(a*b).toFixed(4))+'</td><td>'+(out?'未展开':r>=0?'第 '+(r+1):'淘汰')+'</td></tr>'}).join('');
+ el('result').textContent=n===1?'剩下 a dog is。上一轮领先的 dog 是唯一可以继续的前缀。':'第一名变为 a cat sits，第二名来自同一条父路径，第三名为 a dog is。'
+}
+el('one').onclick=()=>beams(1);el('three').onclick=()=>beams(3);update();beams(3)
+</script></html>
